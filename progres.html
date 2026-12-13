@@ -3,36 +3,133 @@
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Progres — SLEEPGEN</title>
+<meta name="description" content="Ringkasan progres tidur: rata-rata durasi, hari dalam target 8–10 jam, tren 14 hari, dan riwayat skrining PSQI.">
+<link rel="icon" href="assets/img/logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/style.css">
 <script src="assets/js/app.js" defer></script>
 <script src="assets/js/supabase.js" defer></script>
 <script src="assets/js/progres.js" defer></script>
 </head>
 <body>
-<header class="nav"><div class="nav-inner">
-<div class="brand"><div class="logo">🌙</div> SLEEPGEN</div>
-<nav class="menu">
-<a href="index.html">Beranda</a><a href="edukasi.html">Edukasi</a><a href="skrining.html">Skrining</a><a href="diary.html">Sleep Diary</a><a href="tantangan.html">Tantangan</a><a href="progres.html">Progres</a><a href="mitra.html">Sekolah & Mitra</a><a href="privasi.html">Privasi</a>
-</nav>
-</div></header>
+<header class="nav">
+  <div class="nav-inner">
+    <a class="brand" href="index.html" aria-label="SLEEPGEN — Beranda">
+      <img src="assets/img/logo.svg" alt="">
+      <span>SLEEP<span class="gen">GEN</span></span>
+    </a>
+    <nav class="menu">
+      <a href="index.html">Beranda</a>
+      <a href="edukasi.html">Edukasi</a>
+      <a href="skrining.html">Skrining</a>
+      <a href="diary.html">Catatan Tidur</a>
+      <a href="tantangan.html">Tantangan</a>
+      <a href="progres.html">Progres</a>
+      <a href="mitra.html">Mitra</a>
+      <a href="privasi.html">Privasi</a>
+    </nav>
+  </div>
+</header>
+
 <div class="container">
-<div id="db-status"></div>
-<section>
-<div class="badge">Pemantauan • Untuk siswa + bahan BK/UKS</div>
-<h1>📊 Progres Tidurmu</h1>
-<p class="lead">Ringkasan otomatis dari Sleep Diary + riwayat skrining PSQI perangkat ini (ID anonim <code data-anon></code>).</p>
-<div id="ringkasan"></div>
-</section>
-<section class="card">
-<h3>Tren durasi tidur (14 terakhir)</h3>
-<canvas id="chartTidur" height="120"></canvas>
-<p class="muted">Garis hijau putus-putus = target minimal 8 jam. Ideal 8–10 jam stabil, bukan naik-turun.</p>
-</section>
-<section class="grid c2">
-<div class="card"><h3>Riwayat skrining PSQI</h3><div id="riwayatSkrining"><p class="muted">Memuat...</p></div></div>
-<div class="card"><h3>Cetak / bawa ke BK</h3><p class="muted">Screenshot halaman ini + bawa saat konsultasi. Jangan gunakan skor untuk melabeli teman. Skor Buruk menetap &gt;2 minggu → rujuk UKS/Puskesmas.</p><button class="btn small" onclick="window.print()">🖨️ Cetak / Simpan PDF</button><div style="margin-top:10px"><a class="btn small primary" href="skrining.html">Ulangi skrining</a> <a class="btn small" href="diary.html">Tambah diary</a></div></div>
-</section>
-<footer><div class="container"><a href="index.html">← Beranda</a></div></footer>
+  <div id="db-status"></div>
+
+  <section class="page-hero mint">
+    <div>
+      <span class="eyebrow">Pemantauan</span>
+      <h1>Progres tidurmu</h1>
+      <p class="lead">Ringkasan otomatis dari Sleep Diary + riwayat skrining PSQI perangkat ini (ID anonim <code data-anon>…</code>). Bisa dibawa ke BK/UKS/Puskesmas.</p>
+      <div class="hero-chips">
+        <span class="chip">📈 Tren 14 hari</span>
+        <span class="chip">🎯 Target 8–10 jam</span>
+        <span class="chip">🖨️ Bisa dicetak</span>
+      </div>
+    </div>
+    <div class="page-hero-art"><img src="assets/img/chart.svg" alt="Ilustrasi grafik progres tidur"></div>
+  </section>
+
+  <section class="section-sm">
+    <div id="ringkasan"></div>
+  </section>
+
+  <section class="section-sm">
+    <div class="card chart-card">
+      <div class="card-head">
+        <div class="icon-tile teal">📈</div>
+        <div>
+          <h2 style="font-size:19px">Tren durasi tidur</h2>
+          <p>14 catatan terakhir dari perangkat ini.</p>
+        </div>
+      </div>
+      <canvas id="chartTidur" height="120" aria-label="Grafik tren durasi tidur"></canvas>
+      <p class="empty-state" id="chartEmptyProgres" style="display:none">Belum ada data untuk digrafikkan.<br>Isi <a href="diary.html">Sleep Diary</a> minimal 3 hari.</p>
+      <p class="muted" style="margin-top:12px">Garis putus-putus hijau = target minimal 8 jam, kuning = batas 10 jam. Ideal 8–10 jam stabil, bukan naik-turun.</p>
+    </div>
+  </section>
+
+  <section class="section-sm">
+    <div class="grid c2">
+      <div class="card">
+        <div class="card-head">
+          <div class="icon-tile lav">📝</div>
+          <div><h3>Riwayat skrining PSQI</h3><p>Hasil yang tersimpan di perangkat ini.</p></div>
+        </div>
+        <div id="riwayatSkrining"><p class="muted">Memuat…</p></div>
+      </div>
+      <div class="card">
+        <div class="card-head">
+          <div class="icon-tile gold">🖨️</div>
+          <div><h3>Cetak / bawa ke BK</h3><p>Screenshot atau cetak halaman ini.</p></div>
+        </div>
+        <p class="muted">Jangan gunakan skor untuk melabeli teman. Skor Buruk menetap &gt;2 minggu → rujuk UKS/Puskesmas.</p>
+        <button class="btn primary small" onclick="window.print()">🖨️ Cetak / Simpan PDF</button>
+        <div class="flex" style="margin-top:10px">
+          <a class="btn small" href="skrining.html">Ulangi skrining</a>
+          <a class="btn small" href="diary.html">Tambah diary</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-sm">
+    <div class="notice info">
+      <b>Target remaja (AASM): 8–10 jam/malam secara teratur.</b> Hasil skrining bukan diagnosis. Jika skor Buruk menetap dan mengganggu sekolah, konsultasi ke BK/UKS/Puskesmas.
+    </div>
+  </section>
 </div>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="index.html"><img src="assets/img/logo.svg" alt=""><span>SLEEP<span class="gen">GEN</span></span></a>
+        <p>Progres dihitung dari catatanmu sendiri. Gunakan sebagai bahan refleksi, bukan untuk membandingkan atau melabeli orang lain.</p>
+      </div>
+      <div>
+        <h4>Lanjutkan</h4>
+        <div class="footer-links">
+          <a href="diary.html">Sleep Diary</a>
+          <a href="skrining.html">Skrining PSQI</a>
+          <a href="tantangan.html">Tantangan 7 Hari</a>
+          <a href="edukasi.html">Edukasi Tidur</a>
+        </div>
+      </div>
+      <div>
+        <h4>Bantuan</h4>
+        <div class="footer-links">
+          <a href="mitra.html">Alur Rujukan</a>
+          <a href="privasi.html">Privasi</a>
+          <a href="index.html">← Beranda</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>SLEEPGEN © 2026 · Progres bersifat pribadi</span>
+      <span>ID anonim: <code data-anon></code></span>
+    </div>
+  </div>
+</footer>
 </body>
 </html>

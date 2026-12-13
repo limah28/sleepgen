@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 220" role="img" aria-label="Sekolah dan mitra">
+  <defs>
+    <linearGradient id="bg" x1="20" y1="20" x2="280" y2="205" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#eef8ef"/>
+      <stop offset="1" stop-color="#e6f2f7"/>
+    </linearGradient>
+  </defs>
+  <path d="M28 92c4-38 38-66 78-70 26-14 64-14 92 0 36 2 66 30 70 64 4 40-28 76-68 86-26 14-70 16-100 4-40 4-72-24-72-58 0-9 0-18 0-26Z" fill="url(#bg)"/>
+  <circle cx="66" cy="48" r="24" fill="#f5c449"/>
+  <circle cx="77" cy="39" r="19" fill="#eef8ef"/>
+  <g fill="#2ba6b5">
+    <circle cx="224" cy="46" r="2.6"/>
+    <circle cx="250" cy="70" r="2"/>
+    <circle cx="46" cy="140" r="2.4"/>
+  </g>
+
+  <rect x="56" y="88" width="188" height="90" rx="8" fill="#fffdf8" stroke="#202a56" stroke-width="4"/>
+  <path d="M44 88l106-34 106 34H44Z" fill="#2ba6b5" stroke="#202a56" stroke-width="4" stroke-linejoin="round"/>
+  <rect x="132" y="112" width="36" height="30" rx="4" fill="#dff2f4" stroke="#202a56" stroke-width="3"/>
+  <g fill="#f8e7ba" stroke="#202a56" stroke-width="2.5">
+    <rect x="76" y="112" width="26" height="24" rx="3"/>
+    <rect x="198" y="112" width="26" height="24" rx="3"/>
+    <rect x="76" y="146" width="26" height="24" rx="3"/>
+    <rect x="198" y="146" width="26" height="24" rx="3"/>
+  </g>
+  <path d="M150 54V30" stroke="#202a56" stroke-width="3" stroke-linecap="round"/>
+  <path d="M151 31h28l-8 8 8 8h-28V31Z" fill="#f5c449" stroke="#202a56" stroke-width="2.5" stroke-linejoin="round"/>
+  <path d="M56 178h188" stroke="#202a56" stroke-width="4" stroke-linecap="round"/>
+  <path d="M122 178v-16h56v16" fill="#cdebd5" stroke="#202a56" stroke-width="3"/>
+  <g fill="#2ba6b5">
+    <path d="M36 128c0-14 8-22 18-22s18 8 18 22v50H36v-50Z" fill="#8fd0a4" stroke="#202a56" stroke-width="3"/>
+    <rect x="50" y="146" width="8" height="32" fill="#b98a5e"/>
+  </g>
+  <path d="M244 178c0-18 3-32 12-44 4-6 10-6 14 0 9 12 12 26 12 44h-38Z" fill="#8fd0a4" stroke="#202a56" stroke-width="3"/>
+  <rect x="259" y="154" width="8" height="24" fill="#b98a5e"/>
+</svg>

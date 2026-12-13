@@ -1,4 +1,4 @@
-// Tantangan 7 hari
+// Tantangan 7 hari — kartu misi harian
 const TANTANGAN = [
   {h:1, judul:'No gawai 30 menit sebelum tidur', detail:'Ganti dengan baca buku / relaksasi / persiapan besok.'},
   {h:2, judul:'Tidur & bangun di jam yang sama', detail:'Selisih maksimal 30 menit dari kemarin. Catat di Sleep Diary.'},
@@ -8,47 +8,69 @@ const TANTANGAN = [
   {h:6, judul:'Aktivitas fisik siang hari', detail:'Minimal 30 menit jalan/olahraga, jangan lewat jam 19.00.'},
   {h:7, judul:'Evaluasi + ulangi skrining', detail:'Lihat progres 7 hari, isi PSQI ulang / lihat dashboard.'},
 ];
+
 document.addEventListener('DOMContentLoaded', async ()=>{
   const wrap = document.getElementById('challengeList');
   const bar = document.getElementById('challengeBar');
   const pct = document.getElementById('challengePct');
+  const count = document.getElementById('challengeCount');
   if(!wrap) return;
-  const KEY='sleepgen_challenges';
+
+  const KEY = 'sleepgen_challenges';
   function loadLocal(){
-    try{ return JSON.parse(localStorage.getItem(KEY)||'{}'); }catch(e){ return {}; }
+    try{ return JSON.parse(localStorage.getItem(KEY) || '{}'); }catch(e){ return {}; }
   }
   function saveLocal(o){ localStorage.setItem(KEY, JSON.stringify(o)); }
   let done = loadLocal();
-  // gabungkan dengan DB bila ada
-  const rows = await window.Db.list('challenges', 50);
-  rows.forEach(r=>{ if(r.hari_ke && r.selesai) done[r.hari_ke]=true; });
+
+  async function mergeDb(){
+    try{
+      const rows = await window.Db.list('challenges', 50);
+      rows.forEach(r=>{ if(r.hari_ke && r.selesai) done[r.hari_ke] = true; });
+    }catch(e){ console.warn(e); }
+  }
+
   function render(){
     const total = TANTANGAN.length;
-    const n = Object.values(done).filter(Boolean).length;
-    if(bar) bar.style.width = Math.round(n/total*100)+'%';
-    if(pct) pct.textContent = n+'/'+total+' selesai ('+Math.round(n/total*100)+'%)';
-    wrap.innerHTML='';
-    TANTANGAN.forEach(t=>{
-      const div=document.createElement('div');
-      div.className='check-item'+(done[t.h?'':'']?'':'');
-      if(done[t.h]) div.classList.add('done');
-      div.innerHTML=`<input type="checkbox" ${done[t.h]?'checked':''} style="margin-top:4px;transform:scale(1.4)">
-        <div><b>Hari ${t.h}: ${t.judul}</b><div class="muted">${t.detail}</div></div>`;
-      const cb=div.querySelector('input');
+    const n = TANTANGAN.filter(t=> done[t.h]).length;
+    const percent = Math.round(n/total*100);
+    if(bar) bar.style.width = percent + '%';
+    if(pct) pct.textContent = percent + '% selesai';
+    if(count) count.textContent = n + '/' + total;
+
+    wrap.innerHTML = TANTANGAN.map(t=>{
+      const checked = !!done[t.h];
+      return `<label class="day-card">
+        <span class="day-num">${String(t.h).padStart(2,'0')}</span>
+        <span class="day-body"><b>${t.judul}</b><span>${t.detail}</span></span>
+        <input class="day-check" type="checkbox" data-hari="${t.h}" ${checked ? 'checked' : ''} aria-label="Tandai hari ${t.h} selesai">
+        <span class="day-box" aria-hidden="true">✓</span>
+      </label>`;
+    }).join('');
+
+    wrap.querySelectorAll('.day-check').forEach(cb=>{
       cb.addEventListener('change', async ()=>{
-        done[t.h]=cb.checked;
-        if(!cb.checked) delete done[t.h];
+        const h = Number(cb.dataset.hari);
+        if(cb.checked) done[h] = true;
+        else delete done[h];
         saveLocal(done);
-        await window.Db.insert('challenges',{hari_ke:t.h, judul:t.judul, selesai:cb.checked});
         render();
+        try{
+          await window.Db.insert('challenges', {
+            hari_ke: h,
+            judul: TANTANGAN.find(t=>t.h === h)?.judul || '',
+            selesai: cb.checked
+          });
+        }catch(e){ console.warn(e); }
       });
-      wrap.appendChild(div);
     });
   }
+
+  await mergeDb();
+  render();
+
   document.addEventListener('supabase-ready', async ()=>{
-    const r2 = await window.Db.list('challenges',50);
-    r2.forEach(r=>{ if(r.hari_ke && r.selesai) done[r.hari_ke]=true; });
+    await mergeDb();
     render();
   });
-  render();
 });

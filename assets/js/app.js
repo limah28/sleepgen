@@ -24,7 +24,8 @@
     getKode, setKode,
     todayStr(d){
       const x = d ? new Date(d) : new Date();
-      return x.toISOString().slice(0,10);
+      const p = n => String(n).padStart(2,'0');
+      return `${x.getFullYear()}-${p(x.getMonth()+1)}-${p(x.getDate())}`;
     },
     fmtTime(t){ return (t||'').slice(0,5); },
     durasiMenit(tidur, bangun){
@@ -42,7 +43,17 @@
     const path = location.pathname.split('/').pop() || 'index.html';
     document.querySelectorAll('nav.menu a').forEach(a=>{
       const href = a.getAttribute('href');
-      if(href===path || (path===''&&href==='index.html')) a.classList.add('active');
+      if(href===path || (path===''&&href==='index.html')){
+        a.classList.add('active');
+        // Di layar kecil, geser menu agar item aktif terlihat.
+        if(window.matchMedia('(max-width:920px)').matches){
+          const menu = a.closest('nav.menu');
+          if(menu){
+            const target = a.offsetLeft - (menu.clientWidth - a.offsetWidth) / 2;
+            menu.scrollLeft = Math.max(0, Math.min(target, menu.scrollWidth - menu.clientWidth));
+          }
+        }
+      }
     });
     // tampilkan anon id singkat di footer
     document.querySelectorAll('[data-anon]').forEach(el=>{

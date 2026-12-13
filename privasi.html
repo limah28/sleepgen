@@ -2,36 +2,140 @@
 <html lang="id">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Privasi & Persetujuan — SLEEPGEN</title>
+<title>Privasi &amp; Persetujuan — SLEEPGEN</title>
+<meta name="description" content="Kebijakan privasi SLEEPGEN: tanpa login, ID anonim, data apa yang disimpan, dan cara menghapusnya.">
+<link rel="icon" href="assets/img/logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/style.css">
 <script src="assets/js/app.js" defer></script>
 <script src="assets/js/supabase.js" defer></script>
 </head>
 <body>
-<header class="nav"><div class="nav-inner">
-<div class="brand"><div class="logo">🌙</div> SLEEPGEN</div>
-<nav class="menu">
-<a href="index.html">Beranda</a><a href="edukasi.html">Edukasi</a><a href="skrining.html">Skrining</a><a href="diary.html">Sleep Diary</a><a href="tantangan.html">Tantangan</a><a href="progres.html">Progres</a><a href="mitra.html">Sekolah & Mitra</a><a href="privasi.html">Privasi</a>
-</nav>
-</div></header>
+<header class="nav">
+  <div class="nav-inner">
+    <a class="brand" href="index.html" aria-label="SLEEPGEN — Beranda">
+      <img src="assets/img/logo.svg" alt="">
+      <span>SLEEP<span class="gen">GEN</span></span>
+    </a>
+    <nav class="menu">
+      <a href="index.html">Beranda</a>
+      <a href="edukasi.html">Edukasi</a>
+      <a href="skrining.html">Skrining</a>
+      <a href="diary.html">Catatan Tidur</a>
+      <a href="tantangan.html">Tantangan</a>
+      <a href="progres.html">Progres</a>
+      <a href="mitra.html">Mitra</a>
+      <a href="privasi.html">Privasi</a>
+    </nav>
+  </div>
+</header>
+
 <div class="container">
-<section>
-<div class="badge">Etik • Sesuai proposal BAB II</div>
-<h1>Privasi & Persetujuan</h1>
-<div class="card">
-<h3>1. Tanpa login, dengan ID anonim</h3>
-<p class="muted">Kamu tidak perlu nama/email/password. Browser membuat ID acak (<code data-anon></code>) sebagai kunci data. Jangan bagikan ID ini ke orang lain bila tidak perlu.</p>
-<h3>2. Apa yang disimpan?</h3>
-<p class="muted">Jawaban PSQI + skor, Sleep Diary (jam tidur/bangun, kebiasaan), progres tantangan, pengingat. Opsional: Kode Siswa dari BK untuk rekap kelas tanpa nama. Tidak menyimpan nama lengkap, alamat, atau data medis lain.</p>
-<h3>3. Persetujuan</h3>
-<p class="muted">Dengan mengisi skrining/diary kamu setuju data anonim dipakai untuk edukasi + evaluasi program BKP. Untuk siswa <17 tahun, disarankan seizin orang tua/wali + pendampingan guru. Kamu boleh berhenti kapan saja + minta hapus dengan menghapus localStorage / menghubungi tim via sekolah.</p>
-<h3>4. Kerahasiaan & akses</h3>
-<p class="muted">Tahap prototipe: akses database dibatasi tim + mitra (UKS/BK). Hasil skrining bukan diagnosis dan dilarang untuk melabeli/mendiskriminasi siswa. Versi produksi wajib: aktifkan RLS ketat, audit akses, dan enkripsi (lihat supabase/schema.sql).</p>
-<h3>5. Hapus dataku</h3>
-<p class="muted">Di perangkat: Hapus Site Data browser. Di server (bila mode online): hubungi tim via UKS/BK dengan menyebutkan ID anonim + Kode Siswa agar dihapus manual.</p>
+  <div id="db-status"></div>
+
+  <section class="page-hero lav">
+    <div>
+      <span class="eyebrow">Etik &amp; Kerahasiaan</span>
+      <h1>Privasi &amp; persetujuan</h1>
+      <p class="lead">Kami menjaga data tetap anonim dan seminimal mungkin. Tanpa nama lengkap, tanpa email, tanpa password — hanya ID acak di perangkatmu.</p>
+      <div class="hero-chips">
+        <span class="chip">🔒 Tanpa login</span>
+        <span class="chip">🆔 ID anonim</span>
+        <span class="chip">🗑️ Bisa dihapus</span>
+      </div>
+    </div>
+    <div class="page-hero-art"><img src="assets/img/shield.svg" alt="Ilustrasi perisai privasi"></div>
+  </section>
+
+  <div class="screen-layout" style="margin-top:22px">
+    <div class="diary-col">
+      <div class="card policy-card">
+        <div class="pnum">1</div>
+        <div>
+          <h3>Tanpa login, dengan ID anonim</h3>
+          <p>Kamu tidak perlu nama/email/password. Browser membuat ID acak (<code data-anon></code>) sebagai kunci data. Jangan bagikan ID ini ke orang lain bila tidak perlu.</p>
+        </div>
+      </div>
+      <div class="card policy-card">
+        <div class="pnum">2</div>
+        <div>
+          <h3>Apa yang disimpan?</h3>
+          <p>Jawaban PSQI + skor, Sleep Diary (jam tidur/bangun, kebiasaan), progres tantangan, dan pengingat. Opsional: Kode Siswa dari BK untuk rekap kelas tanpa nama. Tidak menyimpan nama lengkap, alamat, atau data medis lain.</p>
+        </div>
+      </div>
+      <div class="card policy-card">
+        <div class="pnum">3</div>
+        <div>
+          <h3>Persetujuan</h3>
+          <p>Dengan mengisi skrining/diary, kamu setuju data anonim dipakai untuk edukasi + evaluasi program BKP. Untuk siswa &lt;17 tahun, disarankan seizin orang tua/wali + pendampingan guru. Kamu boleh berhenti kapan saja.</p>
+        </div>
+      </div>
+      <div class="card policy-card">
+        <div class="pnum">4</div>
+        <div>
+          <h3>Kerahasiaan &amp; akses</h3>
+          <p>Tahap prototipe: akses database dibatasi tim + mitra (UKS/BK). Hasil skrining bukan diagnosis dan dilarang untuk melabeli/mendiskriminasi siswa. Versi produksi wajib: aktifkan RLS ketat, audit akses, dan enkripsi (lihat <code>supabase/schema.sql</code>).</p>
+        </div>
+      </div>
+      <div class="card policy-card">
+        <div class="pnum">5</div>
+        <div>
+          <h3>Hapus dataku</h3>
+          <p>Di perangkat: hapus Site Data browser. Di server (bila mode online): hubungi tim via UKS/BK dengan menyebutkan ID anonim + Kode Siswa agar dihapus manual.</p>
+        </div>
+      </div>
+    </div>
+
+    <aside class="side-sticky">
+      <div class="card side-card">
+        <h3>Intinya</h3>
+        <ul class="side-list">
+          <li><span class="dot"></span><span>Nggak perlu <b>nama atau akun</b>.</span></li>
+          <li><span class="dot"></span><span>Data dipakai untuk <b>edukasi &amp; evaluasi program</b>.</span></li>
+          <li><span class="dot"></span><span>Bukan untuk <b>melabeli</b> siswa.</span></li>
+          <li><span class="dot"></span><span>Bisa berhenti &amp; minta hapus <b>kapan saja</b>.</span></li>
+        </ul>
+      </div>
+      <div class="notice info" style="margin:0;font-size:11.5px">
+        Dengan menggunakan SLEEPGEN, kamu memahami bahwa hasil skrining adalah <b>gambaran awal</b>, bukan diagnosis medis.
+      </div>
+      <a class="btn small block" href="skrining.html">Mulai Skrining →</a>
+      <a class="btn small block ghost" href="mitra.html">Bantuan sekolah →</a>
+    </aside>
+  </div>
 </div>
-</section>
-<footer><div class="container"><a href="index.html">← Beranda</a></div></footer>
-</div>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="index.html"><img src="assets/img/logo.svg" alt=""><span>SLEEP<span class="gen">GEN</span></span></a>
+        <p>Privasi adalah bagian dari desain. Data anonim membantu program edukasi tidur tanpa mengorbankan identitas siswa.</p>
+      </div>
+      <div>
+        <h4>Informasi</h4>
+        <div class="footer-links">
+          <a href="mitra.html">Sekolah &amp; Mitra</a>
+          <a href="skrining.html">Skrining PSQI</a>
+          <a href="progres.html">Progres</a>
+        </div>
+      </div>
+      <div>
+        <h4>Navigasi</h4>
+        <div class="footer-links">
+          <a href="index.html">Beranda</a>
+          <a href="edukasi.html">Edukasi</a>
+          <a href="diary.html">Catatan Tidur</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>SLEEPGEN © 2026 · Privasi &amp; persetujuan</span>
+      <span>ID anonim: <code data-anon></code></span>
+    </div>
+  </div>
+</footer>
 </body>
 </html>

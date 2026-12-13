@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 220" role="img" aria-label="Grafik progres tidur">
+  <defs>
+    <linearGradient id="bg" x1="20" y1="20" x2="280" y2="205" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#eef8ef"/>
+      <stop offset="1" stop-color="#e5f2f7"/>
+    </linearGradient>
+    <linearGradient id="bar" x1="90" y1="80" x2="220" y2="180" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#41c0cc"/>
+      <stop offset="1" stop-color="#1b8796"/>
+    </linearGradient>
+  </defs>
+  <path d="M30 88c4-36 38-64 76-66 26-14 62-14 90 0 36 2 66 28 70 62 4 40-28 74-66 84-26 14-68 16-96 4-40 4-74-24-74-58 0-9 0-17 0-26Z" fill="url(#bg)"/>
+  <circle cx="230" cy="54" r="26" fill="#f5c449"/>
+  <circle cx="244" cy="44" r="23" fill="#eef8ef"/>
+  <g fill="#2ba6b5">
+    <circle cx="68" cy="48" r="2.8"/>
+    <circle cx="96" cy="32" r="2"/>
+    <circle cx="256" cy="96" r="2.4"/>
+  </g>
+
+  <rect x="52" y="68" width="196" height="122" rx="16" fill="#ffffff" stroke="#202a56" stroke-width="4"/>
+  <rect x="52" y="68" width="196" height="26" rx="14" fill="#f4f7fb" stroke="#202a56" stroke-width="4"/>
+  <circle cx="70" cy="81" r="4" fill="#e39186"/>
+  <circle cx="84" cy="81" r="4" fill="#f5c449"/>
+  <circle cx="98" cy="81" r="4" fill="#7fc9a4"/>
+
+  <g stroke="#dde5ee" stroke-width="1.5">
+    <path d="M72 154h160M72 132h160M72 110h160"/>
+  </g>
+  <rect x="78" y="138" width="20" height="30" rx="5" fill="#cdebd5"/>
+  <rect x="110" y="122" width="20" height="46" rx="5" fill="#cdebd5"/>
+  <rect x="142" y="130" width="20" height="38" rx="5" fill="#bfe8ec"/>
+  <rect x="174" y="110" width="20" height="58" rx="5" fill="url(#bar)"/>
+  <rect x="206" y="120" width="20" height="48" rx="5" fill="#bfe8ec"/>
+  <path d="M80 126l30-16 32 8 32-20 30 6" fill="none" stroke="#f5c449" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <g fill="#ffffff" stroke="#f5c449" stroke-width="3">
+    <circle cx="80" cy="126" r="4"/>
+    <circle cx="110" cy="110" r="4"/>
+    <circle cx="142" cy="118" r="4"/>
+    <circle cx="174" cy="98" r="4"/>
+    <circle cx="204" cy="104" r="4"/>
+  </g>
+  <path d="M228 48l3 8 8 3-8 3-3 8-3-8-8-3 8-3 3-8Z" fill="#f5c449"/>
+</svg>

@@ -3,56 +3,302 @@
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Edukasi Tidur — SLEEPGEN</title>
+<meta name="description" content="Panduan tidur sehat untuk remaja: pengertian tidur, kebutuhan 8–10 jam, manfaat vs dampak begadang, dan sleep hygiene.">
+<link rel="icon" href="assets/img/logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/style.css">
 <script src="assets/js/app.js" defer></script>
 <script src="assets/js/supabase.js" defer></script>
 </head>
 <body>
-<header class="nav"><div class="nav-inner">
-<div class="brand"><div class="logo">🌙</div> SLEEPGEN</div>
-<nav class="menu">
-<a href="index.html">Beranda</a><a href="edukasi.html">Edukasi</a><a href="skrining.html">Skrining</a><a href="diary.html">Sleep Diary</a><a href="tantangan.html">Tantangan</a><a href="progres.html">Progres</a><a href="mitra.html">Sekolah & Mitra</a><a href="privasi.html">Privasi</a>
-</nav>
-</div></header>
+<header class="nav">
+  <div class="nav-inner">
+    <a class="brand" href="index.html" aria-label="SLEEPGEN — Beranda">
+      <img src="assets/img/logo.svg" alt="">
+      <span>SLEEP<span class="gen">GEN</span></span>
+    </a>
+    <nav class="menu">
+      <a href="index.html">Beranda</a>
+      <a href="edukasi.html">Edukasi</a>
+      <a href="skrining.html">Skrining</a>
+      <a href="diary.html">Catatan Tidur</a>
+      <a href="tantangan.html">Tantangan</a>
+      <a href="progres.html">Progres</a>
+      <a href="mitra.html">Mitra</a>
+      <a href="privasi.html">Privasi</a>
+    </nav>
+  </div>
+</header>
+
 <div class="container">
-<div id="db-status"></div>
-<section>
-<div class="badge">Edukasi • Bahasa remaja • Sumber kesehatan terpercaya</div>
-<h1> Tidur sehat itu skill, bukan bakat.</h1>
-<p class="lead">Materi diringkas dari CDC (2024), AASM (Paruthi et al. 2016), dan review Brautsch 2023 / Dibben 2023 / Chu 2023 tentang gawai & tidur remaja.</p>
-</section>
-<section>
-<div class="grid c2">
-<div class="card"><h3>💤 Berapa kebutuhan tidurmu?</h3>
-<table><tr><th>Usia</th><th>Kebutuhan</th></tr>
-<tr><td>Remaja 13–18 th (SMA/SMK)</td><td><b>8–10 jam / malam</b>, teratur</td></tr>
-<tr><td>Dewasa muda 18–25 th</td><td>7–9 jam / malam</td></tr></table>
-<p class="muted">Kurang dari 7 jam rutin = kurang tidur. Tidur balas dendam weekend tidak menggantikan pola teratur.</p></div>
-<div class="card"><h3>⚠️ Dampak kurang tidur</h3>
-<ul class="tight muted"><li>Ngantuk di kelas, sulit konsentrasi & mengingat pelajaran</li><li>Mood mudah marah/cemas, motivasi turun</li><li>Imunitas turun, mudah sakit, performa fisik turun</li><li>Penggunaan gawai makin larut → lingkaran begadang (Chu et al. 2023)</li></ul></div>
+  <div id="db-status"></div>
+
+  <section class="page-hero mint">
+    <div>
+      <span class="eyebrow">Edukasi Tidur</span>
+      <h1>Edukasi tidur: pentingnya tidur bagi kesehatan &amp; prestasi</h1>
+      <p class="lead">Tidur sehat itu skill, bukan bakat. Materi ini diringkas dari CDC (2024), AASM (Paruthi et al. 2016), dan review Brautsch 2023 / Dibben 2023 / Chu 2023 tentang gawai &amp; tidur remaja.</p>
+      <div class="hero-chips">
+        <span class="chip">🌙 Bahasa remaja</span>
+        <span class="chip">📖 Sumber terpercaya</span>
+        <span class="chip">⏱️ Baca ±5 menit</span>
+      </div>
+    </div>
+    <div class="page-hero-art"><img src="assets/img/edu-sleepers.svg" alt="Ilustrasi remaja tidur nyenyak"></div>
+  </section>
+
+  <section class="section" id="siklus">
+    <div class="section-head center">
+      <span class="eyebrow">Pengertian Tidur</span>
+      <h2>Apa yang terjadi saat kamu tidur?</h2>
+    </div>
+    <div class="split-2">
+      <div class="card concept-card">
+        <div class="icon-tile teal">🌙</div>
+        <h3>Apa Itu Tidur?</h3>
+        <p>Tidur adalah proses alami tubuh untuk pemulihan fisik dan otak. Saat tidur, tubuh memperbaiki jaringan, mengatur hormon, dan mengolah pengalaman belajar menjadi ingatan yang lebih kuat.</p>
+      </div>
+      <div class="card concept-card">
+        <div class="icon-tile lav">🧠</div>
+        <h3>Proses Alamiah Tubuh</h3>
+        <p>Selama tidur terjadi perubahan otak dan fungsi tubuh: perbaikan sel, pelepasan hormon pertumbuhan, penguatan memori, serta pemulihan energi agar siap belajar besok pagi.</p>
+      </div>
+    </div>
+
+    <div class="need-card">
+      <div>
+        <h3 class="caps">Kebutuhan Tidur Remaja (8–10 Jam)</h3>
+        <div class="need-big">8–10 <span>jam / malam</span></div>
+        <p class="muted" style="margin-top:8px;max-width:54ch">Remaja membutuhkan tidur 8–10 jam setiap malam untuk pertumbuhan, konsentrasi belajar, dan kestabilan mood. Kurang dari 7 jam rutin berarti kurang tidur.</p>
+        <div class="need-list">
+          <div><span>Remaja 13–18 th (SMA/SMK)</span><b>8–10 jam/malam</b></div>
+          <div><span>Dewasa muda 18–25 th</span><b>7–9 jam/malam</b></div>
+        </div>
+        <p class="source-note">Sumber kebutuhan tidur: AASM — Paruthi et al. 2016. Tidur balas dendam di akhir pekan tidak menggantikan pola teratur.</p>
+      </div>
+      <div class="need-art"><img src="assets/img/explore-sleepcycle.svg" alt="Ilustrasi orang tidur di kasur"></div>
+    </div>
+  </section>
+
+  <section class="section" id="dampak">
+    <div class="section-head center">
+      <span class="eyebrow">Manfaat vs Dampak</span>
+      <h2>Tidur cukup vs begadang</h2>
+      <p>Klik tiap baris untuk melihat penjelasannya. Perbedaan kecil setiap malam bisa terasa besar di kelas.</p>
+    </div>
+    <div class="vs-grid">
+      <div class="vs-panel good">
+        <div class="vs-title">☀️ Manfaat Tidur Cukup</div>
+        <details class="vs-item" open>
+          <summary><span class="vi">🎯</span> Fokus &amp; Konsentrasi
+            <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+          </summary>
+          <p>Tidur cukup membantu otak menyimpan pelajaran dan menjaga perhatian di kelas.</p>
+        </details>
+        <details class="vs-item">
+          <summary><span class="vi">😊</span> Suasana Hati Stabil
+            <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+          </summary>
+          <p>Lebih sabar, tidak mudah tersinggung, dan lebih siap menghadapi hari.</p>
+        </details>
+        <details class="vs-item">
+          <summary><span class="vi">🧠</span> Kesehatan Mental
+            <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+          </summary>
+          <p>Jadwal tidur teratur membantu menurunkan risiko cemas dan mood yang turun.</p>
+        </details>
+        <details class="vs-item">
+          <summary><span class="vi">🛡️</span> Sistem Imun Kuat
+            <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+          </summary>
+          <p>Tubuh lebih tahan terhadap infeksi dan lebih cepat pulih saat sakit.</p>
+        </details>
+        <details class="vs-item">
+          <summary><span class="vi">📚</span> Prestasi Terjaga
+            <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+          </summary>
+          <p>Energi dan konsentrasi yang cukup mendukung hasil belajar dan aktivitas sekolah.</p>
+        </details>
+      </div>
+      <div class="vs-panel bad">
+        <div class="vs-title">🌧️ Dampak Begadang</div>
+        <details class="vs-item" open>
+          <summary><span class="vi">🌫️</span> Kurang Fokus
+            <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+          </summary>
+          <p>Sulit menangkap pelajaran, mudah lupa, dan sering mengantuk di kelas.</p>
+        </details>
+        <details class="vs-item">
+          <summary><span class="vi">😠</span> Mudah Marah
+            <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+          </summary>
+          <p>Mood naik-turun, mudah tersinggung, dan motivasi menurun.</p>
+        </details>
+        <details class="vs-item">
+          <summary><span class="vi">💔</span> Kesehatan Menurun
+            <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+          </summary>
+          <p>Imunitas turun, mudah sakit, dan performa fisik ikut menurun.</p>
+        </details>
+        <details class="vs-item">
+          <summary><span class="vi">📉</span> Prestasi Terganggu
+            <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+          </summary>
+          <p>Nilai dan motivasi belajar menurun karena energi tidak cukup.</p>
+        </details>
+        <details class="vs-item">
+          <summary><span class="vi">😴</span> Kantuk Berbahaya
+            <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+          </summary>
+          <p>Microsleep saat belajar atau berkendara bisa membahayakan diri sendiri dan orang lain.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="tips">
+    <div class="section-head center">
+      <span class="eyebrow">Panduan Praktis</span>
+      <h2>Membangun kebiasaan tidur sehat (sleep hygiene)</h2>
+      <p>Pelajari langkah-langkah sederhana untuk meningkatkan kualitas tidur setiap malam.</p>
+    </div>
+    <div class="feature-grid">
+      <div class="feature-card">
+        <div class="ficon">📅</div>
+        <h3>Konsistensi Jadwal</h3>
+        <p><b>Tetapkan waktu tidur &amp; bangun.</b> Usahakan di jam yang sama setiap hari, termasuk saat akhir pekan.</p>
+      </div>
+      <div class="feature-card">
+        <div class="ficon">📱</div>
+        <h3>“Digital Detox”</h3>
+        <p><b>Jauhkan layar sebelum tidur.</b> Matikan ponsel, tablet, dan TV minimal 30 menit sebelum tidur.</p>
+      </div>
+      <div class="feature-card">
+        <div class="ficon">☕</div>
+        <h3>Hindari Kafein</h3>
+        <p><b>Batasi kopi &amp; teh sore hari.</b> Kurangi minuman berkafein setelah pukul 15.00 agar tidak mengganggu kantuk.</p>
+      </div>
+      <div class="feature-card">
+        <div class="ficon">🛏️</div>
+        <h3>Lingkungan Nyaman</h3>
+        <p><b>Ciptakan kamar yang tenang &amp; sejuk.</b> Pastikan kamar gelap, tidak panas, dan bebas bunyi.</p>
+      </div>
+      <div class="feature-card">
+        <div class="ficon">🚫</div>
+        <h3>Kasur Hanya untuk Tidur</h3>
+        <p><b>Gunakan kasur untuk istirahat.</b> Hindari belajar atau bermain game di atas tempat tidur.</p>
+      </div>
+      <div class="feature-card">
+        <div class="ficon">🏃</div>
+        <h3>Olahraga Teratur</h3>
+        <p><b>Aktif secara fisik.</b> Berolahraga rutin membantu tubuh lebih cepat merasa kantuk di malam hari.</p>
+      </div>
+    </div>
+
+    <div class="split-2 mt-24">
+      <div class="card">
+        <div class="card-head">
+          <div class="icon-tile rose">🔍</div>
+          <div><h3>Faktor yang merusak tidur</h3><p>Kenali pemicunya sebelum memperbaiki kebiasaan.</p></div>
+        </div>
+        <ul class="tight muted">
+          <li>HP, medsos, video, atau game sebelum tidur — cahaya dan konten membuat otak tetap “ON”.</li>
+          <li>Kafein sore–malam: kopi, teh pekat, cokelat, energy drink.</li>
+          <li>Jadwal tidur–bangun yang tidak konsisten.</li>
+          <li>Kamar terang, panas, berisik, tugas menumpuk, dan rasa cemas.</li>
+          <li>Tidur siang terlalu lama (&gt;30 menit) atau terlalu sore.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="card-head">
+          <div class="icon-tile gold">✅</div>
+          <div><h3>Checklist sleep hygiene</h3><p>Delapan kebiasaan kecil untuk dicoba malam ini.</p></div>
+        </div>
+        <ol class="tips-list">
+          <li><b>Jam sama tiap hari</b> (±30 menit), termasuk weekend.</li>
+          <li><b>No gawai</b> 30–60 menit sebelum tidur; aktifkan bedtime mode.</li>
+          <li><b>Rutinitas 3 langkah:</b> mandi → lampu redup → napas dalam.</li>
+          <li><b>Kamar gelap, sejuk, sepi;</b> HP jauh dari kasur.</li>
+          <li><b>Stop kafein</b> setelah jam 15.00.</li>
+          <li><b>Olahraga 30 menit</b> siang/sore, bukan malam.</li>
+          <li><b>20 menit belum tidur?</b> Keluar kamar, aktivitas tenang, kembali saat mengantuk.</li>
+          <li><b>Tidur siang</b> maksimal 30 menit dan tidak terlalu sore.</li>
+        </ol>
+        <a class="btn small teal mt-16" href="tantangan.html">Coba Tantangan 7 Hari →</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-head center">
+      <span class="eyebrow">Mitos vs Fakta</span>
+      <h2>Jangan tertipu mitos tidur</h2>
+    </div>
+    <div class="grid c3">
+      <div class="card myth-card">
+        <span class="tag">Mitos</span>
+        <h3>“Begadang bisa diganti tidur siang”</h3>
+        <p><b style="color:var(--ink)">Fakta:</b> Tidak sepenuhnya. Pola tidak teratur tetap menurunkan kualitas tidur malam dan fokus belajar.</p>
+      </div>
+      <div class="card myth-card">
+        <span class="tag">Mitos</span>
+        <h3>“Nonton HP bikin ngantuk”</h3>
+        <p><b style="color:var(--ink)">Fakta:</b> Cahaya layar dan konten justru menunda kantuk serta memotong durasi tidur (Brautsch et al. 2023).</p>
+      </div>
+      <div class="card myth-card">
+        <span class="tag">Mitos</span>
+        <h3>“Butuh obat tidur biar nyenyak”</h3>
+        <p><b style="color:var(--ink)">Fakta:</b> Remaja umumnya cukup dengan sleep hygiene. Obat hanya atas indikasi dokter.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-sm">
+    <div class="notice bad">
+      <b>Kapan harus cari bantuan?</b><br>
+      Segera ke Guru BK / UKS / Puskesmas jika: mendengkur keras + henti napas, kantuk berat sampai hampir celaka, insomnia &gt;3 minggu, atau mood sangat terganggu. Bawa hasil <a href="skrining.html">skrining</a> + <a href="diary.html">Sleep Diary</a> 7–14 hari.
+    </div>
+    <div class="flex mt-16">
+      <a class="btn primary" href="skrining.html">Cek PSQI Sekarang</a>
+      <a class="btn" href="mitra.html">Lihat Alur Sekolah &amp; Rujukan</a>
+    </div>
+    <p class="source-note">Sumber: Buysse et al. 1989 (PSQI); Paruthi et al. 2016 (AASM consensus); CDC 2024 (About Sleep); Setyowati &amp; Chung 2021 (validasi Indonesia); Anggreny et al. 2024; Brautsch et al. 2023; Dibben et al. 2023; Chu et al. 2023. Detail di proposal.</p>
+  </section>
 </div>
-<div class="grid c2" style="margin-top:16px">
-<div class="card"><h3>🔍 Faktor yang merusak tidur</h3>
-<ul class="tight muted"><li>HP/medsos/video/game sebelum tidur (cahaya + konten bikin otak ON)</li><li>Kafein sore-malam (kopi, teh pekat, cokelat, energy drink)</li><li>Jadwal tidur-bangun tidak konsisten</li><li>Kamar terang/panas/berisik, tugas menumpuk & cemas</li><li>Tidur siang terlalu lama (>30 mnt) / terlalu sore</li></ul></div>
-<div class="card"><h3>✅ 7 Sleep Hygiene ala Gen-Z</h3>
-<ol class="tight muted"><li>Jam tidur & bangun sama tiap hari (±30 mnt), termasuk weekend</li><li>No gawai 30–60 menit sebelum tidur (aktifkan bedtime mode)</li><li>Rutinitas 3 langkah: misal mandi → lampu redup → napas/journaling</li><li>Kamar gelap, sejuk, sepi. HP jauh dari kasur</li><li>Stop kafein setelah jam 15.00</li><li>Olahraga 30 mnt siang/sore, bukan malam</li><li>Kalau 20 mnt belum tidur: keluar kamar, aktivitas tenang, kembali saat mengantuk</li></ol>
-<a class="btn small primary" href="tantangan.html">Coba Tantangan 7 Hari →</a></div>
-</div>
-</section>
-<section>
-<h2>Mitos vs Fakta</h2>
-<div class="grid c3">
-<div class="card"><h3>☕ “Begadang bisa diganti tidur siang”</h3><p class="muted"><b>Fakta:</b> Tidak sepenuhnya. Pola tidak teratur tetap menurunkan kualitas tidur malam & fokus.</p></div>
-<div class="card"><h3>📱 “Nonton HP bikin ngantuk”</h3><p class="muted"><b>Fakta:</b> Cahaya + konten justru menunda kantuk dan memotong durasi (Brautsch et al. 2023).</p></div>
-<div class="card"><h3>💊 “Butuh obat tidur biar nyenyak”</h3><p class="muted"><b>Fakta:</b> Remaja umumnya cukup dengan sleep hygiene. Obat hanya atas indikasi dokter.</p></div>
-</div>
-<hr class="sep">
-<h2>Kapan harus cari bantuan?</h2>
-<div class="notice bad">Segera ke Guru BK / UKS / Puskesmas jika: mendengkur keras + henti napas, kantuk berat sampai hampir celaka, insomnia >3 minggu, atau mood sangat terganggu. Bawa hasil <a href="skrining.html">skrining</a> + <a href="diary.html">Sleep Diary</a> 7–14 hari.</div>
-<div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn primary" href="skrining.html">Cek PSQI sekarang</a><a class="btn" href="mitra.html">Lihat alur sekolah & rujukan</a></div>
-<p class="muted" style="margin-top:16px">Sumber: Buysse et al. 1989 (PSQI); Paruthi et al. 2016 (AASM consensus); CDC 2024 (About Sleep); Setyowati & Chung 2021 (validasi Indonesia); Anggreny et al. 2024; Brautsch et al. 2023; Dibben et al. 2023; Chu et al. 2023. Detail di proposal.</p>
-</section>
-<footer><div class="container">SLEEPGEN • Edukasi bukan pengganti konsultasi profesional • <a href="index.html">← Beranda</a></div></footer>
-</div>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="index.html"><img src="assets/img/logo.svg" alt=""><span>SLEEP<span class="gen">GEN</span></span></a>
+        <p>Edukasi bukan pengganti konsultasi profesional. Materi disusun untuk remaja SMA/SMK oleh Kelompok 4 BKP Proyek Independen.</p>
+      </div>
+      <div>
+        <h4>Materi</h4>
+        <div class="footer-links">
+          <a href="#siklus">Pengertian Tidur</a>
+          <a href="#dampak">Manfaat vs Dampak</a>
+          <a href="#tips">Sleep Hygiene</a>
+          <a href="skrining.html">Skrining PSQI</a>
+        </div>
+      </div>
+      <div>
+        <h4>Lanjutkan</h4>
+        <div class="footer-links">
+          <a href="diary.html">Sleep Diary</a>
+          <a href="tantangan.html">Tantangan 7 Hari</a>
+          <a href="progres.html">Progres</a>
+          <a href="index.html">← Beranda</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>SLEEPGEN © 2026 · Sleep Education for Healthy Generation</span>
+      <span>ID anonim perangkat ini: <code data-anon></code></span>
+    </div>
+  </div>
+</footer>
 </body>
 </html>

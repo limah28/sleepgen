@@ -23,8 +23,11 @@ window.SUPABASE_ANON_KEY = "sb_publishable_iGIjp8Ur-slJfJQauOoRqg_4OAaAA8H";
     try{
       window.supabaseClient = window.supabase.createClient(window.SUPABASE_URL, window.SUPABASE_ANON_KEY);
       document.dispatchEvent(new Event('supabase-ready'));
-      const slot = document.getElementById('db-status');
-      if(slot) slot.innerHTML = '<div class="notice info">Terhubung ke database Supabase (mode online, tanpa login, ID anonim).</div>';
+      // Mode online tidak perlu banner; cukup indikator kecil di footer bila ada.
+      document.querySelectorAll('[data-db-status]').forEach(el=>{
+        el.textContent = 'Online';
+        el.title = 'Terhubung ke database Supabase (tanpa login, ID anonim)';
+      });
     }catch(e){ console.error(e); }
   };
   document.head.appendChild(s);

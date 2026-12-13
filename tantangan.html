@@ -3,31 +3,125 @@
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Tantangan 7 Hari — SLEEPGEN</title>
+<meta name="description" content="Tantangan tidur sehat 7 hari: no gawai, jadwal konsisten, rutinitas relaksasi, tanpa kafein sore, dan misi harian lainnya.">
+<link rel="icon" href="assets/img/logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/style.css">
 <script src="assets/js/app.js" defer></script>
 <script src="assets/js/supabase.js" defer></script>
 <script src="assets/js/challenge.js" defer></script>
 </head>
 <body>
-<header class="nav"><div class="nav-inner">
-<div class="brand"><div class="logo">🌙</div> SLEEPGEN</div>
-<nav class="menu">
-<a href="index.html">Beranda</a><a href="edukasi.html">Edukasi</a><a href="skrining.html">Skrining</a><a href="diary.html">Sleep Diary</a><a href="tantangan.html">Tantangan</a><a href="progres.html">Progres</a><a href="mitra.html">Sekolah & Mitra</a><a href="privasi.html">Privasi</a>
-</nav>
-</div></header>
+<header class="nav">
+  <div class="nav-inner">
+    <a class="brand" href="index.html" aria-label="SLEEPGEN — Beranda">
+      <img src="assets/img/logo.svg" alt="">
+      <span>SLEEP<span class="gen">GEN</span></span>
+    </a>
+    <nav class="menu">
+      <a href="index.html">Beranda</a>
+      <a href="edukasi.html">Edukasi</a>
+      <a href="skrining.html">Skrining</a>
+      <a href="diary.html">Catatan Tidur</a>
+      <a href="tantangan.html">Tantangan</a>
+      <a href="progres.html">Progres</a>
+      <a href="mitra.html">Mitra</a>
+      <a href="privasi.html">Privasi</a>
+    </nav>
+  </div>
+</header>
+
 <div class="container">
-<div id="db-status"></div>
-<section>
-<div class="badge">Dukungan perubahan kebiasaan • Sesuai proposal</div>
-<h1>🏆 Tantangan Tidur Sehat 7 Hari</h1>
-<p class="lead">Satu misi per hari. Centang bila selesai — tersimpan otomatis (database + perangkat). Bareng teman sekelas biar konsisten!</p>
-<div class="card"><b id="challengePct">0/7 selesai</b><div class="progress-bar" style="margin-top:8px"><div id="challengeBar" style="width:0%"></div></div></div>
-</section>
-<section><div id="challengeList" class="check-list"></div></section>
-<section>
-<div class="card"><h3>Selesai 7 hari?</h3><p class="muted">Isi <a href="diary.html">Sleep Diary</a> tiap hari + lihat <a href="progres.html">grafik progres</a>. Bila skor PSQI masih Buruk & mengganggu belajar, ajak Guru BK/UKS (lihat <a href="mitra.html">alur rujukan</a>).</p></div>
-</section>
-<footer><div class="container"><a href="index.html">← Beranda</a></div></footer>
+  <div id="db-status"></div>
+
+  <section class="page-hero gold">
+    <div>
+      <span class="eyebrow">Tantangan 7 Hari</span>
+      <h1>Tantangan tidur sehat 7 hari</h1>
+      <p class="lead">Satu misi per hari. Centang bila selesai — tersimpan otomatis di database dan perangkat. Bareng teman sekelas biar lebih konsisten!</p>
+      <div class="hero-chips">
+        <span class="chip">🏆 7 misi harian</span>
+        <span class="chip">✅ Progres otomatis</span>
+        <span class="chip">🤝 Bisa bareng kelas</span>
+      </div>
+    </div>
+    <div class="page-hero-art"><img src="assets/img/trophy.svg" alt="Ilustrasi piala tantangan"></div>
+  </section>
+
+  <div class="challenge-top">
+    <div class="card progress-card">
+      <div class="progress-top">
+        <div>
+          <div class="progress-big"><span id="challengeCount">0/7</span> <span>misi selesai</span></div>
+          <p class="muted" style="margin-top:4px">Mulai dari misi hari ini. Tidak perlu sempurna — yang penting konsisten.</p>
+        </div>
+        <span class="badge teal" id="challengePct">0% selesai</span>
+      </div>
+      <div class="progress-bar"><div id="challengeBar"></div></div>
+    </div>
+    <div class="challenge-side">
+      <img src="assets/img/trophy.svg" alt="">
+      <div>
+        <b>7 hari bisa mengubah kebiasaan</b>
+        <p>Centang satu misi tiap hari. Ulangi tantangan ini kapan pun kamu butuh “reset” jadwal tidur.</p>
+      </div>
+    </div>
+  </div>
+
+  <section class="section-sm">
+    <div id="challengeList" class="day-list"></div>
+  </section>
+
+  <section class="section-sm">
+    <div class="card">
+      <div class="card-head">
+        <div class="icon-tile gold">🏁</div>
+        <div>
+          <h3>Selesai 7 hari?</h3>
+          <p>Lengkapi dengan catatan harian dan evaluasi progres.</p>
+        </div>
+      </div>
+      <p class="muted">Isi <a href="diary.html">Sleep Diary</a> tiap hari + lihat <a href="progres.html">grafik progres</a>. Kalau skor PSQI masih Buruk dan mengganggu belajar, ajak Guru BK/UKS (lihat <a href="mitra.html">alur rujukan</a>).</p>
+      <div class="flex mt-16">
+        <a class="btn primary" href="diary.html">Isi Sleep Diary</a>
+        <a class="btn" href="progres.html">Lihat Progres</a>
+        <a class="btn ghost" href="skrining.html">Ulangi Skrining</a>
+      </div>
+    </div>
+  </section>
 </div>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="index.html"><img src="assets/img/logo.svg" alt=""><span>SLEEP<span class="gen">GEN</span></span></a>
+        <p>Tantangan ini bagian dari dukungan perubahan kebiasaan sesuai proposal BKP Kelompok 4.</p>
+      </div>
+      <div>
+        <h4>Tantangan</h4>
+        <div class="footer-links">
+          <a href="edukasi.html#tips">Panduan Sleep Hygiene</a>
+          <a href="diary.html">Sleep Diary</a>
+          <a href="progres.html">Progres</a>
+        </div>
+      </div>
+      <div>
+        <h4>Bantuan</h4>
+        <div class="footer-links">
+          <a href="mitra.html">Sekolah &amp; Mitra</a>
+          <a href="privasi.html">Privasi</a>
+          <a href="index.html">← Beranda</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>SLEEPGEN © 2026 · Satu misi kecil tiap hari</span>
+      <span>ID anonim: <code data-anon></code></span>
+    </div>
+  </div>
+</footer>
 </body>
 </html>

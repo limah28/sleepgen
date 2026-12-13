@@ -3,64 +3,228 @@
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>SLEEPGEN — Sleep Education for Healthy Generation</title>
+<meta name="description" content="Media edukasi, skrining PSQI, dan pemantauan kebiasaan tidur untuk remaja SMA/SMK. Tanpa login, ID anonim.">
+<link rel="icon" href="assets/img/logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/style.css">
 <script src="assets/js/app.js" defer></script>
 <script src="assets/js/supabase.js" defer></script>
 </head>
 <body>
-<header class="nav"><div class="nav-inner">
-<div class="brand"><div class="logo">🌙</div> SLEEPGEN</div>
-<nav class="menu">
-<a href="index.html">Beranda</a><a href="edukasi.html">Edukasi</a><a href="skrining.html">Skrining</a><a href="diary.html">Sleep Diary</a><a href="tantangan.html">Tantangan</a><a href="progres.html">Progres</a><a href="mitra.html">Sekolah & Mitra</a><a href="privasi.html">Privasi</a>
-</nav>
-</div></header>
+<header class="nav">
+  <div class="nav-inner">
+    <a class="brand" href="index.html" aria-label="SLEEPGEN — Beranda">
+      <img src="assets/img/logo.svg" alt="">
+      <span>SLEEP<span class="gen">GEN</span></span>
+    </a>
+    <nav class="menu">
+      <a href="index.html">Beranda</a>
+      <a href="edukasi.html">Edukasi</a>
+      <a href="skrining.html">Skrining</a>
+      <a href="diary.html">Catatan Tidur</a>
+      <a href="tantangan.html">Tantangan</a>
+      <a href="progres.html">Progres</a>
+      <a href="mitra.html">Mitra</a>
+      <a href="privasi.html">Privasi</a>
+    </nav>
+  </div>
+</header>
+
 <div class="container">
-<div id="db-status"></div>
-<div class="hero">
-<div>
-<div class="badge">BKP Proyek Independen • Institut Kesehatan Payung Negeri Pekanbaru • Kelompok 4</div>
-<h1>Tidur cukup, belajar fokus, generasi sehat.</h1>
-<p class="lead">SLEEPGEN adalah media edukasi + skrining awal + pemantauan kebiasaan tidur untuk remaja SMA/SMK. Tanpa login. Data tersimpan dengan ID anonim di database Supabase (gratis) — aman untuk prototipe sekolah.</p>
-<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px">
-<a class="btn primary" href="skrining.html">📝 Cek Kualitas Tidur (PSQI)</a>
-<a class="btn" href="edukasi.html">📚 Belajar Tidur Sehat</a>
-<a class="btn ghost" href="diary.html">🌙 Isi Sleep Diary</a>
+  <div id="db-status"></div>
+
+  <section class="hero">
+    <div class="hero-art">
+      <img src="assets/img/hero-book.svg" alt="Ilustrasi buku terbuka, bulan sabit, dan bintang">
+    </div>
+    <div class="hero-copy">
+      <span class="eyebrow">BKP Proyek Independen · Kelompok 4</span>
+      <h1 class="wordmark">SLEEPGEN</h1>
+      <p class="tagline">Sleep Education for Healthy Generation</p>
+      <p class="lead">Tidur cukup, belajar fokus, generasi sehat. Media edukasi, skrining awal, dan pemantauan kebiasaan tidur untuk remaja SMA/SMK — tanpa login, dengan ID anonim.</p>
+      <div class="hero-actions">
+        <a class="btn primary" href="skrining.html">Mulai Skrining
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+        <a class="btn teal" href="edukasi.html">Jelajahi Edukasi</a>
+      </div>
+      <div class="hero-note">
+        <span>Tanpa login</span>
+        <span>ID anonim</span>
+        <span>Ramah remaja</span>
+      </div>
+    </div>
+  </section>
+
+  <div class="hero-facts">
+    <div class="fact">
+      <div class="fi">⏰</div>
+      <div><div class="v">8–10 jam</div><div class="k">Kebutuhan tidur remaja per malam (AASM, Paruthi et al. 2016)</div></div>
+    </div>
+    <div class="fact">
+      <div class="fi">📊</div>
+      <div><div class="v">68,7%</div><div class="k">Siswa SMK Perbankan Riau 2024 dilaporkan kualitas tidur buruk (bahan awal proposal)</div></div>
+    </div>
+    <div class="fact">
+      <div class="fi">🌙</div>
+      <div><div class="v">7 hari</div><div class="k">Tantangan tidur sehat + Sleep Diary + pengingat teratur</div></div>
+    </div>
+  </div>
+
+  <section class="section">
+    <div class="section-head center">
+      <span class="eyebrow">Jelajahi SLEEPGEN</span>
+      <h2>Semua yang kamu butuhkan untuk tidur lebih sehat</h2>
+      <p>Mulai dari memahami siklus tidur, mengenali tanda kurang tidur, sampai membangun kebiasaan baru satu langkah setiap hari.</p>
+    </div>
+    <div class="explore-grid">
+      <a class="explore-card" href="edukasi.html#siklus">
+        <div class="explore-art navy"><img src="assets/img/explore-sleepcycle.svg" alt="Ilustrasi siklus tidur"></div>
+        <div class="explore-body">
+          <h3>Kenali Siklus Tidurmu</h3>
+          <p>Pahami tahapan tidur dan kenapa jam tidur yang konsisten bikin bangun terasa lebih segar.</p>
+          <span class="explore-link">Pelajari →</span>
+        </div>
+      </a>
+      <a class="explore-card" href="edukasi.html#dampak">
+        <div class="explore-art cream"><img src="assets/img/explore-class.svg" alt="Ilustrasi siswa mengantuk di kelas"></div>
+        <div class="explore-body">
+          <h3>Ngantuk di Kelas?</h3>
+          <p>Kurang tidur bukan sekadar lelah. Lihat dampaknya pada fokus, mood, imun, dan prestasi belajar.</p>
+          <span class="explore-link">Cek dampak →</span>
+        </div>
+      </a>
+      <a class="explore-card" href="edukasi.html#tips">
+        <div class="explore-art lav"><img src="assets/img/explore-steps.svg" alt="Ilustrasi langkah tidur sehat"></div>
+        <div class="explore-body">
+          <h3>8 Langkah Tidur Sehat</h3>
+          <p>Panduan praktis sleep hygiene versi remaja: dari digital detox sampai kamar yang nyaman.</p>
+          <span class="explore-link">Lihat langkah →</span>
+        </div>
+      </a>
+    </div>
+  </section>
+
+  <section class="section" id="fitur">
+    <div class="section-head center">
+      <span class="eyebrow">Fitur</span>
+      <h2>6 fitur dalam 1 website</h2>
+      <p>Sesuai proposal BAB II: edukasi, skrining, pencatatan, pengingat, tantangan, dan pemantauan.</p>
+    </div>
+    <div class="feature-grid">
+      <div class="feature-card">
+        <div class="ficon">📚</div>
+        <h3>1. Edukasi Tidur</h3>
+        <p>Pentingnya tidur, kebutuhan remaja, dampak kurang tidur, faktor pengganggu, dan tips sleep hygiene bahasa remaja.</p>
+        <a href="edukasi.html">Buka materi →</a>
+      </div>
+      <div class="feature-card">
+        <div class="ficon">📝</div>
+        <h3>2. Skrining PSQI</h3>
+        <p>Kuesioner Pittsburgh Sleep Quality Index untuk 1 bulan terakhir. Skor 0–21, &gt;5 = Buruk. Skrining, bukan diagnosis.</p>
+        <a href="skrining.html">Mulai skrining →</a>
+      </div>
+      <div class="feature-card">
+        <div class="ficon">🌙</div>
+        <h3>3. Sleep Diary</h3>
+        <p>Catat jam tidur, jam bangun, durasi otomatis, dan kebiasaan sebelum tidur. Bahan edukasi & tindak lanjut BK/UKS.</p>
+        <a href="diary.html">Catat sekarang →</a>
+      </div>
+      <div class="feature-card">
+        <div class="ficon">⏰</div>
+        <h3>4. Sleep Reminder</h3>
+        <p>Pengingat jam tidur & bangun agar jadwal teratur. Notifikasi browser, tanpa login.</p>
+        <a href="diary.html#reminder">Atur pengingat →</a>
+      </div>
+      <div class="feature-card">
+        <div class="ficon">🏆</div>
+        <h3>5. Tantangan 7 Hari</h3>
+        <p>No gawai sebelum tidur, jadwal konsisten, rutinitas relaksasi, tanpa kafein sore, dan misi lain.</p>
+        <a href="tantangan.html">Ikut tantangan →</a>
+      </div>
+      <div class="feature-card">
+        <div class="ficon">📊</div>
+        <h3>6. Progres</h3>
+        <p>Grafik tren durasi, ringkasan target 8–10 jam, dan riwayat skrining. Bisa dibawa ke BK/UKS/Puskesmas.</p>
+        <a href="progres.html">Lihat progres →</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-head">
+      <span class="eyebrow">Cara pakai</span>
+      <h2>Mulai tanpa login, cukup 2 menit tiap pagi</h2>
+    </div>
+    <div class="steps">
+      <div class="step-card">
+        <div class="step-num">1</div>
+        <h3>Kenali dirimu</h3>
+        <p>Buka website, otomatis dapat <b>ID anonim</b> (<code data-anon>…</code>). Opsional, isi Kode Siswa dari Guru BK agar bisa direkap tanpa nama.</p>
+        <label for="kodeSiswaGlobal">Kode Siswa (opsional)</label>
+        <input id="kodeSiswaGlobal" placeholder="misal: X-IPA-1-07">
+      </div>
+      <div class="step-card">
+        <div class="step-num">2</div>
+        <h3>Skrining & catat</h3>
+        <p>Isi <a href="skrining.html">PSQI</a> satu kali, lalu isi <a href="diary.html">Sleep Diary</a> tiap pagi. Ikuti <a href="tantangan.html">tantangan 7 hari</a> untuk membangun kebiasaan.</p>
+      </div>
+      <div class="step-card">
+        <div class="step-num">3</div>
+        <h3>Pantau & tindak lanjut</h3>
+        <p>Lihat <a href="progres.html">Progres</a>. Kalau skor Buruk menetap atau mengganggu belajar, konsultasi ke BK/UKS/Puskesmas (lihat <a href="mitra.html">alur rujukan</a>).</p>
+      </div>
+    </div>
+    <div class="notice">Hasil skrining PSQI adalah <b>gambaran awal, bukan diagnosis medis</b>. Penggunaan PSQI mengikuti ketentuan instrumen + versi bahasa Indonesia yang valid (Setyowati &amp; Chung 2021).</div>
+  </section>
+
+  <section class="section-sm">
+    <div class="cta-band">
+      <div>
+        <h2>Siap tidur lebih sehat malam ini?</h2>
+        <p>Mulai dari skrining 5 menit, lalu catat tidurmu setiap pagi. Perubahan kecil yang konsisten lebih kuat daripada begadang sekali.</p>
+      </div>
+      <div class="cta-actions">
+        <a class="btn gold" href="skrining.html">Cek Kualitas Tidur</a>
+        <a class="btn white" href="diary.html">Isi Sleep Diary</a>
+      </div>
+    </div>
+  </section>
 </div>
-<div class="kpi">
-<div class="card"><div class="stat">68,7%</div><div class="muted">siswa SMK Perbankan Riau 2024 dilaporkan kualitas tidur buruk (bahan awal proposal — verifikasi artikel asli sebelum publikasi)</div></div>
-<div class="card"><div class="stat">8–10 jam</div><div class="muted">kebutuhan tidur remaja per malam (AASM — Paruthi et al. 2016)</div></div>
-<div class="card"><div class="stat">7 hari</div><div class="muted">tantangan tidur sehat + Sleep Diary + Reminder</div></div>
-</div>
-</div>
-<div class="card" style="text-align:center">
-<div class="moon">😴🌙📱</div>
-<h3>Kenapa remaja sering begadang?</h3>
-<p class="muted">Main HP, medsos, nonton video, atau tugas hingga larut → waktu tidur berkurang → ngantuk di kelas, sulit konsentrasi, kurang semangat.</p>
-<a class="btn small" href="edukasi.html">Pelajari dampak & solusinya →</a>
-</div>
-</div>
-<section>
-<h2>6 Fitur dalam 1 Website</h2>
-<p class="muted">Sesuai proposal BAB II: edukasi, skrining, pencatatan, pengingat, tantangan, pemantauan.</p>
-<div class="grid c3">
-<div class="card"><h3>📚 1. Edukasi Tidur</h3><p class="muted">Pentingnya tidur, kebutuhan remaja, dampak kurang tidur, faktor pengganggu, tips sleep hygiene bahasa remaja.</p><a href="edukasi.html">Buka →</a></div>
-<div class="card"><h3>📝 2. Skrining PSQI</h3><p class="muted">Kuesioner Pittsburgh Sleep Quality Index 1 bulan terakhir. Skor 0–21, &gt;5 = Buruk. Skrining, bukan diagnosis.</p><a href="skrining.html">Mulai skrining →</a></div>
-<div class="card"><h3>🌙 3. Sleep Diary</h3><p class="muted">Catat jam tidur, jam bangun, durasi otomatis, kebiasaan sebelum tidur. Bahan edukasi & tindak lanjut BK/UKS.</p><a href="diary.html">Catat →</a></div>
-<div class="card"><h3>⏰ 4. Sleep Reminder</h3><p class="muted">Pengingat jam tidur & bangun agar jadwal teratur. Notifikasi browser, tanpa login.</p><a href="diary.html#reminder">Atur →</a></div>
-<div class="card"><h3>🏆 5. Tantangan 7 Hari</h3><p class="muted">No gawai sebelum tidur, jadwal konsisten, rutinitas relaksasi, tanpa kafein sore, dll.</p><a href="tantangan.html">Ikut →</a></div>
-<div class="card"><h3>📊 6. Progres</h3><p class="muted">Grafik tren durasi, ringkasan 8–10 jam, riwayat skrining. Bisa dibawa ke BK/UKS/Puskesmas.</p><a href="progres.html">Lihat →</a></div>
-</div>
-</section>
-<section>
-<h2>Cara pakai (tanpa login)</h2>
-<div class="grid c3">
-<div class="card"><h3>Langkah 1</h3><p class="muted">Buka website, otomatis dapat <b>ID anonim</b> (<code data-anon>…</code>). Opsional isi <b>Kode Siswa</b> dari Guru BK agar bisa direkap sekolah tanpa nama.</p><label>Kode Siswa (opsional)</label><input id="kodeSiswaGlobal" placeholder="misal: X-IPA-1-07"></div>
-<div class="card"><h3>Langkah 2</h3><p class="muted">Isi <a href="skrining.html">PSQI</a> 1x, lalu isi <a href="diary.html">Sleep Diary</a> tiap pagi (2 menit). Ikuti <a href="tantangan.html">tantangan</a>.</p></div>
-<div class="card"><h3>Langkah 3</h3><p class="muted">Pantau di <a href="progres.html">Progres</a>. Jika skor Buruk menetap / mengganggu belajar → konsultasi ke BK/UKS/Puskesmas (lihat <a href="mitra.html">alur rujukan</a>).</p></div>
-</div>
-<div class="notice">Hasil skrining PSQI adalah <b>gambaran awal, bukan diagnosis medis</b>. Penggunaan PSQI mengikuti ketentuan instrumen + versi bahasa Indonesia yang valid (Setyowati & Chung 2021).</div>
-</section>
-<footer><div class="container">SLEEPGEN • BKP Proyek Independen Kelompok 4 • Pembimbing: Ns. Rina Herniyanti, M.Kep • ID anonim perangkat ini: <code data-anon></code> • <a href="privasi.html">Privasi & Persetujuan</a></div></footer>
-</div>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="index.html"><img src="assets/img/logo.svg" alt=""><span>SLEEP<span class="gen">GEN</span></span></a>
+        <p>Sleep Education for Healthy Generation. Media edukasi + skrining awal + pemantauan kebiasaan tidur remaja SMA/SMK.</p>
+      </div>
+      <div>
+        <h4>Jelajahi</h4>
+        <div class="footer-links">
+          <a href="edukasi.html">Edukasi Tidur</a>
+          <a href="skrining.html">Skrining PSQI</a>
+          <a href="diary.html">Sleep Diary</a>
+          <a href="tantangan.html">Tantangan 7 Hari</a>
+          <a href="progres.html">Progres</a>
+        </div>
+      </div>
+      <div>
+        <h4>Tentang</h4>
+        <div class="footer-links">
+          <a href="mitra.html">Sekolah &amp; Mitra</a>
+          <a href="privasi.html">Privasi &amp; Persetujuan</a>
+        </div>
+        <p class="footer-contact" style="margin-top:10px">BKP Proyek Independen Kelompok 4<br>Institut Kesehatan Payung Negeri Pekanbaru<br>Pembimbing: Ns. Rina Herniyanti, M.Kep</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>SLEEPGEN © 2026 · Edukasi bukan pengganti konsultasi profesional</span>
+      <span>ID anonim perangkat ini: <code data-anon></code></span>
+    </div>
+  </div>
+</footer>
 </body>
 </html>

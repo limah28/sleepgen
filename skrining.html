@@ -3,67 +3,205 @@
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Skrining PSQI — SLEEPGEN</title>
+<meta name="description" content="Skrining kualitas tidur PSQI untuk remaja. 9 pertanyaan, ±5 menit, hasil skor 0–21. Bukan diagnosis medis.">
+<link rel="icon" href="assets/img/logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/style.css">
 <script src="assets/js/app.js" defer></script>
 <script src="assets/js/supabase.js" defer></script>
 <script src="assets/js/psqi.js" defer></script>
 </head>
 <body>
-<header class="nav"><div class="nav-inner">
-<div class="brand"><div class="logo">🌙</div> SLEEPGEN</div>
-<nav class="menu">
-<a href="index.html">Beranda</a><a href="edukasi.html">Edukasi</a><a href="skrining.html">Skrining</a><a href="diary.html">Sleep Diary</a><a href="tantangan.html">Tantangan</a><a href="progres.html">Progres</a><a href="mitra.html">Sekolah & Mitra</a><a href="privasi.html">Privasi</a>
-</nav>
-</div></header>
+<header class="nav">
+  <div class="nav-inner">
+    <a class="brand" href="index.html" aria-label="SLEEPGEN — Beranda">
+      <img src="assets/img/logo.svg" alt="">
+      <span>SLEEP<span class="gen">GEN</span></span>
+    </a>
+    <nav class="menu">
+      <a href="index.html">Beranda</a>
+      <a href="edukasi.html">Edukasi</a>
+      <a href="skrining.html">Skrining</a>
+      <a href="diary.html">Catatan Tidur</a>
+      <a href="tantangan.html">Tantangan</a>
+      <a href="progres.html">Progres</a>
+      <a href="mitra.html">Mitra</a>
+      <a href="privasi.html">Privasi</a>
+    </nav>
+  </div>
+</header>
+
 <div class="container">
-<div id="db-status"></div>
-<section>
-<div class="badge">Skrining awal • Periode 1 bulan terakhir • Bukan diagnosis</div>
-<h1>Skrining Kualitas Tidur (PSQI)</h1>
-<p class="lead">Pittsburgh Sleep Quality Index — Buysse et al. 1989, versi bahasa Indonesia (Setyowati & Chung 2021). Jawab sesuai kondisi <b>1 bulan terakhir</b>. Butuh ±5 menit.</p>
-<div class="notice">Hasil <b>0–21</b>. Skor <b>&gt;5 = Buruk (skrining)</b>. Ini <b>bukan diagnosis medis</b> dan tidak untuk memberi label. Jika mengganggu sekolah, konsultasi ke BK/UKS/Puskesmas. Penggunaan instrumen mengikuti ketentuan pemilik instrumen.</div>
-<label>Kode Siswa (opsional, dari Guru BK)</label>
-<input id="kodeSiswaGlobal" placeholder="misal: XII-IPA-2-05" style="max-width:320px">
-</section>
-<section>
-<form id="psqiForm" class="card">
-<h3>A. Pola tidur</h3>
-<div class="form-row">
-<div><label>1. Jam biasa mulai tidur malam (Q1)</label><input type="time" name="q1" required value="23:00"></div>
-<div><label>3. Jam biasa bangun pagi (Q3)</label><input type="time" name="q3" required value="06:00"></div>
+  <div id="db-status"></div>
+
+  <section class="page-hero lav">
+    <div>
+      <span class="eyebrow">Skrining Awal</span>
+      <h1>Skrining kualitas tidur (PSQI)</h1>
+      <p class="lead">Pittsburgh Sleep Quality Index — Buysse et al. 1989, versi bahasa Indonesia (Setyowati &amp; Chung 2021). Jawab sesuai kondisi <b>1 bulan terakhir</b>. Butuh ±5 menit.</p>
+      <div class="hero-chips">
+        <span class="chip">🕒 ±5 menit</span>
+        <span class="chip">📅 1 bulan terakhir</span>
+        <span class="chip">🔒 Tanpa login</span>
+        <span class="chip">ℹ️ Bukan diagnosis</span>
+      </div>
+    </div>
+    <div class="page-hero-art"><img src="assets/img/skrining-sleep.svg" alt="Ilustrasi remaja tidur dengan bulan"></div>
+  </section>
+
+  <div class="screen-layout">
+    <div>
+      <form id="psqiForm" class="card form-card">
+        <div class="card-head">
+          <div class="icon-tile lav">📝</div>
+          <div>
+            <h2 style="font-size:20px">Kuesioner PSQI</h2>
+            <p>Jawab dengan jujur sesuai kebiasaanmu. Tidak ada jawaban benar atau salah.</p>
+          </div>
+        </div>
+
+        <label for="kodeSiswaGlobal">Kode Siswa (opsional, dari Guru BK)</label>
+        <input id="kodeSiswaGlobal" placeholder="misal: XII-IPA-2-05">
+
+        <div class="notice info">Hasil skor <b>0–21</b>. Skor <b>&gt;5 = Buruk (skrining)</b>. Ini <b>bukan diagnosis medis</b> dan tidak untuk memberi label. Jika mengganggu sekolah, konsultasi ke BK/UKS/Puskesmas.</div>
+
+        <fieldset class="q-group">
+          <legend>A. Pola Tidur</legend>
+          <div class="q-item">
+            <div class="q-label"><span class="q-num">1</span><span>Jam berapa kamu biasanya pergi tidur di malam hari?<span class="q-help">Q1 — waktu mulai tidur</span></span></div>
+            <input type="time" name="q1" required value="23:00" aria-label="Jam biasa mulai tidur">
+          </div>
+          <div class="q-item">
+            <div class="q-label"><span class="q-num">2</span><span>Berapa lama kamu membutuhkan waktu untuk tertidur?<span class="q-help">Q2 — dalam menit</span></span></div>
+            <input type="number" name="q2" min="0" max="300" required value="20" aria-label="Menit untuk tertidur">
+          </div>
+          <div class="q-item">
+            <div class="q-label"><span class="q-num">3</span><span>Jam berapa kamu biasanya bangun pagi?<span class="q-help">Q3 — waktu bangun</span></span></div>
+            <input type="time" name="q3" required value="06:00" aria-label="Jam biasa bangun">
+          </div>
+          <div class="q-item">
+            <div class="q-label"><span class="q-num">4</span><span>Berapa jam total tidur nyenyak yang kamu dapatkan?<span class="q-help">Q4 — jam tidur efektif, bukan di tempat tidur</span></span></div>
+            <input type="number" name="q4" step="0.5" min="0" max="14" required value="6.5" aria-label="Jam tidur efektif">
+          </div>
+        </fieldset>
+
+        <fieldset class="q-group">
+          <legend>B. Selama 1 bulan terakhir, seberapa sering…</legend>
+          <p class="q-group-note">0 = Tidak pernah · 1 = &lt;1x/minggu · 2 = 1–2x/minggu · 3 = ≥3x/minggu</p>
+          <div id="q5wrap" class="q-mini-grid"></div>
+          <div class="q-item full" style="margin-top:10px">
+            <div class="q-label"><span class="q-num">5j</span><span>Sebutkan gangguan lain (opsional)<span class="q-help">Q5j — teks bebas</span></span></div>
+            <input name="q5j_teks" placeholder="misal: berisik, tugas menumpuk" aria-label="Gangguan lain">
+          </div>
+        </fieldset>
+
+        <fieldset class="q-group">
+          <legend>C. Penilaian Umum</legend>
+          <div class="q-item">
+            <div class="q-label"><span class="q-num">6</span><span>Bagaimana kualitas tidurmu secara keseluruhan?<span class="q-help">Q6</span></span></div>
+            <select name="q6" aria-label="Kualitas tidur keseluruhan">
+              <option value="0">0 · Sangat baik</option>
+              <option value="1" selected>1 · Cukup baik</option>
+              <option value="2">2 · Cukup buruk</option>
+              <option value="3">3 · Sangat buruk</option>
+            </select>
+          </div>
+          <div class="q-item">
+            <div class="q-label"><span class="q-num">7</span><span>Seberapa sering minum obat tidur (resep/dokter/bebas)?<span class="q-help">Q7</span></span></div>
+            <select name="q7" aria-label="Frekuensi minum obat tidur">
+              <option value="0" selected>0 · Tidak pernah</option>
+              <option value="1">1 · &lt;1x/minggu</option>
+              <option value="2">2 · 1–2x/minggu</option>
+              <option value="3">3 · ≥3x/minggu</option>
+            </select>
+          </div>
+          <div class="q-item">
+            <div class="q-label"><span class="q-num">8</span><span>Seberapa sering sulit tetap terjaga saat belajar/makan/beraktivitas?<span class="q-help">Q8</span></span></div>
+            <select name="q8" aria-label="Kesulitan tetap terjaga">
+              <option value="0">0 · Tidak pernah</option>
+              <option value="1" selected>1 · &lt;1x/minggu</option>
+              <option value="2">2 · 1–2x/minggu</option>
+              <option value="3">3 · ≥3x/minggu</option>
+            </select>
+          </div>
+          <div class="q-item">
+            <div class="q-label"><span class="q-num">9</span><span>Seberapa sulit menjaga semangat menyelesaikan tugas?<span class="q-help">Q9</span></span></div>
+            <select name="q9" aria-label="Kesulitan menjaga semangat">
+              <option value="0">0 · Tidak ada masalah</option>
+              <option value="1" selected>1 · Sedikit masalah</option>
+              <option value="2">2 · Cukup masalah</option>
+              <option value="3">3 · Sangat bermasalah</option>
+            </select>
+          </div>
+        </fieldset>
+
+        <button class="btn primary block" type="submit" style="margin-top:8px">Hitung Skor PSQI</button>
+        <p class="muted center" style="margin-top:10px;font-size:11.5px">Data tersimpan dengan ID anonim. Hasil bisa dibawa ke Guru BK / UKS.</p>
+      </form>
+
+      <div id="hasil"></div>
+    </div>
+
+    <aside class="side-sticky">
+      <div class="side-illustration">
+        <img src="assets/img/skrining-sleep.svg" alt="">
+      </div>
+      <div class="card side-card">
+        <h3>Kenapa skrining penting?</h3>
+        <p>Skrining membantu kamu menyadari pola tidur yang mungkin selama ini diabaikan.</p>
+        <ul class="side-list">
+          <li><span class="dot"></span><span>Mengukur kualitas tidur <b>1 bulan terakhir</b>.</span></li>
+          <li><span class="dot"></span><span>Menjadi bahan diskusi dengan <b>Guru BK / UKS</b>.</span></li>
+          <li><span class="dot"></span><span>Bukan label — hanya <b>gambaran awal</b>.</span></li>
+        </ul>
+      </div>
+      <div class="card side-card">
+        <h3>Memahami 7 komponen PSQI</h3>
+        <p>C1 kualitas subjektif · C2 latensi · C3 durasi · C4 efisiensi · C5 gangguan · C6 obat · C7 disfungsi siang. Masing-masing 0–3.</p>
+        <div id="komponen" class="komponen-table"><p class="muted" style="font-size:11px">Skor komponen muncul setelah kamu menghitung skor.</p></div>
+      </div>
+      <div class="notice" style="margin:0;font-size:11.5px">
+        Hasil PSQI bukan diagnosis medis. Jika skor Buruk menetap &amp; mengganggu sekolah, konsultasi ke BK/UKS/Puskesmas.
+      </div>
+      <a class="btn small block" href="progres.html">Lihat Progres →</a>
+    </aside>
+  </div>
 </div>
-<div class="form-row">
-<div><label>2. Berapa menit biasanya butuh waktu untuk tertidur? (Q2)</label><input type="number" name="q2" min="0" max="300" required value="20"></div>
-<div><label>4. Berapa jam tidur efektif per malam? (Q4, bukan di tempat tidur)</label><input type="number" name="q4" step="0.5" min="0" max="14" required value="6.5"></div>
-</div>
-<h3 style="margin-top:20px">B. Selama 1 bulan terakhir, seberapa sering ...</h3>
-<p class="muted">0=Tidak pernah • 1=&lt;1x/minggu • 2=1-2x/minggu • 3=≥3x/minggu</p>
-<div id="q5wrap"></div>
-<label>Sebutkan gangguan lain (Q5j teks, opsional)</label>
-<input name="q5j_teks" placeholder="misal: berisik, tugas menumpuk">
-<h3 style="margin-top:20px">C. Penilaian umum</h3>
-<label>6. Bagaimana kualitas tidurmu secara keseluruhan? (Q6)</label>
-<select name="q6"><option value="0">0 - Sangat baik</option><option value="1" selected>1 - Cukup baik</option><option value="2">2 - Cukup buruk</option><option value="3">3 - Sangat buruk</option></select>
-<label>7. Seberapa sering minum obat tidur (resep/dokter/bebas)? (Q7)</label>
-<select name="q7"><option value="0" selected>0 - Tidak pernah</option><option value="1">1 - &lt;1x/minggu</option><option value="2">2 - 1-2x/minggu</option><option value="3">3 - ≥3x/minggu</option></select>
-<label>8. Seberapa sering sulit tetap terjaga saat belajar/makan/beraktivitas? (Q8)</label>
-<select name="q8"><option value="0">0 - Tidak pernah</option><option value="1" selected>1 - &lt;1x/minggu</option><option value="2">2 - 1-2x/minggu</option><option value="3">3 - ≥3x/minggu</option></select>
-<label>9. Seberapa sulit menjaga semangat menyelesaikan tugas? (Q9)</label>
-<select name="q9"><option value="0">0 - Tidak ada masalah</option><option value="1" selected>1 - Sedikit masalah</option><option value="2">2 - Cukup masalah</option><option value="3">3 - Sangat bermasalah</option></select>
-<div style="margin-top:18px;display:flex;gap:10px;flex-wrap:wrap">
-<button class="btn primary" type="submit">Hitung Skor & Simpan</button>
-<a class="btn ghost" href="progres.html">Lihat Progres →</a>
-</div>
-</form>
-<div id="hasil"></div>
-</section>
-<section class="card">
-<h3>Memahami 7 komponen PSQI</h3>
-<p class="muted">C1 kualitas subjektif • C2 latensi • C3 durasi • C4 efisiensi • C5 gangguan • C6 obat • C7 disfungsi siang. Masing-masing 0–3. Total = jumlah ketujuhnya.</p>
-<div id="komponen"></div>
-</section>
-<footer><div class="container"><a href="index.html">← Beranda</a> • ID anonim: <code data-anon></code></div></footer>
-</div>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="index.html"><img src="assets/img/logo.svg" alt=""><span>SLEEP<span class="gen">GEN</span></span></a>
+        <p>Pittsburgh Sleep Quality Index versi bahasa Indonesia. Instrumen digunakan sesuai ketentuan pemilik instrumen.</p>
+      </div>
+      <div>
+        <h4>Lanjutkan</h4>
+        <div class="footer-links">
+          <a href="diary.html">Isi Sleep Diary</a>
+          <a href="tantangan.html">Tantangan 7 Hari</a>
+          <a href="progres.html">Lihat Progres</a>
+          <a href="edukasi.html">Edukasi Tidur</a>
+        </div>
+      </div>
+      <div>
+        <h4>Bantuan</h4>
+        <div class="footer-links">
+          <a href="mitra.html">Alur Rujukan Sekolah</a>
+          <a href="privasi.html">Privasi &amp; Persetujuan</a>
+          <a href="index.html">← Beranda</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>SLEEPGEN © 2026 · Skrining awal, bukan diagnosis</span>
+      <span>ID anonim: <code data-anon></code></span>
+    </div>
+  </div>
+</footer>
+
 <script>
 const Q5 = [
  ['q5a','Sulit tertidur dalam 30 menit'],
@@ -79,7 +217,13 @@ const Q5 = [
 ];
 document.addEventListener('DOMContentLoaded', ()=>{
   const w = document.getElementById('q5wrap');
-  w.innerHTML = Q5.map(([k,l])=>`<label>${l}</label><select name="${k}"><option value="0">0 - Tidak pernah</option><option value="1">1 - <1x/minggu</option><option value="2">2 - 1-2x/minggu</option><option value="3">3 - ≥3x/minggu</option></select>`).join('');
+  w.innerHTML = Q5.map(([k,l])=>
+    `<div class="q-mini"><label for="sel_${k}">${l}</label><select id="sel_${k}" name="${k}">
+      <option value="0">0 · Tidak pernah</option>
+      <option value="1">1 · &lt;1x/minggu</option>
+      <option value="2">2 · 1–2x/minggu</option>
+      <option value="3">3 · ≥3x/minggu</option>
+    </select></div>`).join('');
   document.getElementById('psqiForm').addEventListener('submit', async (e)=>{
     e.preventDefault();
     const fd = new FormData(e.target);
@@ -89,11 +233,11 @@ document.addEventListener('DOMContentLoaded', ()=>{
     document.getElementById('hasil').innerHTML =
       `<div class="result ${h.kategori==='Baik'?'good':'bad'}">Skor PSQI: ${h.total} / 21 — ${h.kategori.toUpperCase()}</div>
        <div class="notice ${h.kategori==='Baik'?'good':'bad'}"><b>${it.judul}</b><br>${it.saran}</div>
-       <div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn" href="diary.html">Isi Sleep Diary →</a><a class="btn" href="tantangan.html">Ikut Tantangan 7 Hari →</a></div>`;
+       <div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn teal" href="diary.html">Isi Sleep Diary →</a><a class="btn" href="tantangan.html">Ikut Tantangan 7 Hari →</a><a class="btn ghost" href="progres.html">Lihat Progres →</a></div>`;
     document.getElementById('komponen').innerHTML =
       `<table><tr><th>C1</th><th>C2</th><th>C3</th><th>C4</th><th>C5</th><th>C6</th><th>C7</th><th>Total</th></tr>
        <tr><td>${h.C1}</td><td>${h.C2}</td><td>${h.C3}</td><td>${h.C4}</td><td>${h.C5}</td><td>${h.C6}</td><td>${h.C7}</td><td><b>${h.total}</b></td></tr></table>`;
-    window.scrollTo({top: document.getElementById('hasil').offsetTop-80, behavior:'smooth'});
+    window.scrollTo({top: document.getElementById('hasil').offsetTop-90, behavior:'smooth'});
     await window.Db.insert('screenings', {
       total_skor: h.total, kategori: h.kategori,
       c1:h.C1,c2:h.C2,c3:h.C3,c4:h.C4,c5:h.C5,c6:h.C6,c7:h.C7,
