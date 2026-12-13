@@ -292,3 +292,14 @@ grant execute on function public.sg_delete_my_data(text) to anon, authenticated;
 --   select coalesce(kode_siswa, anon_id) as siswa,
 --          count(*) filter (where selesai) as misi_selesai
 --   from challenges group by 1 order by 2 desc;
+
+-- =====================================================================
+-- VERIFIKASI OTOMATIS: hasil Run harus menampilkan 3 baris fungsi di bawah.
+-- Jika yang muncul 0 rows, berarti script di atas gagal di tengah jalan
+-- (cek pesan error merah) atau yang di-paste bukan file v2.1 ini.
+-- =====================================================================
+select proname as fungsi_rpc_aktif from pg_proc p
+join pg_namespace n on n.oid = p.pronamespace
+where n.nspname = 'public'
+and proname in ('sg_save','sg_list','sg_delete_my_data')
+order by 1;
