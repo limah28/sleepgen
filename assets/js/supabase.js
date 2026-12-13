@@ -7,7 +7,7 @@
 // Untuk mengaktifkan database online:
 //   1. Buat project di supabase.com, jalankan seluruh isi supabase/schema.sql di SQL Editor.
 //   2. Isi 2 nilai di bawah dari Project Settings > API (Project URL & anon/publishable key):
-window.SUPABASE_URL = "https://wtdtspqggwvuyomfkvuj.supabase.co";
+window.SUPABASE_URL = "https://wtdtspqqgwvuyomfkvuj.supabase.co";
 window.SUPABASE_ANON_KEY = "sb_publishable_iGIjp8Ur-slJfJQauOoRqg_4OAaAA8H";
 
 (function(){
