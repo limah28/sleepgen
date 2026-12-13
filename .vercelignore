@@ -1,0 +1,8 @@
+docs/
+IMG-*.jpg
+VID-*.mp4
+*.pdf
+supabase/
+README*.md
+HANDOVER.md
+.vercel/

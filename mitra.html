@@ -2,12 +2,13 @@
 <html lang="id">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Sekolah &amp; Mitra — SLEEPGEN</title>
-<meta name="description" content="Panduan penggunaan SLEEPGEN untuk UKS, Guru BK, dan Puskesmas, lengkap dengan alur rujukan.">
+<title>Untuk Sekolah &amp; Mitra — SLEEPGEN</title>
+<meta name="description" content="Panduan pemanfaatan SLEEPGEN untuk UKS, Guru BK, dan Puskesmas beserta alur pendampingan dan rujukan siswa.">
 <link rel="icon" href="assets/img/logo.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script>(function(){try{var t=localStorage.getItem('sleepgen_theme');document.documentElement.dataset.theme=(t?t==='dark':matchMedia('(prefers-color-scheme:dark)').matches)?'dark':'light';}catch(e){}})();</script>
 <link rel="stylesheet" href="assets/css/style.css">
 <script src="assets/js/app.js" defer></script>
 <script src="assets/js/supabase.js" defer></script>
@@ -26,49 +27,47 @@
       <a href="diary.html">Catatan Tidur</a>
       <a href="tantangan.html">Tantangan</a>
       <a href="progres.html">Progres</a>
-      <a href="mitra.html">Mitra</a>
-      <a href="privasi.html">Privasi</a>
     </nav>
   </div>
 </header>
 
-<div class="container">
+<main class="container">
   <div id="db-status"></div>
 
   <section class="page-hero mint">
     <div>
       <span class="eyebrow">Keberlanjutan Program</span>
-      <h1>Untuk sekolah &amp; mitra</h1>
-      <p class="lead">SLEEPGEN dirancang dipakai berkelanjutan setelah BKP: materi bisa diakses ulang, diary berkala, tantangan diulang, dan evaluasi melalui penggunaan + tanggapan pengguna.</p>
+      <h1>Panduan untuk sekolah &amp; mitra</h1>
+      <p class="lead">SLEEPGEN dirancang agar dapat digunakan secara berkelanjutan bersama UKS, Guru BK, dan Puskesmas — sebagai media edukasi, skrining awal, dan bahan diskusi tindak lanjut.</p>
       <div class="hero-chips">
-        <span class="chip">🏫 UKS</span>
-        <span class="chip">🧑‍🏫 Guru BK</span>
-        <span class="chip">🏥 Puskesmas</span>
+        <span class="chip"><svg viewBox="0 0 24 24"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-6h6v6"/></svg> UKS</span>
+        <span class="chip"><svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg> Guru BK</span>
+        <span class="chip"><svg viewBox="0 0 24 24"><path d="M12 6v12M6 12h12"/><rect x="3" y="3" width="18" height="18" rx="3"/></svg> Puskesmas</span>
       </div>
     </div>
-    <div class="page-hero-art"><img src="assets/img/school.svg" alt="Ilustrasi sekolah"></div>
+    <div class="page-hero-art"><img src="assets/img/school.svg" alt="Ilustrasi sekolah mitra SLEEPGEN"></div>
   </section>
 
   <section class="section">
     <div class="section-head center">
       <span class="eyebrow">Peran Mitra</span>
-      <h2>Siapa melakukan apa?</h2>
+      <h2>Kolaborasi sekolah &amp; layanan kesehatan</h2>
     </div>
     <div class="grid c3">
       <div class="card role-card">
-        <div class="icon-tile teal">🏫</div>
-        <h3>UKS</h3>
-        <p>Tempel QR website di UKS. Edukasi sleep hygiene saat penjaringan. Rekap Kode Siswa (tanpa nama) untuk pemetaan awal.</p>
+        <div class="icon-tile teal" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-6h6v6"/></svg></div>
+        <h3>UKS (Usaha Kesehatan Sekolah)</h3>
+        <p>Menyediakan akses QR website di ruang UKS/mading, memberikan edukasi sleep hygiene saat penjaringan kesehatan, dan mendampingi tindak lanjut awal siswa.</p>
       </div>
       <div class="card role-card">
-        <div class="icon-tile gold">🧑‍🏫</div>
+        <div class="icon-tile gold" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
         <h3>Guru BK</h3>
-        <p>Bagikan Kode Siswa (misal kelas-nomor). Gunakan hasil skrining + diary sebagai bahan konseling, bukan label/diagnosis.</p>
+        <p>Membagikan Kode Siswa (tanpa nama, misal <code>XI-IPA-1-04</code>) bila dilakukan rekap kelas. Memanfaatkan cetakan PDF halaman Progres sebagai bahan konseling, bukan label.</p>
       </div>
       <div class="card role-card">
-        <div class="icon-tile rose">🏥</div>
+        <div class="icon-tile rose" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 6v12M6 12h12"/><rect x="3" y="3" width="18" height="18" rx="3"/></svg></div>
         <h3>Puskesmas</h3>
-        <p>Mitra edukasi/rujukan bila skor Buruk menetap, ada henti napas/mendengkur keras, atau kantuk berbahaya saat berkendara.</p>
+        <p>Mitra edukasi lanjutan dan tempat rujukan bila kualitas tidur buruk menetap, ada tanda gangguan pernapasan saat tidur (mendengkur keras/henti napas), atau kantuk membahayakan.</p>
       </div>
     </div>
   </section>
@@ -76,100 +75,113 @@
   <section class="section-sm">
     <div class="card">
       <div class="card-head">
-        <div class="icon-tile lav">🧭</div>
+        <div class="icon-tile lav" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><polygon points="16.2 7.8 14.1 14.1 7.8 16.2 9.9 9.9 16.2 7.8"/></svg></div>
         <div>
-          <h3>Alur rujukan sederhana</h3>
-          <p>Diadaptasi dari proposal BKP Kelompok 4.</p>
+          <h3>Alur pendampingan &amp; rujukan sederhana</h3>
+          <p>Lima langkah pemanfaatan di lingkungan SMA/SMK.</p>
         </div>
       </div>
       <div class="timeline">
         <div class="timeline-item">
           <div class="timeline-num">1</div>
-          <div class="timeline-body"><b>Edukasi</b><span>Sosialisasi + akses materi SLEEPGEN · Tim &amp; UKS/BK</span></div>
+          <div class="timeline-body"><b>Edukasi &amp; sosialisasi</b><span>Siswa mengenal kebutuhan tidur 8–10 jam dan sleep hygiene lewat halaman Edukasi · UKS / Guru BK</span></div>
         </div>
         <div class="timeline-item">
           <div class="timeline-num">2</div>
-          <div class="timeline-body"><b>Skrining</b><span>Siswa isi PSQI (skor &gt;5 = Buruk/skrining) · Siswa didampingi</span></div>
+          <div class="timeline-body"><b>Skrining awal (PSQI)</b><span>Siswa mengisi kuesioner PSQI secara sukarela dengan persetujuan (skor &gt;5 = perlu perhatian) · Siswa didampingi</span></div>
         </div>
         <div class="timeline-item">
           <div class="timeline-num">3</div>
-          <div class="timeline-body"><b>Pemantauan</b><span>Sleep Diary 7–14 hari + Tantangan 7 hari · Siswa</span></div>
+          <div class="timeline-body"><b>Pemantauan 7–14 hari</b><span>Siswa mencatat Sleep Diary harian dan mencoba Tantangan Tidur Sehat 7 Hari · Siswa</span></div>
         </div>
         <div class="timeline-item">
           <div class="timeline-num">4</div>
-          <div class="timeline-body"><b>Tindak lanjut sekolah</b><span>Konseling BK/UKS bila tidak membaik · BK/UKS</span></div>
+          <div class="timeline-body"><b>Diskusi tindak lanjut sekolah</b><span>Jika keluhan menetap, siswa membawa cetakan PDF halaman Progres untuk konseling bersama Guru BK/UKS</span></div>
         </div>
         <div class="timeline-item">
           <div class="timeline-num">5</div>
-          <div class="timeline-body"><b>Rujukan</b><span>Konsultasi Puskesmas bila ada indikasi klinis · UKS/Puskesmas</span></div>
+          <div class="timeline-body"><b>Rujukan layanan kesehatan</b><span>Konsultasi ke Puskesmas (melibatkan orang tua/wali) apabila ditemukan indikasi klinis atau gangguan menetap</span></div>
         </div>
       </div>
-      <div class="notice">Hasil skrining <b>tidak untuk memberi label atau mendiagnosis siswa</b>. Jaga persetujuan, kerahasiaan, dan batasi akses data (lihat <a href="privasi.html">Privasi</a>).</div>
+      <div class="notice">
+        <b>Etika &amp; privasi:</b> Hasil skrining <b>tidak boleh digunakan untuk melabeli atau mendiagnosis siswa</b>. Pada versi ini, data siswa bersifat privat per perangkat — Guru BK dapat melihat ringkasan dari cetakan PDF siswa atau (jika database Supabase sekolah diaktifkan) melalui query rekap anonim di Dashboard Supabase (<a href="privasi.html">lihat Kebijakan Privasi</a>).
+      </div>
     </div>
   </section>
 
   <section class="section-sm">
     <div class="card">
       <div class="card-head">
-        <div class="icon-tile teal">👥</div>
+        <div class="icon-tile teal" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg></div>
         <div>
-          <h3>Tim Kelompok 4 (22 orang)</h3>
-          <p>BKP Proyek Independen · Pembimbing: Ns. Rina Herniyanti, M.Kep · Ketua: Trisnawati (23401072)</p>
+          <h3>Tentang Pengembang Program</h3>
+          <p>Program MBKM — BKP Proyek Independen · Kelompok 4 · Institut Kesehatan Payung Negeri Pekanbaru (2026/2027)</p>
         </div>
       </div>
-      <div class="team-grid">
-        <div class="team-pill team-lead"><span>Trisnawati</span><b>23401072</b></div>
-        <div class="team-pill"><span>Annisya Fitria Melba</span><b>24301004</b></div>
-        <div class="team-pill"><span>Dhini Febryana</span><b>24301053</b></div>
-        <div class="team-pill"><span>Inda Rahmadianti</span><b>24301060</b></div>
-        <div class="team-pill"><span>Kasyh Dinelia Azura</span><b>24301106</b></div>
-        <div class="team-pill"><span>Navia Putri</span><b>24301114</b></div>
-        <div class="team-pill"><span>Rani Margaretha Tambulon</span><b>24301162</b></div>
-        <div class="team-pill"><span>Sofieana Rivelia Ramadhani</span><b>24301170</b></div>
-        <div class="team-pill"><span>Winda Oktavianti</span><b>24301218</b></div>
-        <div class="team-pill"><span>Anggi Yehez Kiel</span><b>24301222</b></div>
-        <div class="team-pill"><span>Amanda Putri Lestari</span><b>24401004</b></div>
-        <div class="team-pill"><span>Fika Permata Azri</span><b>24401054</b></div>
-        <div class="team-pill"><span>Muhamad Galang Pramudya Ismun</span><b>24401062</b></div>
-        <div class="team-pill"><span>Petrus Pelix Simamora</span><b>23401021</b></div>
-        <div class="team-pill"><span>Risky Diansyah</span><b>23401063</b></div>
-        <div class="team-pill"><span>Aldifa Novianda</span><b>24601004</b></div>
-        <div class="team-pill"><span>Kamelia Triaprina Tarigan</span><b>24601017</b></div>
-        <div class="team-pill"><span>Meisa Apriyanti</span><b>24601020</b></div>
-        <div class="team-pill"><span>Sri Nisrina Putri</span><b>24601110</b></div>
-        <div class="team-pill"><span>Titi Sitina</span><b>24601114</b></div>
-        <div class="team-pill"><span>Atikah Dewi Juniansa</span><b>24101004</b></div>
-        <div class="team-pill"><span>Pebi Maiyana</span><b>24201004</b></div>
-      </div>
-      <p class="source-note">Institut Kesehatan Payung Negeri Pekanbaru · 2026/2027</p>
+      <p class="muted">Dikembangkan oleh 22 mahasiswa Kelompok 4 (Ketua: Trisnawati) di bawah bimbingan <b>Ns. Rina Herniyanti, M.Kep</b> sebagai inovasi media digital promosi kesehatan tidur remaja.</p>
+      <details class="more">
+        <summary>Lihat daftar anggota Tim Kelompok 4 (22 orang)</summary>
+        <div class="team-list">
+          <span class="team-chip lead">Trisnawati (Ketua)</span>
+          <span class="team-chip">Annisya Fitria Melba</span>
+          <span class="team-chip">Dhini Febryana</span>
+          <span class="team-chip">Inda Rahmadianti</span>
+          <span class="team-chip">Kasyh Dinelia Azura</span>
+          <span class="team-chip">Navia Putri</span>
+          <span class="team-chip">Rani Margaretha Tambulon</span>
+          <span class="team-chip">Sofieana Rivelia Ramadhani</span>
+          <span class="team-chip">Winda Oktavianti</span>
+          <span class="team-chip">Anggi Yehez Kiel</span>
+          <span class="team-chip">Amanda Putri Lestari</span>
+          <span class="team-chip">Fika Permata Azri</span>
+          <span class="team-chip">Muhamad Galang Pramudya Ismun</span>
+          <span class="team-chip">Petrus Pelix Simamora</span>
+          <span class="team-chip">Risky Diansyah</span>
+          <span class="team-chip">Aldifa Novianda</span>
+          <span class="team-chip">Kamelia Triaprina Tarigan</span>
+          <span class="team-chip">Meisa Apriyanti</span>
+          <span class="team-chip">Sri Nisrina Putri</span>
+          <span class="team-chip">Titi Sitina</span>
+          <span class="team-chip">Atikah Dewi Juniansa</span>
+          <span class="team-chip">Pebi Maiyana</span>
+        </div>
+      </details>
     </div>
   </section>
-</div>
+</main>
 
 <footer class="footer">
   <div class="container">
     <div class="footer-grid">
       <div class="footer-brand">
         <a class="brand" href="index.html"><img src="assets/img/logo.svg" alt=""><span>SLEEP<span class="gen">GEN</span></span></a>
-        <p>Media edukasi + skrining awal + pemantauan kebiasaan tidur untuk remaja SMA/SMK. Dirancang untuk dilanjutkan oleh sekolah.</p>
+        <p>Sleep Education for Healthy Generation. Media edukasi, skrining awal, dan pemantauan kebiasaan tidur remaja SMA/SMK.</p>
       </div>
       <div>
-        <h4>Program</h4>
+        <h4>Fitur Utama</h4>
         <div class="footer-links">
           <a href="edukasi.html">Edukasi Tidur</a>
           <a href="skrining.html">Skrining PSQI</a>
-          <a href="progres.html">Progres</a>
-          <a href="privasi.html">Privasi</a>
+          <a href="diary.html">Sleep Diary &amp; Pengingat</a>
+          <a href="tantangan.html">Tantangan 7 Hari</a>
+          <a href="progres.html">Progres Tidur</a>
         </div>
       </div>
       <div>
-        <h4>Kontak</h4>
-        <p class="footer-contact">BKP Proyek Independen Kelompok 4<br>Institut Kesehatan Payung Negeri Pekanbaru<br>Pembimbing: Ns. Rina Herniyanti, M.Kep<br><a href="index.html">← Beranda</a></p>
+        <h4>Sekolah &amp; Privasi</h4>
+        <div class="footer-links">
+          <a href="mitra.html">Untuk Sekolah &amp; Mitra (UKS/BK)</a>
+          <a href="privasi.html">Privasi &amp; Kelola Dataku</a>
+        </div>
+        <p class="muted mt-12" style="font-size:12px">BKP Proyek Independen Kelompok 4<br>Institut Kesehatan Payung Negeri Pekanbaru</p>
       </div>
     </div>
     <div class="footer-bottom">
       <span>SLEEPGEN © 2026 · Untuk sekolah &amp; mitra</span>
-      <span>ID anonim: <code data-anon></code></span>
+      <span class="footer-meta">
+        <span>ID anonim: <code data-anon>…</code></span>
+        <span class="db-pill" data-db-status>…</span>
+      </span>
     </div>
   </div>
 </footer>
