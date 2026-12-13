@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Progres — SLEEPGEN</title>
+<link rel="stylesheet" href="assets/css/style.css">
+<script src="assets/js/app.js" defer></script>
+<script src="assets/js/supabase.js" defer></script>
+<script src="assets/js/progres.js" defer></script>
+</head>
+<body>
+<header class="nav"><div class="nav-inner">
+<div class="brand"><div class="logo">🌙</div> SLEEPGEN</div>
+<nav class="menu">
+<a href="index.html">Beranda</a><a href="edukasi.html">Edukasi</a><a href="skrining.html">Skrining</a><a href="diary.html">Sleep Diary</a><a href="tantangan.html">Tantangan</a><a href="progres.html">Progres</a><a href="mitra.html">Sekolah & Mitra</a><a href="privasi.html">Privasi</a>
+</nav>
+</div></header>
+<div class="container">
+<div id="db-status"></div>
+<section>
+<div class="badge">Pemantauan • Untuk siswa + bahan BK/UKS</div>
+<h1>📊 Progres Tidurmu</h1>
+<p class="lead">Ringkasan otomatis dari Sleep Diary + riwayat skrining PSQI perangkat ini (ID anonim <code data-anon></code>).</p>
+<div id="ringkasan"></div>
+</section>
+<section class="card">
+<h3>Tren durasi tidur (14 terakhir)</h3>
+<canvas id="chartTidur" height="120"></canvas>
+<p class="muted">Garis hijau putus-putus = target minimal 8 jam. Ideal 8–10 jam stabil, bukan naik-turun.</p>
+</section>
+<section class="grid c2">
+<div class="card"><h3>Riwayat skrining PSQI</h3><div id="riwayatSkrining"><p class="muted">Memuat...</p></div></div>
+<div class="card"><h3>Cetak / bawa ke BK</h3><p class="muted">Screenshot halaman ini + bawa saat konsultasi. Jangan gunakan skor untuk melabeli teman. Skor Buruk menetap &gt;2 minggu → rujuk UKS/Puskesmas.</p><button class="btn small" onclick="window.print()">🖨️ Cetak / Simpan PDF</button><div style="margin-top:10px"><a class="btn small primary" href="skrining.html">Ulangi skrining</a> <a class="btn small" href="diary.html">Tambah diary</a></div></div>
+</section>
+<footer><div class="container"><a href="index.html">← Beranda</a></div></footer>
+</div>
+</body>
+</html>

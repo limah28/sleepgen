@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Privasi & Persetujuan — SLEEPGEN</title>
+<link rel="stylesheet" href="assets/css/style.css">
+<script src="assets/js/app.js" defer></script>
+<script src="assets/js/supabase.js" defer></script>
+</head>
+<body>
+<header class="nav"><div class="nav-inner">
+<div class="brand"><div class="logo">🌙</div> SLEEPGEN</div>
+<nav class="menu">
+<a href="index.html">Beranda</a><a href="edukasi.html">Edukasi</a><a href="skrining.html">Skrining</a><a href="diary.html">Sleep Diary</a><a href="tantangan.html">Tantangan</a><a href="progres.html">Progres</a><a href="mitra.html">Sekolah & Mitra</a><a href="privasi.html">Privasi</a>
+</nav>
+</div></header>
+<div class="container">
+<section>
+<div class="badge">Etik • Sesuai proposal BAB II</div>
+<h1>Privasi & Persetujuan</h1>
+<div class="card">
+<h3>1. Tanpa login, dengan ID anonim</h3>
+<p class="muted">Kamu tidak perlu nama/email/password. Browser membuat ID acak (<code data-anon></code>) sebagai kunci data. Jangan bagikan ID ini ke orang lain bila tidak perlu.</p>
+<h3>2. Apa yang disimpan?</h3>
+<p class="muted">Jawaban PSQI + skor, Sleep Diary (jam tidur/bangun, kebiasaan), progres tantangan, pengingat. Opsional: Kode Siswa dari BK untuk rekap kelas tanpa nama. Tidak menyimpan nama lengkap, alamat, atau data medis lain.</p>
+<h3>3. Persetujuan</h3>
+<p class="muted">Dengan mengisi skrining/diary kamu setuju data anonim dipakai untuk edukasi + evaluasi program BKP. Untuk siswa <17 tahun, disarankan seizin orang tua/wali + pendampingan guru. Kamu boleh berhenti kapan saja + minta hapus dengan menghapus localStorage / menghubungi tim via sekolah.</p>
+<h3>4. Kerahasiaan & akses</h3>
+<p class="muted">Tahap prototipe: akses database dibatasi tim + mitra (UKS/BK). Hasil skrining bukan diagnosis dan dilarang untuk melabeli/mendiskriminasi siswa. Versi produksi wajib: aktifkan RLS ketat, audit akses, dan enkripsi (lihat supabase/schema.sql).</p>
+<h3>5. Hapus dataku</h3>
+<p class="muted">Di perangkat: Hapus Site Data browser. Di server (bila mode online): hubungi tim via UKS/BK dengan menyebutkan ID anonim + Kode Siswa agar dihapus manual.</p>
+</div>
+</section>
+<footer><div class="container"><a href="index.html">← Beranda</a></div></footer>
+</div>
+</body>
+</html>

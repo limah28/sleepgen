@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sleep Diary & Reminder — SLEEPGEN</title>
+<link rel="stylesheet" href="assets/css/style.css">
+<script src="assets/js/app.js" defer></script>
+<script src="assets/js/supabase.js" defer></script>
+<script src="assets/js/diary.js" defer></script>
+<script src="assets/js/reminder.js" defer></script>
+</head>
+<body>
+<header class="nav"><div class="nav-inner">
+<div class="brand"><div class="logo">🌙</div> SLEEPGEN</div>
+<nav class="menu">
+<a href="index.html">Beranda</a><a href="edukasi.html">Edukasi</a><a href="skrining.html">Skrining</a><a href="diary.html">Sleep Diary</a><a href="tantangan.html">Tantangan</a><a href="progres.html">Progres</a><a href="mitra.html">Sekolah & Mitra</a><a href="privasi.html">Privasi</a>
+</nav>
+</div></header>
+<div class="container">
+<div id="db-status"></div>
+<section>
+<div class="badge">Pemantauan harian • 2 menit tiap pagi</div>
+<h1>Sleep Diary</h1>
+<p class="lead">Catat tiap bangun pagi. Durasi dihitung otomatis (handle lewat tengah malam). Target remaja: <b>8–10 jam</b>.</p>
+</section>
+<section class="grid c2">
+<form id="diaryForm" class="card">
+<h3>Catatan baru</h3>
+<label>Tanggal</label><input type="date" name="tanggal" id="d_tanggal" required>
+<div class="form-row">
+<div><label>Jam mulai tidur (malam)</label><input type="time" name="jam_tidur" required value="23:00"></div>
+<div><label>Jam bangun (pagi)</label><input type="time" name="jam_bangun" required value="06:00"></div>
+</div>
+<label>Kualitas tidur semalam?</label>
+<select name="kualitas"><option>Sangat baik</option><option selected>Cukup baik</option><option>Cukup buruk</option><option>Sangat buruk</option></select>
+<label>Kebiasaan sebelum tidur (pisahkan koma)</label>
+<input name="kebiasaan" placeholder="misal: main HP 1 jam, nonton, tugas">
+<label>Catatan (opsional)</label>
+<textarea name="catatan" placeholder="misal: terbangun 2x, kamar panas"></textarea>
+<button class="btn primary" type="submit" style="margin-top:12px">💾 Simpan ke Database</button>
+</form>
+<div class="card" id="reminder">
+<h3>⏰ Sleep Reminder</h3>
+<p class="muted">Pengingat tanpa login — tersimpan di perangkat + database. Notifikasi muncul bila halaman terbuka & izin diberikan.</p>
+<form id="reminderForm">
+<div class="form-row">
+<div><label>Target jam tidur</label><input type="time" id="r_jam_tidur" value="22:30" required></div>
+<div><label>Target jam bangun</label><input type="time" id="r_jam_bangun" value="05:30" required></div>
+</div>
+<div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap">
+<button class="btn primary small" type="submit">Aktifkan</button>
+<button class="btn small" type="button" id="btnIzin">Izinkan Notifikasi</button>
+<button class="btn ghost small" type="button" id="btnHapusReminder">Hapus</button>
+</div>
+</form>
+<p class="muted" id="reminderStatus" style="margin-top:10px"></p>
+<div class="notice info">Tips: samakan dengan <a href="tantangan.html">Tantangan Hari 2</a> — selisih ≤30 menit tiap hari.</div>
+</div>
+</section>
+<section class="card">
+<h3>Riwayat 14 terakhir</h3>
+<div id="diaryList"><p class="muted">Memuat...</p></div>
+<div style="margin-top:12px"><a class="btn small" href="progres.html">Lihat grafik progres →</a></div>
+</section>
+<footer><div class="container"><a href="index.html">← Beranda</a></div></footer>
+</div>
+</body>
+</html>

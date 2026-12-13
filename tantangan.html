@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tantangan 7 Hari — SLEEPGEN</title>
+<link rel="stylesheet" href="assets/css/style.css">
+<script src="assets/js/app.js" defer></script>
+<script src="assets/js/supabase.js" defer></script>
+<script src="assets/js/challenge.js" defer></script>
+</head>
+<body>
+<header class="nav"><div class="nav-inner">
+<div class="brand"><div class="logo">🌙</div> SLEEPGEN</div>
+<nav class="menu">
+<a href="index.html">Beranda</a><a href="edukasi.html">Edukasi</a><a href="skrining.html">Skrining</a><a href="diary.html">Sleep Diary</a><a href="tantangan.html">Tantangan</a><a href="progres.html">Progres</a><a href="mitra.html">Sekolah & Mitra</a><a href="privasi.html">Privasi</a>
+</nav>
+</div></header>
+<div class="container">
+<div id="db-status"></div>
+<section>
+<div class="badge">Dukungan perubahan kebiasaan • Sesuai proposal</div>
+<h1>🏆 Tantangan Tidur Sehat 7 Hari</h1>
+<p class="lead">Satu misi per hari. Centang bila selesai — tersimpan otomatis (database + perangkat). Bareng teman sekelas biar konsisten!</p>
+<div class="card"><b id="challengePct">0/7 selesai</b><div class="progress-bar" style="margin-top:8px"><div id="challengeBar" style="width:0%"></div></div></div>
+</section>
+<section><div id="challengeList" class="check-list"></div></section>
+<section>
+<div class="card"><h3>Selesai 7 hari?</h3><p class="muted">Isi <a href="diary.html">Sleep Diary</a> tiap hari + lihat <a href="progres.html">grafik progres</a>. Bila skor PSQI masih Buruk & mengganggu belajar, ajak Guru BK/UKS (lihat <a href="mitra.html">alur rujukan</a>).</p></div>
+</section>
+<footer><div class="container"><a href="index.html">← Beranda</a></div></footer>
+</div>
+</body>
+</html>
