@@ -347,6 +347,8 @@ document.addEventListener('DOMContentLoaded', async ()=>{
 
   form.addEventListener('submit', async (e)=>{
     e.preventDefault();
+    const kodeEl = document.getElementById('kodeSiswaGlobal');
+    if(kodeEl) window.Sleepgen.setKode(kodeEl.value);
     const fd = new FormData(form);
     const jam_tidur = String(fd.get('jam_tidur') || '').slice(0,5);
     const jam_bangun = String(fd.get('jam_bangun') || '').slice(0,5);
@@ -381,6 +383,7 @@ document.addEventListener('DOMContentLoaded', async ()=>{
 
       form.reset();
       if(tgl) tgl.value = window.Sleepgen.todayStr();
+      if(kodeEl) kodeEl.value = window.Sleepgen.getKode();
       updateRatingUI();
       updateDur();
       await refresh();

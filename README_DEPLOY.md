@@ -1,4 +1,4 @@
-# SLEEPGEN — Panduan Deploy (Vercel + Supabase Opsional, Gratis)
+# SLEEPGEN — Panduan Deploy & Setup Portal Guru/Admin (v2.3)
 
 Prototipe BKP Proyek Independen Kelompok 4: *Sleep Education for Healthy Generation* untuk remaja SMA/SMK.
 
@@ -12,61 +12,63 @@ tantangan.html    Tantangan Tidur Sehat 7 Hari
 progres.html      Dashboard KPI + Grafik 14 hari + Cetak PDF BK/UKS
 mitra.html        Panduan UKS, Guru BK, Puskesmas & Alur Rujukan
 privasi.html      Kebijakan Privasi + Ekspor & Hapus Data Mandiri
+guru.html         Portal Guru BK/UKS (Viewer) & Admin Pengelola ber-kode-akses
 assets/
-  css/style.css   Desain sistem (Mode Terang & Mode Malam)
+  css/style.css   Desain sistem (Mode Terang & Mode Malam, navigasi tampil semua)
   img/*.svg       Logo & ilustrasi ringan
-  js/app.js       ID anonim, tema malam, navigasi, utilitas waktu
+  js/app.js       ID anonim, kode_siswa, tema malam, navigasi, utilitas waktu
   js/supabase.js  Lapisan data (local-first + sinkronisasi RPC Supabase)
   js/psqi.js      Skoring PSQI (C1–C7) & interpretasi
   js/diary.js     Sleep Diary & grafik mingguan
   js/reminder.js  Kalkulator target tidur & generator kalender .ics
   js/challenge.js Tantangan 7 hari + deteksi pola dari diary
   js/progres.js   Dashboard progres & laporan cetak
+  js/guru.js      Portal rekap Guru (Viewer) & manajemen Admin
 supabase/
-  schema.sql      Schema Supabase v2.1 (tabel terkunci RLS + 3 RPC aman)
+  schema.sql      Schema Supabase v2.3 (semua tabel terkunci RLS + 7 RPC aman)
 docs/             Proposal PDF & mockup referensi (diabaikan saat deploy Vercel)
 vercel.json       Konfigurasi cleanUrls & header keamanan
 ```
 
-Tanpa konfigurasi Supabase pun website **langsung berjalan mulus dalam Mode Lokal** (`localStorage`). Cocok untuk demo offline, sidang, maupun penggunaan pribadi.
+## 2. Setup / Upgrade Database Supabase ke v2.3
+1. Buka **Supabase Dashboard → SQL Editor → New query**.
+2. Salin seluruh isi `supabase/schema.sql` (v2.3, aman dijalankan ulang / idempoten) → klik **Run**.
+3. Pastikan hasil query verifikasi di akhir menampilkan **7 fungsi RPC aktif**:
+   `sg_admin_delete_kode`, `sg_admin_manage_access`, `sg_delete_my_data`, `sg_guru_detail`, `sg_guru_rekap`, `sg_list`, `sg_save`.
+4. **Buat Kode Akses Admin & Guru Pertama** (jalankan 1× di SQL Editor, ganti teks kode dengan sandi pilihan Anda minimal 8 karakter):
+```sql
+-- 1) Kode Admin Utama (pegang sendiri / koordinator — bisa kelola kode guru & hapus per kode)
+insert into guru_access(label, role, pin_hash)
+values ('Admin Utama SLEEPGEN', 'admin', extensions.crypt('GANTI-ADMIN-2026', extensions.gen_salt('bf', 10)));
 
-## 2. Mengaktifkan Database Online Gratis di Supabase (Opsional, ±5 menit)
-1. Buka [supabase.com](https://supabase.com) → **New Project** (pilih region *Singapore*, paket Free).
-2. Buka **SQL Editor** → **New query** → salin seluruh isi `supabase/schema.sql` → klik **Run**.
-   - Membuat 4 tabel: `screenings`, `sleep_diaries`, `challenges`, `reminders`.
-   - Mengunci seluruh tabel dengan **Row Level Security (RLS)** tanpa policy terbuka dan mencabut akses langsung dari `anon`/`authenticated`.
-   - Membuat 3 fungsi aman (`SECURITY DEFINER`): `sg_save`, `sg_list`, dan `sg_delete_my_data` yang memvalidasi data dan membatasi akses hanya pada `anon_id` milik perangkat pemanggil.
-3. Buka **Project Settings → API**, salin **Project URL** dan **anon / publishable key**.
-   - **Jangan pernah** menaruh `service_role` key di kode frontend!
-4. Buka `assets/js/supabase.js` baris 10–11, lalu isi:
-```js
-window.SUPABASE_URL = "https://project-kamu.supabase.co";
-window.SUPABASE_ANON_KEY = "sb_publishable_atau_eyJ...";
+-- 2) Kode Guru BK / UKS (Viewer read-only — bisa juga dibuat/dirotasi langsung dari web oleh Admin)
+insert into guru_access(label, role, pin_hash)
+values ('Guru BK Semester 1', 'viewer', extensions.crypt('BK-SEKOLAH-2026', extensions.gen_salt('bf', 10)));
 ```
-5. Muat ulang website → indikator status di footer berubah menjadi **Tersinkron ke cloud**.
+5. Pastikan `window.SUPABASE_URL` dan `window.SUPABASE_ANON_KEY` (publishable key) di `assets/js/supabase.js` sesuai dengan Project Settings → API.
+   - **JANGAN PERNAH** menaruh `service_role` / secret key di kode JS, commit ke Git, atau deploy ke Vercel. File lokal `apikey` sudah masuk `.gitignore` dan `.vercelignore`.
 
-### Daftar Uji Setelah Menghubungkan Supabase
-- Isi 1 skrining di `skrining.html` → harus muncul pesan *"✓ Hasil tersimpan di cloud & perangkat"*.
-- Periksa baris baru muncul di **Table Editor → screenings**.
-- Uji keamanan: coba akses langsung `GET /rest/v1/screenings` dengan anon key → harus ditolak/kosong.
-- Uji isolasi: panggil `sg_list('screenings', 'anon-id-orang-lain', 10)` → harus mengembalikan `[]`.
-- Uji hapus mandiri: klik **Hapus Semua Dataku** di `privasi.html` → data perangkat tersebut terhapus di browser dan di Supabase.
-- Untuk rekap sekolah (Guru BK/peneliti): jalankan query rekap di bagian bawah `supabase/schema.sql` lewat **SQL Editor** (role `postgres`).
+## 3. Cara Rotasi Kode & Reset Kunci Brute-Force
+- **Rotasi kode Guru (`viewer`) per semester**: cukup masuk ke `guru.html` memakai kode `admin` → buka bagian **Buat Kode Akses Guru Baru** → klik **Buat Kode Acak** → simpan, lalu klik **Nonaktifkan** pada kode semester lama.
+- **Jika terkunci 15 menit saat uji coba (5× salah)**: tunggu 15 menit, atau reset instan dari SQL Editor:
+```sql
+update guru_auth_guard set failed_attempts = 0, locked_until = null where id = 1;
+```
 
-## 3. Hosting Gratis di Vercel
-1. Push repository ini ke GitHub.
-2. Buka [vercel.com](https://vercel.com) → **Add New Project** → impor repository → klik **Deploy**.
-3. `vercel.json` otomatis mengaktifkan `cleanUrls` (`/edukasi`, `/skrining`, dll.) dan header keamanan dasar; `.vercelignore` otomatis mengecualikan folder `docs/` dan `supabase/`.
+## 4. Deploy ke Vercel
+- Otomatis via Git push ke branch `main`, atau manual dari folder repo:
+  `npx -y vercel deploy --prod --yes --scope yosimida`
+- `.vercelignore` mengecualikan `apikey`, `docs/`, `supabase/`, `guru-backend.md`, `HANDOVER.md`, dan `README*.md`.
 
-## 4. Alur Demo Sidang (±3 menit)
-1. **Beranda**: Coba *Kalkulator Jam Tidur Remaja* (pilih jam bangun `05:30` → lihat jam tidur ideal & jam stop HP) dan tunjukkan tombol *Mode Malam* di kanan atas.
-2. **Edukasi**: Tunjukkan rekomendasi 8–10 jam (AASM), perbandingan interaktif *Tidur Cukup vs Begadang*, dan kartu *Mitos vs Fakta*.
-3. **Skrining PSQI**: Isi 1 skrining (gunakan tombol cepat *"Isi semua Tidak pernah"*) + centang persetujuan → tunjukkan skor, rincian visual 7 komponen (C1–C7), dan saran terarah.
-4. **Sleep Diary & Pengingat**: Catat 1 malam → durasi otomatis & grafik 7 hari; uji unduh alarm kalender `.ics`.
-5. **Tantangan & Progres**: Klik **Muat data contoh** di `progres.html` untuk melihat grafik tren 14 hari + tren PSQI 3 titik + tombol **Cetak / Simpan PDF** untuk Guru BK/UKS.
-6. **Privasi**: Tunjukkan kontrol mandiri (*Unduh Salinan JSON* & *Hapus Semua Dataku*).
+## 5. Daftar Uji Pasca-Deploy
+1. **Keamanan tabel**: akses langsung `GET /rest/v1/screenings` atau `GET /rest/v1/guru_access` memakai publishable key → harus ditolak/kosong.
+2. **Alur siswa**: isi 1 skrining di `skrining.html` dengan `Kode Siswa` tes (mis. `TES-BK-01`) → status harus *"✓ Hasil tersimpan di cloud & perangkat"*.
+3. **Portal Guru (`guru.html`)**:
+   - Masukkan kode salah → harus ditolak dengan informasi sisa percobaan.
+   - Masukkan kode **Viewer** → rekap tampil, tombol **Detail**, **Unduh CSV**, **Cetak PDF** aktif, panel **Admin** tersembunyi.
+   - Masukkan kode **Admin** → panel kelola tampil; uji hapus kode `TES-BK-01` dan cek tercatat di **Log Audit Akses**.
+4. **Menu tampil semua**: cek di Desktop & Mobile (390px) seluruh 9 menu langsung terlihat tanpa tombol hamburger.
 
-## 5. Batasan & Etika
-- **PSQI**: Mengacu pada Buysse et al. (1989) & adaptasi remaja Indonesia (Setyowati & Chung, 2021). Hasil merupakan **skrining awal**, bukan diagnosis medis dan tidak untuk melabeli siswa.
-- **Persetujuan**: Pelajar berusia &lt;17 tahun disarankan mengisi dengan sepengetahuan orang tua/wali atau pendampingan Guru BK/UKS.
-- **Pengingat**: Notifikasi web browser hanya aktif ketika tab terbuka; fitur ekspor **Kalender HP (`.ics`)** disediakan agar alarm harian tetap berbunyi di Android/iOS walau browser ditutup.
+## 6. Etika & Batasan
+- **PSQI**: Mengacu pada Buysse et al. (1989) & adaptasi remaja Indonesia (Setyowati & Chung, 2021). Hasil merupakan **skrining awal**, bukan diagnosis medis.
+- **Privasi Guru/BK**: Portal `guru.html` hanya menyajikan agregat per `kode_siswa` tanpa nama asli dan tanpa `anon_id` mentah. Hasil skrining dilarang digunakan untuk melabeli atau mendiskriminasi siswa.

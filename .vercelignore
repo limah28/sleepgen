@@ -5,4 +5,6 @@ VID-*.mp4
 supabase/
 README*.md
 HANDOVER.md
+guru-backend.md
+apikey
 .vercel/

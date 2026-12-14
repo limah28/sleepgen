@@ -176,42 +176,13 @@
       }
     });
 
-    // Menu mobile (hamburger) + tombol tema gelap/terang
+    // Navigasi selalu tampil penuh (tanpa tombol show/hide) + tombol tema malam/terang
     const header = document.querySelector('header.nav');
     const menu = document.querySelector('nav.menu');
     if(header && menu){
       menu.id = menu.id || 'mainMenu';
       menu.setAttribute('aria-label','Menu utama');
-      const btn = document.createElement('button');
-      btn.type = 'button';
-      btn.className = 'nav-toggle';
-      btn.setAttribute('aria-controls', menu.id);
-      btn.setAttribute('aria-expanded','false');
-      const icon = o => o
-        ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>'
-        : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>';
-      const setOpen = open => {
-        header.classList.toggle('open', open);
-        btn.setAttribute('aria-expanded', String(open));
-        btn.innerHTML = icon(open) + '<span>' + (open ? 'Tutup' : 'Menu') + '</span>';
-      };
-      setOpen(false);
-      btn.addEventListener('click', ()=> setOpen(!header.classList.contains('open')));
-      document.addEventListener('keydown', e=>{
-        if(e.key === 'Escape' && header.classList.contains('open')){ setOpen(false); btn.focus(); }
-      });
-      document.addEventListener('click', e=>{
-        if(header.classList.contains('open') && !e.composedPath().includes(header)) setOpen(false);
-      });
-
       const inner = header.querySelector('.nav-inner');
-      const actions = document.createElement('div');
-      actions.className = 'nav-actions';
-      inner.insertBefore(actions, menu);
-      actions.appendChild(menu);
-      actions.appendChild(btn);
-
-      // Tombol mode malam / terang (tanpa reload halaman agar input tidak hilang)
       const tbtn = document.createElement('button');
       tbtn.type = 'button';
       tbtn.className = 'theme-toggle';
@@ -231,7 +202,7 @@
         document.dispatchEvent(new Event('theme-changed'));
       });
       paint();
-      actions.appendChild(tbtn);
+      if(inner) inner.appendChild(tbtn);
     }
 
     // Skip link ke konten utama

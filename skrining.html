@@ -28,6 +28,9 @@
       <a href="diary.html">Catatan Tidur</a>
       <a href="tantangan.html">Tantangan</a>
       <a href="progres.html">Progres</a>
+      <a href="mitra.html">Mitra</a>
+      <a href="privasi.html">Privasi</a>
+      <a href="guru.html">Guru/BK</a>
     </nav>
   </div>
 </header>
@@ -60,12 +63,14 @@
           </div>
         </div>
 
-        <details class="more" style="margin-top:0;margin-bottom:14px">
-          <summary>Punya Kode Siswa dari Guru BK / UKS? (opsional)</summary>
-          <label for="kodeSiswaGlobal">Kode Siswa (tanpa nama asli)</label>
-          <input id="kodeSiswaGlobal" placeholder="misal: XI-IPA-2-05" maxlength="40" autocomplete="off">
-          <p class="muted mt-8" style="font-size:12px">Hanya diisi jika diminta sekolah untuk rekap anonim. Boleh dibiarkan kosong.</p>
-        </details>
+        <div class="kode-strip">
+          <div class="kode-strip-head">
+            <label for="kodeSiswaGlobal">Kode Siswa dari Guru BK / UKS <span class="hint">(opsional, tanpa nama)</span></label>
+            <span class="badge lav">Isi 1× per perangkat</span>
+          </div>
+          <input id="kodeSiswaGlobal" placeholder="misal: XI-IPA-2-05 (kosongkan jika pakai pribadi)" maxlength="40" autocomplete="off">
+          <p>Ikut program tidur sehat di sekolah? Masukkan Kode Siswa dari Guru BK agar progresmu masuk rekap kelas secara anonim. Boleh dibiarkan kosong untuk pemakaian pribadi.</p>
+        </div>
 
         <div class="form-progress" aria-live="polite">
           <div class="fp-top">
@@ -190,6 +195,7 @@
         <h4>Sekolah &amp; Privasi</h4>
         <div class="footer-links">
           <a href="mitra.html">Untuk Sekolah &amp; Mitra (UKS/BK)</a>
+          <a href="guru.html">Portal Guru BK &amp; Admin</a>
           <a href="privasi.html">Privasi &amp; Kelola Dataku</a>
         </div>
         <p class="muted mt-12" style="font-size:12px">BKP Proyek Independen Kelompok 4<br>Institut Kesehatan Payung Negeri Pekanbaru</p>

@@ -11,6 +11,7 @@ Program BKP Proyek Independen — Kelompok 4, Institut Kesehatan Payung Negeri P
 - **Tantangan 7 Hari (`tantangan.html`)** — 7 misi tidur sehat yang terhubung dengan petunjuk dari Sleep Diary + reset siklus.
 - **Pemantauan Progres (`progres.html`)** — 4 KPI terpadu, grafik tren 14 hari, rincian/tren PSQI, mode data contoh, dan cetak PDF untuk diskusi dengan Guru BK/UKS.
 - **Sekolah & Privasi (`mitra.html`, `privasi.html`)** — panduan UKS/BK/Puskesmas, alur rujukan, serta ekspor & hapus data mandiri.
+- **Portal Guru BK & Admin (`guru.html`)** — rekap agregat per Kode Siswa (tanpa nama asli), bendera *Perlu Perhatian*, detail konseling per kode, ekspor CSV/PDF, serta panel Admin untuk kelola data per kode, rotasi kode akses guru, dan audit log.
 
 ## Menjalankan Secara Lokal
 
@@ -24,5 +25,5 @@ Lalu buka `http://localhost:8765`.
 
 ## Setup Database Online & Hosting
 Lihat panduan lengkap di [README_DEPLOY.md](README_DEPLOY.md):
-1. Supabase → Jalankan `supabase/schema.sql` (v2.1, RLS terkunci via RPC) → isi `SUPABASE_URL` & `SUPABASE_ANON_KEY` di `assets/js/supabase.js`.
-2. Deploy gratis ke Vercel (`vercel.json` sudah mendukung `cleanUrls`).
+1. Supabase → Jalankan `supabase/schema.sql` (v2.3, RLS terkunci via 7 RPC aman) → buat kode akses Admin & Viewer pertama di SQL Editor.
+2. Deploy ke Vercel (`vercel.json` sudah mendukung `cleanUrls`; `.vercelignore` mengecualikan `apikey`, `docs/`, `supabase/`, dan file internal).

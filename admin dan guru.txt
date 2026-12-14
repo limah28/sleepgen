@@ -1,0 +1,7 @@
+-- Kode Admin Utama (pegang sendiri / koordinator)
+insert into guru_access(label, role, pin_hash)
+values ('Admin Utama SLEEPGEN', 'admin', extensions.crypt('GANTI-ADMIN-2026', extensions.gen_salt('bf', 10)));
+
+-- Kode Guru BK / UKS (Viewer read-only)
+insert into guru_access(label, role, pin_hash)
+values ('Guru BK Semester 1', 'viewer', extensions.crypt('BK-SEKOLAH-2026', extensions.gen_salt('bf', 10)));

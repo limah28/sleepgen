@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Portal Guru BK &amp; Admin — SLEEPGEN</title>
+<meta name="description" content="Portal rekap agregat kualitas tidur siswa per Kode Siswa (tanpa nama) khusus Guru BK, UKS, dan Admin Pengelola SLEEPGEN.">
+<link rel="icon" href="assets/img/logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script>(function(){try{var t=localStorage.getItem('sleepgen_theme');document.documentElement.dataset.theme=(t?t==='dark':matchMedia('(prefers-color-scheme:dark)').matches)?'dark':'light';}catch(e){}})();</script>
+<link rel="stylesheet" href="assets/css/style.css">
+<script src="assets/js/app.js" defer></script>
+<script src="assets/js/supabase.js" defer></script>
+<script src="assets/js/psqi.js" defer></script>
+<script src="assets/js/guru.js" defer></script>
+</head>
+<body>
+<header class="nav">
+  <div class="nav-inner">
+    <a class="brand" href="index.html" aria-label="SLEEPGEN — Beranda">
+      <img src="assets/img/logo.svg" alt="">
+      <span>SLEEP<span class="gen">GEN</span></span>
+    </a>
+    <nav class="menu">
+      <a href="index.html">Beranda</a>
+      <a href="edukasi.html">Edukasi</a>
+      <a href="skrining.html">Skrining</a>
+      <a href="diary.html">Catatan Tidur</a>
+      <a href="tantangan.html">Tantangan</a>
+      <a href="progres.html">Progres</a>
+      <a href="mitra.html">Mitra</a>
+      <a href="privasi.html">Privasi</a>
+      <a href="guru.html">Guru/BK</a>
+    </nav>
+  </div>
+</header>
+
+<main class="container">
+  <div id="db-status"></div>
+
+  <div class="print-header">
+    <h2>Rekap Agregat Kualitas Tidur Siswa — SLEEPGEN</h2>
+    <p>Rekap anonim per Kode Siswa (tanpa nama asli) · Hasil skrining bukan diagnosis medis &amp; dilarang untuk melabeli siswa.</p>
+  </div>
+
+  <section class="page-hero lav">
+    <div>
+      <span class="eyebrow">Khusus Sekolah &amp; Pengelola</span>
+      <h1>Portal Guru BK, UKS &amp; Admin</h1>
+      <p class="lead">Lihat ringkasan kualitas tidur siswa berdasarkan <b>Kode Siswa</b> (tanpa nama asli) untuk pendampingan kelas, konseling, atau tindak lanjut rujukan Puskesmas.</p>
+      <div class="hero-chips">
+        <span class="chip"><svg viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg> Kode akses terenkripsi</span>
+        <span class="chip"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v6c0 4.5-3 7.8-7 9-4-1.2-7-4.5-7-9V6l7-3z"/></svg> Agregat tanpa nama</span>
+        <span class="chip"><svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg> Ekspor CSV &amp; Cetak PDF</span>
+      </div>
+    </div>
+    <div class="page-hero-art"><img src="assets/img/school.svg" alt="Ilustrasi sekolah dan pendampingan Guru BK"></div>
+  </section>
+
+  <!-- KARTU KUNCI / MASUK KODE AKSES -->
+  <section class="section-sm" id="guruLockCard">
+    <div class="card guru-lock-card">
+      <div class="card-head">
+        <div class="icon-tile lav" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div>
+        <div>
+          <h2 style="font-size:20px">Masukkan Kode Akses Sekolah / Admin</h2>
+          <p>Kode diverifikasi di server (tidak disimpan di browser). Salah 5× berturut-turut akan mengunci akses 15 menit.</p>
+        </div>
+      </div>
+
+      <form id="guruLoginForm">
+        <label for="guruPin">Kode Akses (Guru BK / UKS atau Admin)</label>
+        <div class="pin-row">
+          <input type="password" id="guruPin" name="pin" autocomplete="off" placeholder="Masukkan kode akses (min. 8 karakter)" required>
+          <button type="button" class="btn small" id="btnTogglePin">Tampilkan</button>
+          <button type="submit" class="btn primary" id="btnMasukGuru">Buka Rekap</button>
+        </div>
+        <div class="form-msg" id="guruLoginMsg" role="status" aria-live="polite"></div>
+      </form>
+    </div>
+  </section>
+
+  <!-- WORKSPACE REKAP (TERBUKA SETELAH KODE VALID) -->
+  <section class="section-sm" id="guruWorkspace" style="display:none">
+    <div class="card guru-topbar no-print">
+      <div>
+        <div class="flex" style="gap:8px">
+          <span class="badge teal" id="guruRoleBadge">Mode Guru BK / UKS (Viewer)</span>
+          <span class="muted" id="guruSessionMeta" style="font-size:12.5px"></span>
+        </div>
+      </div>
+      <div class="flex">
+        <button type="button" class="btn small" id="btnGuruRefresh">Muat Ulang</button>
+        <button type="button" class="btn teal small" id="btnGuruCsv">
+          <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
+          Unduh CSV
+        </button>
+        <button type="button" class="btn primary small" onclick="window.print()">
+          <svg viewBox="0 0 24 24"><path d="M6 9V2h12v7M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+          Cetak / PDF
+        </button>
+        <button type="button" class="btn danger small" id="btnGuruLock">Kunci / Keluar</button>
+      </div>
+    </div>
+
+    <div class="notice">
+      <b>Batasan Etik Penggunaan Data:</b> Hasil skrining PSQI merupakan <b>gambaran awal, bukan diagnosis medis</b>. Data agregat per Kode Siswa hanya boleh digunakan untuk edukasi, pendampingan konseling, atau rujukan ke Puskesmas — <b>dilarang untuk memberi label, nilai, atau mendiskriminasi siswa</b>.
+    </div>
+
+    <div id="guruKpi" class="mt-12"></div>
+
+    <div class="card mt-16">
+      <div class="card-head">
+        <div class="icon-tile teal" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="m7 15 4-5 3 3 5-7"/></svg></div>
+        <div>
+          <h2 style="font-size:19px">Rekap Kualitas Tidur per Kode Siswa</h2>
+          <p id="guruRowCount">Memuat data…</p>
+        </div>
+      </div>
+
+      <div class="guru-controls no-print">
+        <input type="search" id="guruSearch" placeholder="Cari Kode Siswa / kelas (misal: XI-IPA)" aria-label="Cari Kode Siswa">
+        <select id="guruSort" aria-label="Urutkan tabel">
+          <option value="priority">Urutkan: Prioritas Perhatian</option>
+          <option value="kode">Urutkan: Kode Siswa (A–Z)</option>
+          <option value="psqi_desc">Urutkan: Skor PSQI Tertinggi</option>
+          <option value="dur_asc">Urutkan: Durasi Tidur Terpendek</option>
+          <option value="recent">Urutkan: Aktivitas Terbaru</option>
+        </select>
+      </div>
+
+      <div class="qchips mt-8 no-print" role="group" aria-label="Filter rekap siswa">
+        <button type="button" class="qchip on" data-gfilter="all" aria-pressed="true">Semua</button>
+        <button type="button" class="qchip" data-gfilter="flag" aria-pressed="false">Perlu Perhatian</button>
+        <button type="button" class="qchip" data-gfilter="psqi" aria-pressed="false">PSQI &gt;5 (Buruk)</button>
+        <button type="button" class="qchip" data-gfilter="short" aria-pressed="false">Rata-rata &lt;7 jam</button>
+      </div>
+
+      <div id="guruTableWrap" class="mt-16"></div>
+    </div>
+
+    <!-- DETAIL RIWAYAT 1 KODE SISWA (UNTUK KONSELING BK) -->
+    <div class="card mt-16" id="guruDetailPanel" style="display:none">
+      <div class="flex" style="justify-content:space-between;align-items:center;margin-bottom:10px">
+        <h3 id="guruDetailTitle" style="font-size:18px">Detail Riwayat Siswa</h3>
+        <button type="button" class="btn small ghost no-print" id="btnCloseDetail">Tutup ✕</button>
+      </div>
+      <div id="guruDetailBody"></div>
+    </div>
+
+    <!-- PANEL KHUSUS ADMIN PENGELOLA (TERSEMBUNYI UNTUK VIEWER) -->
+    <div id="adminPanel" class="mt-24 no-print" style="display:none">
+      <div class="section-head">
+        <span class="eyebrow">Khusus Admin Pengelola</span>
+        <h2>Kelola Data &amp; Kode Akses Guru</h2>
+        <p id="adminNoKodeInfo">Kelola penghapusan data per kode, rotasi kode guru BK/UKS, dan pantau audit log akses.</p>
+      </div>
+
+      <div class="grid c2">
+        <div class="card">
+          <div class="card-head">
+            <div class="icon-tile rose" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14"/></svg></div>
+            <div>
+              <h3>Hapus Data per Kode Siswa</h3>
+              <p>Untuk membersihkan data uji coba atau memenuhi permintaan penghapusan dari siswa/orang tua lewat BK.</p>
+            </div>
+          </div>
+          <label for="adminDelKode">Kode Siswa yang akan dihapus</label>
+          <input id="adminDelKode" list="adminKodeDatalist" placeholder="misal: TES-01 atau XI-IPA-1-05" maxlength="40" autocomplete="off">
+          <datalist id="adminKodeDatalist"></datalist>
+          <div class="flex mt-12">
+            <button type="button" class="btn danger small" id="btnAdminDelStart">Hapus Data Kode Ini</button>
+          </div>
+          <div class="confirm-inline" id="adminDelConfirm" role="alert">
+            <span id="adminDelConfirmText">Yakin ingin menghapus data kode ini?</span>
+            <span class="flex">
+              <button type="button" class="btn danger small" id="btnAdminDelYa">Ya, hapus permanen</button>
+              <button type="button" class="btn small" id="btnAdminDelBatal">Batal</button>
+            </span>
+          </div>
+          <div class="form-msg" id="adminDelMsg" role="status" aria-live="polite"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <div class="icon-tile gold" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"/></svg></div>
+            <div>
+              <h3>Buat Kode Akses Guru Baru (Viewer)</h3>
+              <p>Rotasi kode per semester atau buat kode terpisah untuk Guru BK / UKS tanpa membuka Supabase.</p>
+            </div>
+          </div>
+          <form id="formNewViewer">
+            <label for="newViewerLabel">Label kode akses</label>
+            <input id="newViewerLabel" placeholder="misal: Guru BK Semester Ganjil 2026" maxlength="60" required>
+            <label for="newViewerPin">Kode akses baru (minimal 8 karakter)</label>
+            <div class="pin-row">
+              <input id="newViewerPin" placeholder="misal: BK-SMK4-2026" maxlength="64" autocomplete="off" required>
+              <button type="button" class="btn small" id="btnGenCode">Buat Kode Acak</button>
+            </div>
+            <button type="submit" class="btn primary small mt-12">Simpan Kode Guru Baru</button>
+          </form>
+          <div class="notice good mt-12" id="createdPinBox" style="display:none"></div>
+          <div class="form-msg" id="adminAccessMsg" role="status" aria-live="polite"></div>
+        </div>
+      </div>
+
+      <div class="card mt-16">
+        <div class="card-head">
+          <div class="icon-tile teal" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v6c0 4.5-3 7.8-7 9-4-1.2-7-4.5-7-9V6l7-3z"/><path d="m9 12 2 2 4-4"/></svg></div>
+          <div>
+            <h3>Daftar Kode Akses Terdaftar</h3>
+            <p>Nonaktifkan kode guru lama kapan saja bila sudah ganti semester. Hash sandi tidak pernah ditampilkan.</p>
+          </div>
+        </div>
+        <div id="adminAccessWrap"><p class="muted">Memuat…</p></div>
+      </div>
+
+      <div class="card mt-16">
+        <div class="card-head">
+          <div class="icon-tile lav" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg></div>
+          <div>
+            <h3>Log Audit Akses (30 Aktivitas Terakhir)</h3>
+            <p>Mencatat waktu akses rekap, percobaan kode salah, penghapusan kode, dan rotasi kode akses.</p>
+          </div>
+        </div>
+        <div id="adminAuditWrap"><p class="muted">Memuat…</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PANDUAN 1 HALAMAN NON-TEKNIS UNTUK GURU BK & UKS -->
+  <section class="section-sm" id="guruGuide">
+    <div class="card">
+      <div class="card-head">
+        <div class="icon-tile teal" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M2 5.5C4 4 8 4 12 6c4-2 8-2 10-.5V19c-2-1.5-6-1.5-10 .5-4-2-8-2-10-.5z"/><path d="M12 6v13.5"/></svg></div>
+        <div>
+          <h3>Panduan Singkat untuk Guru BK &amp; Pembina UKS</h3>
+          <p>Ringkasan non-teknis cara menggunakan portal rekap dengan aman dan etis.</p>
+        </div>
+      </div>
+      <div class="grid c3">
+        <div>
+          <h4>1. Mendapatkan Kode Akses</h4>
+          <p class="muted mt-8">Minta <b>Kode Akses Viewer</b> kepada koordinator program/admin sekolah. Kode hanya berlaku untuk melihat &amp; mencetak rekap (tidak bisa mengubah/menghapus data) dan sebaiknya diganti setiap semester.</p>
+        </div>
+        <div>
+          <h4>2. Membaca Kolom &amp; Bendera</h4>
+          <p class="muted mt-8">Hanya siswa yang mengisi <b>Kode Siswa</b> (mis. <code>XI-IPA-1-05</code>) yang tampil di rekap. Bendera <b>Perlu Perhatian</b> muncul otomatis bila PSQI Buruk (&gt;5) tercatat 2× beruntun atau rata-rata durasi tidur &lt;7 jam.</p>
+        </div>
+        <div>
+          <h4>3. Boleh &amp; Dilarang</h4>
+          <p class="muted mt-8"><b>Boleh:</b> mengajak konseling, edukasi sleep hygiene, atau merujuk ke Puskesmas bersama orang tua. <b>Dilarang:</b> membacakan skor di depan kelas, memberi label negatif, atau memakainya sebagai nilai sekolah.</p>
+        </div>
+      </div>
+      <div class="flex mt-16">
+        <a class="btn small" href="mitra.html">Lihat Alur Rujukan Sekolah →</a>
+        <a class="btn small ghost" href="privasi.html">Baca Kebijakan Privasi →</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="index.html"><img src="assets/img/logo.svg" alt=""><span>SLEEP<span class="gen">GEN</span></span></a>
+        <p>Sleep Education for Healthy Generation. Media edukasi, skrining awal, dan pemantauan kebiasaan tidur remaja SMA/SMK.</p>
+      </div>
+      <div>
+        <h4>Fitur Utama</h4>
+        <div class="footer-links">
+          <a href="edukasi.html">Edukasi Tidur</a>
+          <a href="skrining.html">Skrining PSQI</a>
+          <a href="diary.html">Sleep Diary &amp; Pengingat</a>
+          <a href="tantangan.html">Tantangan 7 Hari</a>
+          <a href="progres.html">Progres Tidur</a>
+        </div>
+      </div>
+      <div>
+        <h4>Sekolah &amp; Privasi</h4>
+        <div class="footer-links">
+          <a href="mitra.html">Untuk Sekolah &amp; Mitra (UKS/BK)</a>
+          <a href="guru.html">Portal Guru BK &amp; Admin</a>
+          <a href="privasi.html">Privasi &amp; Kelola Dataku</a>
+        </div>
+        <p class="muted mt-12" style="font-size:12px">BKP Proyek Independen Kelompok 4<br>Institut Kesehatan Payung Negeri Pekanbaru</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>SLEEPGEN © 2026 · Portal Guru BK &amp; Admin (tanpa nama siswa)</span>
+      <span class="footer-meta">
+        <span>ID anonim: <code data-anon>…</code></span>
+        <span class="db-pill" data-db-status>…</span>
+      </span>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

@@ -97,26 +97,24 @@ section[id],div[id],#hasil{scroll-margin-top:88px}
   border-bottom:1px solid var(--line);
 }
 .nav-inner{
-  max-width:1160px;margin:0 auto;padding:0 22px;height:68px;width:100%;min-width:0;
-  display:flex;align-items:center;justify-content:space-between;gap:16px;
+  max-width:1220px;margin:0 auto;padding:0 20px;min-height:68px;width:100%;min-width:0;
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
 }
 .brand{
   display:flex;align-items:center;gap:9px;
-  font-weight:800;font-size:20px;letter-spacing:.06em;color:var(--ink);flex:0 0 auto;
+  font-weight:800;font-size:19px;letter-spacing:.06em;color:var(--ink);flex:0 0 auto;
 }
 .brand:hover{text-decoration:none;color:var(--ink)}
-.brand img{width:32px;height:32px}
+.brand img{width:31px;height:31px}
 .brand .gen{color:var(--teal-dark)}
-.nav-actions{display:flex;align-items:center;gap:8px;min-width:0}
-nav.menu{display:flex;align-items:center;gap:3px;justify-content:flex-end;min-width:0}
+nav.menu{display:flex;align-items:center;gap:2px;justify-content:center;flex-wrap:wrap;min-width:0;flex:1 1 auto}
 nav.menu a{
-  font-size:14px;font-weight:600;color:var(--ink-soft);
-  padding:9px 14px;border-radius:999px;white-space:nowrap;
-  transition:background .16s ease,color .16s ease;
+  font-size:13.5px;font-weight:600;color:var(--ink-soft);
+  padding:8px 11px;border-radius:999px;white-space:nowrap;
+  transition:background .16s ease,color .16s ease,border-color .16s ease;
 }
 nav.menu a:hover,nav.menu a.active{background:var(--ink);color:#fff;text-decoration:none}
 nav.menu a.active{box-shadow:0 4px 12px rgba(29,39,82,.2)}
-.nav-toggle{display:none}
 .theme-toggle{
   display:inline-flex;align-items:center;justify-content:center;
   width:42px;height:42px;border-radius:50%;
@@ -858,28 +856,46 @@ input:focus-visible,select:focus-visible,textarea:focus-visible,.nav-toggle:focu
   *,*::before,*::after{transition:none!important;animation:none!important}
 }
 
+/* ---------------- Kode Siswa Strip & Portal Guru/Admin ---------------- */
+.kode-strip{
+  margin:0 0 16px;padding:13px 16px;border-radius:14px;
+  background:var(--surface-2);border:1.5px solid var(--line-cool);
+}
+.kode-strip-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:6px}
+.kode-strip label{margin:0;font-size:13.5px;color:var(--ink)}
+.kode-strip p{font-size:12.5px;color:var(--muted);margin-top:6px;line-height:1.5}
+
+.guru-lock-card{max-width:740px}
+.pin-row{display:flex;gap:8px;flex-wrap:wrap;align-items:stretch}
+.pin-row input{flex:1 1 230px}
+.guru-topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:16px 20px}
+.guru-controls{display:grid;grid-template-columns:1.3fr .9fr;gap:10px}
+.guru-table tr.row-flagged td{background:rgba(253,236,235,.48)}
+.guru-table code{font-weight:700;font-size:13px}
+
 /* ---------------- Responsive ---------------- */
-@media(max-width:960px){
-  .nav-inner{height:62px;padding:0 16px;position:relative}
-  .nav-toggle{
-    display:inline-flex;align-items:center;justify-content:center;gap:7px;
-    min-height:42px;padding:0 15px;border-radius:999px;border:1.5px solid var(--line-strong);
-    background:var(--white);color:var(--ink);font-family:inherit;font-size:14px;font-weight:600;cursor:pointer;
-  }
-  .nav-toggle svg{width:19px;height:19px}
+@media(max-width:1100px){
+  .nav{position:static}
+  .nav-inner{flex-wrap:wrap;padding:10px 16px 12px;min-height:0;gap:10px}
+  .brand{order:1}
+  .theme-toggle{order:2}
   nav.menu{
-    display:none;position:absolute;left:12px;right:12px;top:calc(100% + 6px);
-    flex-direction:column;align-items:stretch;gap:3px;padding:10px;
-    background:var(--white);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow-lg);
-    max-height:calc(100vh - 86px);overflow-y:auto;
+    order:3;flex:1 0 100%;justify-content:flex-start;gap:6px;
+    padding-top:9px;border-top:1px solid var(--line);
   }
-  .nav.open nav.menu{display:flex}
-  nav.menu a{font-size:15.5px;padding:12px 15px;border-radius:12px;white-space:normal}
-  .form-progress{top:62px}
+  nav.menu a{
+    font-size:13px;padding:7px 11px;min-height:36px;display:inline-flex;align-items:center;
+    background:var(--surface-2);border:1px solid var(--line-cool);
+  }
+  nav.menu a.active,nav.menu a:hover{border-color:var(--ink)}
+  .form-progress{top:0}
+}
+@media(max-width:960px){
   .diary-layout,.bedtime-calc{grid-template-columns:1fr}
   .screen-layout{grid-template-columns:1fr}
   .side-sticky{position:static}
   .kpi.kpi-4{grid-template-columns:repeat(2,1fr)}
+  .guru-controls{grid-template-columns:1fr}
 }
 @media(max-width:860px){
   .hero{grid-template-columns:1fr;padding:22px 0 14px;gap:18px}
@@ -1030,3 +1046,5 @@ input:focus-visible,select:focus-visible,textarea:focus-visible,.nav-toggle:focu
 [data-theme="dark"] .hero-art img,[data-theme="dark"] .page-hero-art img{filter:brightness(.94)}
 [data-theme="dark"] .chart-legend .band{background:#1f5248}
 [data-theme="dark"] .inline-warn{background:#383015;border-color:#69581e;color:#f3e1a2}
+[data-theme="dark"] .guru-table tr.row-flagged td{background:rgba(166,75,70,.16)}
+[data-theme="dark"] nav.menu a.active,[data-theme="dark"] nav.menu a:hover{border-color:var(--teal)}
