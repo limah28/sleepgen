@@ -6,3 +6,5 @@ Thumbs.db
 docs/*.mp4
 
 apikey
+.vercel
+.env*
