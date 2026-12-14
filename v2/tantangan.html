@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tantangan 7 Hari — SLEEPGEN</title>
+<meta name="description" content="Tujuh kebiasaan tidur sehat harian untuk remaja SMA/SMK: bebas gawai, jadwal konsisten, bebas kafein sore, hingga evaluasi mingguan.">
+<link rel="icon" href="assets/img/logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script>(function(){try{var t=localStorage.getItem('sleepgen_theme');document.documentElement.dataset.theme=(t?t==='dark':matchMedia('(prefers-color-scheme:dark)').matches)?'dark':'light';}catch(e){}})();</script>
+<link rel="stylesheet" href="assets/css/style.css">
+<script src="assets/js/app.js" defer></script>
+<script src="assets/js/supabase.js" defer></script>
+<script src="assets/js/challenge.js" defer></script>
+</head>
+<body>
+<header class="nav">
+  <div class="nav-inner">
+    <a class="brand" href="index.html" aria-label="SLEEPGEN — Beranda">
+      <img src="assets/img/logo.svg" alt="">
+      <span>SLEEP<span class="gen">GEN</span></span>
+    </a>
+    <nav class="menu-rail" aria-label="Menu utama">
+      <a href="index.html">Beranda</a>
+      <a href="edukasi.html">Edukasi</a>
+      <a href="skrining.html">Skrining</a>
+      <a href="diary.html">Catatan Tidur</a>
+      <a href="tantangan.html">Tantangan</a>
+      <a href="progres.html">Progres</a>
+      <span class="nav-sep" aria-hidden="true"></span>
+      <a class="nav-sub" href="mitra.html">Sekolah</a>
+      <a class="nav-sub" href="privasi.html">Privasi</a>
+    </nav>
+    <div class="nav-tools" id="themeSlot">
+      <a class="nav-guru-pill" href="guru.html">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+        Guru/BK
+      </a>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+  <div id="db-status"></div>
+
+  <div class="narrow">
+    <div class="page-head">
+      <div>
+        <span class="eyebrow">Kebiasaan Baru</span>
+        <h1>Tantangan tidur sehat 7 hari</h1>
+        <p>Satu langkah kecil tiap hari untuk memperbaiki pola tidur. Centang saat selesai.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="flex" style="justify-content:space-between;align-items:flex-end">
+        <div class="progress-big"><span id="challengeCount">0/7</span> <span>misi selesai</span></div>
+        <span class="pill info" id="challengePct">0% selesai</span>
+      </div>
+      <div class="progress-bar" role="progressbar" aria-valuemin="0" aria-valuemax="7" aria-valuenow="0"><div id="challengeBar"></div></div>
+      <div class="flex mt-12" style="justify-content:space-between">
+        <span class="muted" style="font-size:12.5px">Tidak harus sempurna hari pertama — fokus konsisten.</span>
+        <button type="button" class="btn small ghost" id="btnResetTantangan" style="display:none">Mulai ulang siklus</button>
+      </div>
+      <div class="confirm-inline" id="resetConfirmBox" role="alert">
+        <span>Reset semua centang untuk memulai 7 hari baru?</span>
+        <span class="flex">
+          <button type="button" class="btn danger small" id="btnResetYa">Ya, reset</button>
+          <button type="button" class="btn small" id="btnResetBatal">Batal</button>
+        </span>
+      </div>
+    </div>
+
+    <div class="cheer-card" id="challengeCheer" role="status">
+      <h3>Keren! Semua 7 misi berhasil diselesaikan.</h3>
+      <p>Lihat dampaknya di halaman <a href="progres.html">Progres</a> atau ulangi <a href="skrining.html">Skrining Tidur</a> untuk mengecek peningkatan skormu.</p>
+    </div>
+
+    <section class="section-sm">
+      <div id="challengeList" class="day-list"></div>
+    </section>
+  </div>
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-row">
+      <a class="brand" href="index.html"><img src="assets/img/logo.svg" alt=""><span>SLEEP<span class="gen">GEN</span></span></a>
+      <nav class="footer-nav" aria-label="Tautan bawah">
+        <a href="edukasi.html">Edukasi</a>
+        <a href="skrining.html">Skrining</a>
+        <a href="diary.html">Catatan Tidur</a>
+        <a href="tantangan.html">Tantangan</a>
+        <a href="progres.html">Progres</a>
+        <a href="mitra.html">Untuk Sekolah</a>
+        <a href="privasi.html">Privasi</a>
+        <a href="guru.html">Portal Guru/BK</a>
+      </nav>
+    </div>
+    <div class="footer-copy">SLEEPGEN © 2026 · Panduan tidur sehat remaja. Bukan pengganti diagnosis dokter.</div>
+  </div>
+</footer>
+</body>
+</html>

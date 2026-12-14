@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Privasi &amp; Kendali Dataku — SLEEPGEN</title>
+<meta name="description" content="Bagaimana SLEEPGEN menjaga privasi pelajar tanpa akun, serta tombol unduh salinan dan hapus seluruh data milikmu kapan saja.">
+<link rel="icon" href="assets/img/logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script>(function(){try{var t=localStorage.getItem('sleepgen_theme');document.documentElement.dataset.theme=(t?t==='dark':matchMedia('(prefers-color-scheme:dark)').matches)?'dark':'light';}catch(e){}})();</script>
+<link rel="stylesheet" href="assets/css/style.css">
+<script src="assets/js/app.js" defer></script>
+<script src="assets/js/supabase.js" defer></script>
+</head>
+<body>
+<header class="nav">
+  <div class="nav-inner">
+    <a class="brand" href="index.html" aria-label="SLEEPGEN — Beranda">
+      <img src="assets/img/logo.svg" alt="">
+      <span>SLEEP<span class="gen">GEN</span></span>
+    </a>
+    <nav class="menu-rail" aria-label="Menu utama">
+      <a href="index.html">Beranda</a>
+      <a href="edukasi.html">Edukasi</a>
+      <a href="skrining.html">Skrining</a>
+      <a href="diary.html">Catatan Tidur</a>
+      <a href="tantangan.html">Tantangan</a>
+      <a href="progres.html">Progres</a>
+      <span class="nav-sep" aria-hidden="true"></span>
+      <a class="nav-sub" href="mitra.html">Sekolah</a>
+      <a class="nav-sub" href="privasi.html">Privasi</a>
+    </nav>
+    <div class="nav-tools" id="themeSlot">
+      <a class="nav-guru-pill" href="guru.html">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+        Guru/BK
+      </a>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+  <div id="db-status"></div>
+
+  <div class="narrow">
+    <div class="page-head">
+      <div>
+        <span class="eyebrow">Privasi &amp; Keamanan</span>
+        <h1>Datamu tetap milikmu</h1>
+        <p>Kami tidak pernah meminta nama lengkap, email, nomor HP, atau kata sandi. Kamu bebas mengunduh atau menghapus catatanmu kapan saja.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2 class="card-title">Kendali dataku</h2>
+      <p class="muted">Ringkasan data yang tersimpan untuk perangkat ini (<span data-db-status>…</span>).</p>
+      <div class="data-stats">
+        <div class="data-stat"><b id="statSkr">0</b><span>Skrining PSQI</span></div>
+        <div class="data-stat"><b id="statDiary">0</b><span>Catatan Tidur</span></div>
+        <div class="data-stat"><b id="statCh">0/7</b><span>Misi Tantangan</span></div>
+      </div>
+
+      <label for="kodeSiswaGlobal">Kode Siswa tersimpan (opsional)</label>
+      <input id="kodeSiswaGlobal" placeholder="Kosongkan jika tidak ikut rekap kelas" maxlength="40" autocomplete="off">
+
+      <div class="flex mt-16">
+        <button type="button" class="btn teal small" id="btnExportData">Unduh Salinan Data (JSON)</button>
+        <button type="button" class="btn danger small" id="btnHapusSemua">Hapus Semua Dataku</button>
+      </div>
+
+      <div class="confirm-inline" id="delConfirmBox" role="alert">
+        <span>Hapus permanen seluruh riwayat skrining, catatan tidur, tantangan, dan pengingat perangkat ini?</span>
+        <span class="flex">
+          <button type="button" class="btn danger small" id="btnDelYa">Ya, hapus permanen</button>
+          <button type="button" class="btn small" id="btnDelBatal">Batal</button>
+        </span>
+      </div>
+      <div class="form-msg" id="privasiMsg" role="status" aria-live="polite"></div>
+
+      <details class="more mt-16">
+        <summary>Detail identitas anonim perangkat ini</summary>
+        <p class="muted mt-8" style="font-size:12.5px">ID acak perangkat: <code data-anon-full>…</code>. ID ini dibuat otomatis agar riwayatmu tidak tercampur dengan orang lain, dan otomatis diganti baru jika kamu menekan "Hapus Semua Dataku".</p>
+      </details>
+    </div>
+
+    <div class="grid mt-16">
+      <div class="card">
+        <h3>Apa saja yang dicatat?</h3>
+        <p class="muted mt-8">Hanya jawaban skrining tidur, jam tidur/bangun harian, kebiasaan sebelum tidur, progres tantangan, target jadwal, serta Kode Siswa jika kamu mengisinya. Tidak ada nama asli atau informasi identitas pribadi lainnya.</p>
+      </div>
+      <div class="card">
+        <h3>Siapa yang bisa melihatnya?</h3>
+        <p class="muted mt-8">Catatan pribadimu hanya bisa diakses dari perangkatmu sendiri. Jika kamu mengisi <b>Kode Siswa</b> dari Guru BK, pihak sekolah hanya dapat melihat ringkasan agregat per kode (tanpa nama asli) untuk membantu pendampingan kesehatan tidur.</p>
+      </div>
+      <div class="card">
+        <h3>Pendampingan usia &lt;17 tahun &amp; larangan pelabelan</h3>
+        <p class="muted mt-8">Penggunaan bersifat sukarela. Pelajar usia di bawah 17 tahun disarankan mengisi dengan sepengetahuan orang tua/wali atau pendampingan guru. Hasil skrining bukan diagnosis medis dan dilarang untuk melabeli siswa.</p>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-row">
+      <a class="brand" href="index.html"><img src="assets/img/logo.svg" alt=""><span>SLEEP<span class="gen">GEN</span></span></a>
+      <nav class="footer-nav" aria-label="Tautan bawah">
+        <a href="edukasi.html">Edukasi</a>
+        <a href="skrining.html">Skrining</a>
+        <a href="diary.html">Catatan Tidur</a>
+        <a href="tantangan.html">Tantangan</a>
+        <a href="progres.html">Progres</a>
+        <a href="mitra.html">Untuk Sekolah</a>
+        <a href="privasi.html">Privasi</a>
+        <a href="guru.html">Portal Guru/BK</a>
+      </nav>
+    </div>
+    <div class="footer-copy">SLEEPGEN © 2026 · Panduan tidur sehat remaja. Bukan pengganti diagnosis dokter.</div>
+  </div>
+</footer>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const statSkr = document.getElementById('statSkr');
+  const statDiary = document.getElementById('statDiary');
+  const statCh = document.getElementById('statCh');
+  const msg = document.getElementById('privasiMsg');
+  const delBox = document.getElementById('delConfirmBox');
+  const showMsg = (t, e) => { msg.textContent = t; msg.className = 'form-msg show' + (e ? ' error' : ''); };
+
+  async function refreshCounts(){
+    if(!window.Db) return;
+    try{
+      const [s, d, c] = await Promise.all([
+        window.Db.list('screenings', 200),
+        window.Db.list('sleep_diaries', 500),
+        window.Db.list('challenges', 20)
+      ]);
+      statSkr.textContent = String(s.length);
+      statDiary.textContent = String(d.length);
+      statCh.textContent = c.filter(x => x.selesai).length + '/7';
+    }catch(e){}
+  }
+
+  document.getElementById('btnExportData')?.addEventListener('click', async () => {
+    try{
+      const data = await window.Db.exportMyData();
+      const blob = new Blob([JSON.stringify(data, null, 2)], { type:'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url; a.download = `SLEEPGEN-data-${window.Sleepgen.todayStr()}.json`;
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      showMsg('Salinan data berhasil diunduh (JSON).');
+    }catch(e){ showMsg('Gagal mengunduh salinan data.', true); }
+  });
+
+  document.getElementById('btnHapusSemua')?.addEventListener('click', () => {
+    delBox.style.display = delBox.style.display === 'flex' ? 'none' : 'flex';
+  });
+  document.getElementById('btnDelBatal')?.addEventListener('click', () => { delBox.style.display = 'none'; });
+  document.getElementById('btnDelYa')?.addEventListener('click', async () => {
+    try{
+      const r = await window.Db.deleteMyData(true);
+      delBox.style.display = 'none';
+      const k = document.getElementById('kodeSiswaGlobal'); if(k) k.value = '';
+      await refreshCounts();
+      showMsg(r.cloudDeleted ? 'Seluruh datamu di perangkat dan server telah dihapus.' : 'Seluruh datamu di perangkat ini telah dihapus.');
+    }catch(e){ showMsg('Gagal menghapus data. Coba lagi.', true); }
+  });
+
+  document.addEventListener('supabase-ready', refreshCounts);
+  refreshCounts();
+});
+</script>
+</body>
+</html>

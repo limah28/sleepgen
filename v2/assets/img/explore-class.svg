@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 160" role="img" aria-label="Ilustrasi siswa mengantuk di kelas">
+  <rect x="22" y="18" width="196" height="112" rx="12" fill="#fdf7e7" stroke="#202a56" stroke-width="3"/>
+  <rect x="22" y="18" width="196" height="18" rx="9" fill="#e9dfc3"/>
+  <circle cx="190" cy="52" r="18" fill="#ffffff" stroke="#202a56" stroke-width="2.5"/>
+  <path d="M190 40v12l8 5" fill="none" stroke="#202a56" stroke-width="2.3" stroke-linecap="round"/>
+  <circle cx="190" cy="52" r="2" fill="#f5c449"/>
+
+  <!-- papan tulis -->
+  <rect x="42" y="46" width="82" height="54" rx="4" fill="#dfeee2" stroke="#202a56" stroke-width="2.5"/>
+  <path d="M52 62h48M52 72h36M52 82h42" stroke="#9bb9a4" stroke-width="2.5" stroke-linecap="round"/>
+
+  <!-- meja -->
+  <rect x="40" y="112" width="150" height="9" rx="4" fill="#b98a5e" stroke="#202a56" stroke-width="2.5"/>
+  <path d="M50 121v24M180 121v24" stroke="#202a56" stroke-width="5" stroke-linecap="round"/>
+
+  <!-- siswa -->
+  <circle cx="136" cy="95" r="17" fill="#e8b48c" stroke="#202a56" stroke-width="2.5"/>
+  <path d="M118 92c0-13 8-20 19-20 12 0 19 8 19 20-5-5-10-7-16-5-4 1-7 4-9 7-1-5-4-7-7-7-3 0-5 2-6 5Z" fill="#2c3457" stroke="#202a56" stroke-width="2.5" stroke-linejoin="round"/>
+  <path d="M126 97c2 2.5 5 2.5 7 0M141 97c2 2.5 5 2.5 7 0" fill="none" stroke="#202a56" stroke-width="2" stroke-linecap="round"/>
+  <path d="M134 104c2 2 5 2 7 0" fill="none" stroke="#202a56" stroke-width="2" stroke-linecap="round"/>
+  <path d="M116 108c-8 0-13 5-14 13h67c-1-8-7-13-15-13h-8l-15-7-15 7Z" fill="#e7edf8" stroke="#202a56" stroke-width="2.5" stroke-linejoin="round"/>
+  <path d="M153 108c6 0 9 4 11 8" fill="none" stroke="#e8b48c" stroke-width="7" stroke-linecap="round"/>
+
+  <g fill="#202a56" font-family="Poppins, Arial, sans-serif" font-weight="700">
+    <text x="160" y="76" font-size="18" opacity=".55">z</text>
+    <text x="176" y="62" font-size="14" opacity=".68">z</text>
+    <text x="189" y="50" font-size="10" opacity=".8">z</text>
+  </g>
+</svg>

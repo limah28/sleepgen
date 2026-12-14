@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Progres Tidur — SLEEPGEN</title>
+<meta name="description" content="Pantau rata-rata jam tidur, tren 14 hari, rincian skor PSQI, dan cetak ringkasan PDF untuk diskusi bersama Guru BK atau UKS.">
+<link rel="icon" href="assets/img/logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script>(function(){try{var t=localStorage.getItem('sleepgen_theme');document.documentElement.dataset.theme=(t?t==='dark':matchMedia('(prefers-color-scheme:dark)').matches)?'dark':'light';}catch(e){}})();</script>
+<link rel="stylesheet" href="assets/css/style.css">
+<script src="assets/js/app.js" defer></script>
+<script src="assets/js/supabase.js" defer></script>
+<script src="assets/js/psqi.js" defer></script>
+<script src="assets/js/progres.js" defer></script>
+</head>
+<body>
+<header class="nav">
+  <div class="nav-inner">
+    <a class="brand" href="index.html" aria-label="SLEEPGEN — Beranda">
+      <img src="assets/img/logo.svg" alt="">
+      <span>SLEEP<span class="gen">GEN</span></span>
+    </a>
+    <nav class="menu-rail" aria-label="Menu utama">
+      <a href="index.html">Beranda</a>
+      <a href="edukasi.html">Edukasi</a>
+      <a href="skrining.html">Skrining</a>
+      <a href="diary.html">Catatan Tidur</a>
+      <a href="tantangan.html">Tantangan</a>
+      <a href="progres.html">Progres</a>
+      <span class="nav-sep" aria-hidden="true"></span>
+      <a class="nav-sub" href="mitra.html">Sekolah</a>
+      <a class="nav-sub" href="privasi.html">Privasi</a>
+    </nav>
+    <div class="nav-tools" id="themeSlot">
+      <a class="nav-guru-pill" href="guru.html">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+        Guru/BK
+      </a>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+  <div id="db-status"></div>
+
+  <div class="print-header">
+    <h2>Ringkasan Progres Tidur — SLEEPGEN</h2>
+    <p id="printMeta">Ringkasan pribadi — bukan diagnosis medis</p>
+  </div>
+
+  <div class="page-head">
+    <div>
+      <span class="eyebrow">Pemantauan</span>
+      <h1>Progres tidurmu</h1>
+      <p>Ringkasan otomatis dari catatan harian, tantangan, dan hasil skriningmu.</p>
+    </div>
+    <div class="flex no-print">
+      <button type="button" class="btn primary small" onclick="window.print()">
+        <svg viewBox="0 0 24 24"><path d="M6 9V2h12v7M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+        Cetak / Simpan PDF
+      </button>
+      <a class="btn small" href="diary.html">+ Catat Tidur</a>
+    </div>
+  </div>
+
+  <section class="section-sm">
+    <div id="ringkasan"></div>
+  </section>
+
+  <section class="section-sm">
+    <div class="card">
+      <h2 class="card-title">Tren durasi tidur (14 catatan terakhir)</h2>
+      <p class="muted">Garis putus hijau = minimal 8 jam · kuning = batas 10 jam.</p>
+      <div class="chart-wrap-lg mt-16"><canvas id="chartTidur" aria-label="Grafik tren durasi tidur"></canvas></div>
+      <p class="empty-state" id="chartEmptyProgres" style="display:none">Belum ada data durasi tidur.</p>
+    </div>
+  </section>
+
+  <section class="section-sm">
+    <div class="card">
+      <h2 class="card-title">Skor &amp; rincian skrining PSQI</h2>
+      <p class="muted">Makin rendah makin baik. Skor ≤5 menandakan kualitas tidur baik.</p>
+      <div class="chart-wrap mt-16" id="psqiWrap" style="display:none"><canvas id="chartPsqi" aria-label="Grafik tren skor PSQI"></canvas></div>
+      <p class="empty-state" id="chartEmptyPsqi" style="display:none">Belum ada hasil skrining.</p>
+      <div id="psqiBreakdown"></div>
+    </div>
+  </section>
+
+  <section class="section-sm">
+    <div class="split-2">
+      <div class="card">
+        <h3 class="card-title">Riwayat skrining</h3>
+        <div id="riwayatSkrining" class="mt-12"><p class="muted">Memuat…</p></div>
+      </div>
+      <div class="card">
+        <h3 class="card-title">Ringkasan untuk Guru BK / UKS</h3>
+        <p class="muted mt-8">Jika keluhan tidur terus mengganggu belajarmu, kamu bisa mencetak halaman ini sebagai bahan diskusi bersama Guru BK, UKS, atau Puskesmas.</p>
+        <div class="no-print mt-12">
+          <label for="kodeSiswaGlobal" style="margin-top:0">Kode Siswa pada cetakan (opsional)</label>
+          <input id="kodeSiswaGlobal" placeholder="misal: XI-IPA-2-05" maxlength="40">
+        </div>
+        <div class="flex mt-16">
+          <button type="button" class="btn primary small" onclick="window.print()">Cetak / Simpan PDF</button>
+          <a class="btn small" href="skrining.html">Ulangi Skrining</a>
+          <a class="btn small ghost" href="mitra.html">Alur Rujukan →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-row">
+      <a class="brand" href="index.html"><img src="assets/img/logo.svg" alt=""><span>SLEEP<span class="gen">GEN</span></span></a>
+      <nav class="footer-nav" aria-label="Tautan bawah">
+        <a href="edukasi.html">Edukasi</a>
+        <a href="skrining.html">Skrining</a>
+        <a href="diary.html">Catatan Tidur</a>
+        <a href="tantangan.html">Tantangan</a>
+        <a href="progres.html">Progres</a>
+        <a href="mitra.html">Untuk Sekolah</a>
+        <a href="privasi.html">Privasi</a>
+        <a href="guru.html">Portal Guru/BK</a>
+      </nav>
+    </div>
+    <div class="footer-copy">SLEEPGEN © 2026 · Panduan tidur sehat remaja. Bukan pengganti diagnosis dokter.</div>
+  </div>
+</footer>
+</body>
+</html>

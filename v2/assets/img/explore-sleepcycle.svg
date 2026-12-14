@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 160" role="img" aria-label="Ilustrasi siklus tidur">
+  <g fill="#f5c449">
+    <path d="M193 20l4.5 12 12 4.5-12 4.5-4.5 12-4.5-12-12-4.5 12-4.5 4.5-12Z"/>
+    <circle cx="52" cy="34" r="2.4"/>
+    <circle cx="222" cy="70" r="2"/>
+    <circle cx="102" cy="20" r="1.8"/>
+  </g>
+  <path d="M197 58c-9 7-20 8-29 3 2 12 13 20 25 19 13-1 22-12 21-25-4 5-9 8-17 3Z" fill="#f5c449"/>
+  <g stroke="#5c6ea8" stroke-width="2" stroke-linecap="round" opacity=".8">
+    <path d="M28 50l4 4M32 50l-4 4"/>
+    <path d="M88 62l3 3M91 62l-3 3"/>
+  </g>
+
+  <rect x="26" y="86" width="12" height="52" rx="5" fill="#3b4b8a"/>
+  <rect x="32" y="116" width="182" height="12" rx="5" fill="#2c3768"/>
+  <rect x="38" y="100" width="176" height="20" rx="8" fill="#f7f9ff"/>
+  <rect x="46" y="84" width="58" height="22" rx="11" fill="#ffffff"/>
+  <circle cx="96" cy="78" r="16" fill="#f0c39a"/>
+  <path d="M80 78c0-11 7-17 16-17s16 6 16 16c-4-4-8-6-13-5-3 1-6 3-8 5-1-4-3-6-6-6-2 0-4 3-5 7Z" fill="#202a56"/>
+  <path d="M88 82c1.5 2 4 2 5.5 0M100 82c1.5 2 4 2 5.5 0" fill="none" stroke="#202a56" stroke-width="1.8" stroke-linecap="round"/>
+  <path d="M94 87c2 2 4.5 2 6.5 0" fill="none" stroke="#202a56" stroke-width="1.8" stroke-linecap="round"/>
+  <path d="M112 92c12-8 28-8 40-2 14 2 26 0 36-5 6-3 12 0 13 7v10H112V92Z" fill="#2ba6b5"/>
+  <path d="M124 95c6 3 13 4 20 3M160 97c5 1 10 1 14 0" fill="none" stroke="#8fd7dd" stroke-width="2.4" stroke-linecap="round"/>
+  <g fill="#ffffff" font-family="Poppins, Arial, sans-serif" font-weight="700">
+    <text x="146" y="74" font-size="17" opacity=".85">z</text>
+    <text x="162" y="60" font-size="13" opacity=".7">z</text>
+  </g>
+  <path d="M26 148h190" stroke="#5c6ea8" stroke-width="2" stroke-linecap="round" opacity=".5"/>
+</svg>

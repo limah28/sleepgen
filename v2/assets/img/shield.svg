@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 220" role="img" aria-label="Perisai privasi data">
+  <defs>
+    <linearGradient id="bg" x1="20" y1="20" x2="280" y2="205" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#eef0fb"/>
+      <stop offset="1" stop-color="#e6f4f3"/>
+    </linearGradient>
+    <linearGradient id="shieldG" x1="105" y1="50" x2="200" y2="190" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#41c0cc"/>
+      <stop offset="1" stop-color="#1b8796"/>
+    </linearGradient>
+  </defs>
+  <path d="M30 88c4-36 38-66 76-68 26-14 64-14 92 0 36 2 66 28 70 62 4 40-28 74-68 84-26 14-70 16-100 4-40 4-74-24-74-58 0-9 0-16 0-24Z" fill="url(#bg)"/>
+  <g fill="#f5c449">
+    <path d="M56 40l3 8 8 3-8 3-3 8-3-8-8-3 8-3 3-8Z"/>
+    <circle cx="244" cy="46" r="2.6"/>
+    <circle cx="226" cy="80" r="2"/>
+  </g>
+  <circle cx="248" cy="62" r="24" fill="#f5c449"/>
+  <circle cx="258" cy="52" r="20" fill="#eef0fb"/>
+
+  <path d="M150 50l64 22v44c0 36-26 61-64 74-38-13-64-38-64-74V72l64-22Z" fill="url(#shieldG)" stroke="#202a56" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M150 64l50 17v35c0 28-20 48-50 59-30-11-50-31-50-59V81l50-17Z" fill="none" stroke="#bff0f2" stroke-width="3" opacity=".7"/>
+  <rect x="124" y="106" width="52" height="40" rx="8" fill="#fffdf8" stroke="#202a56" stroke-width="3.5"/>
+  <path d="M133 106V96c0-10 7-17 17-17s17 7 17 17v10" fill="none" stroke="#202a56" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="150" cy="123" r="5" fill="#f5c449" stroke="#202a56" stroke-width="2.5"/>
+  <path d="M150 126v8" stroke="#202a56" stroke-width="3" stroke-linecap="round"/>
+  <path d="M66 168c18-8 30-8 44 0M196 168c14-8 26-8 40 0" fill="none" stroke="#b9d9dd" stroke-width="4" stroke-linecap="round"/>
+</svg>

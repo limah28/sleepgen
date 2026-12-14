@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 220" role="img" aria-label="Tiga remaja tidur nyenyak">
+  <defs>
+    <linearGradient id="blob" x1="30" y1="20" x2="330" y2="210" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#eef8ef"/>
+      <stop offset="1" stop-color="#dff2f2"/>
+    </linearGradient>
+    <mask id="cres">
+      <rect width="360" height="220" fill="#fff"/>
+      <circle cx="310" cy="34" r="36" fill="#000"/>
+    </mask>
+  </defs>
+
+  <path d="M42 76c18-38 64-58 108-52 28-18 76-20 104 2 40 6 70 36 70 72 0 40-34 74-78 80-30 24-86 28-120 8-46 10-96-14-104-58-4-20 4-38 20-52Z" fill="url(#blob)"/>
+  <circle cx="270" cy="88" r="66" fill="#f5c449" mask="url(#cres)"/>
+  <g fill="#2ba6b5">
+    <circle cx="72" cy="50" r="3"/>
+    <circle cx="100" cy="34" r="2"/>
+    <circle cx="322" cy="150" r="2.6"/>
+  </g>
+  <g fill="#f5c449">
+    <path d="M118 32l3 8 8 3-8 3-3 8-3-8-8-3 8-3 3-8Z"/>
+    <path d="M342 104l2.5 6.5 6.5 2.5-6.5 2.5-2.5 6.5-2.5-6.5-6.5-2.5 6.5-2.5 2.5-6.5Z"/>
+  </g>
+
+  <!-- kiri -->
+  <rect x="8" y="152" width="104" height="46" rx="20" fill="#fdf1cd" stroke="#202a56" stroke-width="3"/>
+  <path d="M14 196h108v10H14z" fill="#cfe9ef"/>
+  <circle cx="62" cy="144" r="31" fill="#f0c39a" stroke="#202a56" stroke-width="3"/>
+  <path d="M31 142c0-22 14-34 32-34s31 12 31 32c-8-9-16-12-25-10-6 1-11 5-15 9-1-7-6-11-11-11-5 0-9 5-12 14Z" fill="#2c3457" stroke="#202a56" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M49 148c2.5 3 6.5 3 9 0M68 148c2.5 3 6.5 3 9 0" fill="none" stroke="#202a56" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M59 158c3 3 7 3 10 0" fill="none" stroke="#202a56" stroke-width="2.5" stroke-linecap="round"/>
+  <circle cx="44" cy="156" r="4" fill="#eba79b" opacity=".55"/>
+  <circle cx="81" cy="156" r="4" fill="#eba79b" opacity=".55"/>
+
+  <!-- tengah -->
+  <rect x="122" y="158" width="118" height="48" rx="21" fill="#d7f0dd" stroke="#202a56" stroke-width="3"/>
+  <path d="M128 202h108v10H128z" fill="#bfe4e7"/>
+  <circle cx="181" cy="146" r="33" fill="#e8b48c" stroke="#202a56" stroke-width="3"/>
+  <path d="M148 150c-2-28 15-44 34-44 20 0 35 15 34 43-4-10-8-16-15-19-10 8-29 10-40 4-5 5-9 10-13 16Z" fill="#4a3240" stroke="#202a56" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M164 150c2.5 3 6.5 3 9 0M189 150c2.5 3 6.5 3 9 0" fill="none" stroke="#202a56" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M177 161c3 3 7 3 10 0" fill="none" stroke="#202a56" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M148 136c-6 18-5 35 0 48M214 136c6 18 5 35 0 48" fill="none" stroke="#4a3240" stroke-width="11" stroke-linecap="round"/>
+  <circle cx="160" cy="159" r="4" fill="#eba79b" opacity=".5"/>
+  <circle cx="201" cy="159" r="4" fill="#eba79b" opacity=".5"/>
+
+  <!-- kanan -->
+  <rect x="248" y="152" width="104" height="46" rx="20" fill="#e6e9fb" stroke="#202a56" stroke-width="3"/>
+  <path d="M254 196h108v10H254z" fill="#cfe0ef"/>
+  <circle cx="300" cy="143" r="31" fill="#d9a278" stroke="#202a56" stroke-width="3"/>
+  <path d="M269 141c1-21 14-33 32-33 17 0 31 11 31 31-5-4-9-6-13-6-5 0-9 3-12 7-4-7-10-10-17-8-7 2-14 5-21 9Z" fill="#2c3457" stroke="#202a56" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M287 148c2.5 3 6.5 3 9 0M306 148c2.5 3 6.5 3 9 0" fill="none" stroke="#202a56" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M296 158c3 3 7 3 10 0" fill="none" stroke="#202a56" stroke-width="2.5" stroke-linecap="round"/>
+  <circle cx="282" cy="155" r="4" fill="#eba79b" opacity=".55"/>
+  <circle cx="319" cy="155" r="4" fill="#eba79b" opacity=".55"/>
+
+  <!-- selimut -->
+  <path d="M104 196c24-10 58-10 82 0 22-10 50-10 72 0 20-8 44-8 62 0v10c-18-7-42-7-62 0-22-9-50-9-72 0-24-9-58-9-82 0v-10Z" fill="#2ba6b5" opacity=".9"/>
+  <path d="M118 202h62v8h-62zM238 202h62v8h-62z" fill="#1b8796" opacity=".55"/>
+
+  <g fill="#202a56" font-family="Poppins, Arial, sans-serif" font-weight="700">
+    <text x="112" y="102" font-size="24" opacity=".55">z</text>
+    <text x="134" y="82" font-size="18" opacity=".68">z</text>
+    <text x="151" y="65" font-size="13" opacity=".8">z</text>
+  </g>
+</svg>

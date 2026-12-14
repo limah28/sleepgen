@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 420" role="img" aria-label="Buku terbuka, bulan sabit, dan bintang">
+  <defs>
+    <linearGradient id="moonG" x1="86" y1="70" x2="246" y2="270" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#41c0cc"/>
+      <stop offset="1" stop-color="#1b8796"/>
+    </linearGradient>
+    <linearGradient id="blobG" x1="104" y1="46" x2="430" y2="390" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#eaf7f2"/>
+      <stop offset="1" stop-color="#dceff1"/>
+    </linearGradient>
+    <mask id="moonCut">
+      <rect width="520" height="420" fill="#fff"/>
+      <circle cx="214" cy="112" r="93" fill="#000"/>
+    </mask>
+  </defs>
+
+  <path d="M96 74c50-56 176-64 257-36 84 29 136 104 120 186-15 79-93 141-187 147-94 6-194-45-225-130C31 162 45 129 96 74Z" fill="url(#blobG)"/>
+  <g fill="#2ba6b5" opacity=".2">
+    <circle cx="418" cy="88" r="4"/>
+    <circle cx="446" cy="116" r="2.6"/>
+    <circle cx="392" cy="66" r="2.2"/>
+    <circle cx="76" cy="250" r="3"/>
+    <circle cx="60" cy="282" r="2"/>
+    <circle cx="102" cy="330" r="2.4"/>
+  </g>
+
+  <path d="M70 299c58 57 291 58 384-50" fill="none" stroke="#f5c449" stroke-width="5" stroke-linecap="round" opacity=".85"/>
+  <circle cx="70" cy="299" r="7" fill="#f5c449"/>
+  <circle cx="453" cy="249" r="9" fill="#f5c449" stroke="#202a56" stroke-width="2.5"/>
+
+  <circle cx="164" cy="166" r="103" fill="url(#moonG)" mask="url(#moonCut)"/>
+  <path d="M126 119c-16 26-14 62 6 85" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity=".18"/>
+
+  <ellipse cx="270" cy="358" rx="172" ry="17" fill="#202a56" opacity=".08"/>
+
+  <g>
+    <path d="M270 333C226 297 168 288 113 302V166C168 152 226 161 270 197C314 161 372 152 427 166V302C372 288 314 297 270 333Z" fill="#ffffff" stroke="#202a56" stroke-width="7" stroke-linejoin="round"/>
+    <path d="M270 197V333" stroke="#202a56" stroke-width="7" stroke-linecap="round"/>
+    <g fill="none" stroke="#c3cbe3" stroke-width="4" stroke-linecap="round">
+      <path d="M140 205c35-3 73 6 105 23"/>
+      <path d="M140 232c35-3 73 6 105 23"/>
+      <path d="M140 259c35-3 73 6 105 23"/>
+      <path d="M140 286c35-3 73 6 105 23"/>
+      <path d="M400 205c-35-3-73 6-105 23"/>
+      <path d="M400 232c-35-3-73 6-105 23"/>
+      <path d="M400 259c-35-3-73 6-105 23"/>
+      <path d="M400 286c-35-3-73 6-105 23"/>
+    </g>
+    <path d="M288 202h22v70l-11-9-11 9v-70Z" fill="#f5c449" stroke="#202a56" stroke-width="3" stroke-linejoin="round"/>
+  </g>
+
+  <path d="M338 46l9.5 25 25 9.5-25 9.5-9.5 25-9.5-25-25-9.5 25-9.5 9.5-25Z" fill="#f5c449" stroke="#202a56" stroke-width="3.5" stroke-linejoin="round"/>
+  <path d="M432 178l5 13 13 5-13 5-5 13-5-13-13-5 13-5 5-13Z" fill="#f5c449"/>
+  <path d="M84 106l4 10 10 4-10 4-4 10-4-10-10-4 10-4 4-10Z" fill="#2ba6b5"/>
+  <circle cx="118" cy="72" r="4" fill="#f5c449"/>
+  <circle cx="362" cy="356" r="4.5" fill="#2ba6b5"/>
+  <circle cx="396" cy="330" r="3" fill="#f5c449"/>
+
+  <g fill="#202a56" font-family="Poppins, Arial, sans-serif" font-weight="700">
+    <text x="380" y="152" font-size="34" opacity=".45">z</text>
+    <text x="407" y="124" font-size="26" opacity=".62">z</text>
+    <text x="430" y="100" font-size="19" opacity=".8">z</text>
+  </g>
+</svg>

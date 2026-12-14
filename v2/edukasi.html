@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Panduan Tidur Sehat — SLEEPGEN</title>
+<meta name="description" content="Kebutuhan tidur remaja 8–10 jam, dampak begadang, 6 kebiasaan tidur sehat, dan kuis mitos vs fakta.">
+<link rel="icon" href="assets/img/logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script>(function(){try{var t=localStorage.getItem('sleepgen_theme');document.documentElement.dataset.theme=(t?t==='dark':matchMedia('(prefers-color-scheme:dark)').matches)?'dark':'light';}catch(e){}})();</script>
+<link rel="stylesheet" href="assets/css/style.css">
+<script src="assets/js/app.js" defer></script>
+<script src="assets/js/supabase.js" defer></script>
+</head>
+<body>
+<header class="nav">
+  <div class="nav-inner">
+    <a class="brand" href="index.html" aria-label="SLEEPGEN — Beranda">
+      <img src="assets/img/logo.svg" alt="">
+      <span>SLEEP<span class="gen">GEN</span></span>
+    </a>
+    <nav class="menu-rail" aria-label="Menu utama">
+      <a href="index.html">Beranda</a>
+      <a href="edukasi.html">Edukasi</a>
+      <a href="skrining.html">Skrining</a>
+      <a href="diary.html">Catatan Tidur</a>
+      <a href="tantangan.html">Tantangan</a>
+      <a href="progres.html">Progres</a>
+      <span class="nav-sep" aria-hidden="true"></span>
+      <a class="nav-sub" href="mitra.html">Sekolah</a>
+      <a class="nav-sub" href="privasi.html">Privasi</a>
+    </nav>
+    <div class="nav-tools" id="themeSlot">
+      <a class="nav-guru-pill" href="guru.html">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+        Guru/BK
+      </a>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+  <div id="db-status"></div>
+
+  <div class="page-head">
+    <div>
+      <span class="eyebrow">Edukasi Tidur</span>
+      <h1>Kenapa tidur cukup menentukan fokusmu?</h1>
+      <p>Ringkasan singkat dan praktis tentang kebutuhan tidur remaja, efek begadang, dan kebiasaan yang langsung bisa dicoba malam ini.</p>
+      <div class="jump-pills">
+        <a href="#kebutuhan">Kebutuhan 8–10 Jam</a>
+        <a href="#dampak">Tidur Cukup vs Begadang</a>
+        <a href="#kebiasaan">6 Kebiasaan Inti</a>
+        <a href="#mitos">Cek Mitos vs Fakta</a>
+      </div>
+    </div>
+  </div>
+
+  <section class="section-sm" id="kebutuhan">
+    <div class="split-2">
+      <div class="card">
+        <span class="pill good">Target Usia 13–18 Tahun</span>
+        <h2 class="mt-12" style="font-size:38px;color:var(--brand)">8–10 jam <span style="font-size:16px;color:var(--muted);font-weight:600">/ malam</span></h2>
+        <p class="mt-8">Saat kamu terlelap, tubuh memperbaiki jaringan, melepas hormon pertumbuhan, dan memindahkan materi yang dipelajari hari ini ke memori jangka panjang.</p>
+        <p class="muted mt-12">Rutin tidur di bawah 7 jam membuat utang tidur menumpuk — tidur panjang di hari Minggu tidak sepenuhnya menggantikan jadwal yang teratur.</p>
+      </div>
+      <div class="card">
+        <h3>Pemicu yang paling sering bikin susah tidur</h3>
+        <ul class="mt-12" style="display:grid;gap:8px;font-size:14px;color:var(--ink-2)">
+          <li>Scrolling media sosial, video pendek, atau game di atas kasur.</li>
+          <li>Minuman berkafein (kopi, teh pekat, minuman energi) setelah pukul 15.00.</li>
+          <li>Jam bangun berbeda jauh antara hari sekolah dan akhir pekan.</li>
+          <li>Tidur siang terlalu lama (&gt;30 menit) atau terlalu sore.</li>
+          <li>Kamar terang, panas, bising, atau pikiran cemas karena tugas mepet.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="dampak">
+    <h2>Tidur cukup vs begadang</h2>
+    <p class="muted mt-8">Ketuk tiap baris untuk melihat perbedaannya pada keseharian di sekolah.</p>
+    <div class="split-2 mt-16">
+      <div class="vs-panel good">
+        <div class="vs-title">Saat Tidur Cukup (8–10 jam)</div>
+        <details class="vs-item" open>
+          <summary>Fokus &amp; daya ingat lebih tajam</summary>
+          <p>Lebih mudah menangkap pelajaran dan mengingat materi saat ulangan tanpa harus menghafal ulang terus-menerus.</p>
+        </details>
+        <details class="vs-item">
+          <summary>Suasana hati lebih tenang</summary>
+          <p>Emosi lebih stabil, tidak gampang tersinggung, dan lebih siap menghadapi jadwal sekolah yang padat.</p>
+        </details>
+        <details class="vs-item">
+          <summary>Daya tahan tubuh terjaga</summary>
+          <p>Sistem imun bekerja optimal saat tidur nyenyak sehingga tubuh tidak mudah drop atau flu.</p>
+        </details>
+        <details class="vs-item">
+          <summary>Energi stabil sampai sore</summary>
+          <p>Tetap bertenaga mengikuti pelajaran dan ekskul tanpa bergantung pada kopi atau minuman berenergi.</p>
+        </details>
+      </div>
+
+      <div class="vs-panel bad">
+        <div class="vs-title">Saat Sering Begadang</div>
+        <details class="vs-item" open>
+          <summary>Mudah ngantuk &amp; blank di kelas</summary>
+          <p>Konsentrasi cepat buyar, sering lupa hal sederhana, dan tugas justru makin lama selesainya.</p>
+        </details>
+        <details class="vs-item">
+          <summary>Mood labil &amp; rentan cemas</summary>
+          <p>Kurang tidur berkepanjangan membuat emosi lebih sensitif, mudah kesal, dan motivasi menurun.</p>
+        </details>
+        <details class="vs-item">
+          <summary>Fisik cepat lelah &amp; gampang sakit</summary>
+          <p>Pemulihan tubuh tidak tuntas sehingga performa olahraga dan kebugaran ikut turun.</p>
+        </details>
+        <details class="vs-item">
+          <summary>Risiko kantuk sesaat (microsleep)</summary>
+          <p>Tertidur sekejap tanpa sadar saat berkendara ke sekolah atau praktikum sangat berbahaya.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="kebiasaan">
+    <h2>6 kebiasaan inti untuk tidur lebih nyenyak</h2>
+    <p class="muted mt-8">Tidak perlu sekaligus — mulai dari 2 kebiasaan yang paling mudah malam ini.</p>
+    <div class="grid c3 mt-16">
+      <div class="card">
+        <h3>1. Jadwal tidur–bangun konsisten</h3>
+        <p class="muted mt-8">Usahakan bangun di jam yang sama setiap hari (selisih maksimal 30 menit), termasuk akhir pekan.</p>
+      </div>
+      <div class="card">
+        <h3>2. Jauhkan layar 30 menit sebelum tidur</h3>
+        <p class="muted mt-8">Aktifkan mode senyap dan letakkan HP agak jauh dari kasur agar cahaya layar dan notifikasi tidak menunda kantuk.</p>
+      </div>
+      <div class="card">
+        <h3>3. Stop kafein setelah pukul 15.00</h3>
+        <p class="muted mt-8">Kopi, teh pekat, dan minuman energi bisa bertahan berjam-jam di tubuh meski kamu merasa tidak merasakannya.</p>
+      </div>
+      <div class="card">
+        <h3>4. Buat rutinitas tenang 15 menit</h3>
+        <p class="muted mt-8">Cuci muka atau mandi hangat, redupkan lampu kamar, lalu tarik napas perlahan untuk memberi sinyal tubuh siap istirahat.</p>
+      </div>
+      <div class="card">
+        <h3>5. Kasur khusus untuk tidur</h3>
+        <p class="muted mt-8">Hindari mengerjakan tugas atau main game di kasur. Jika 20 menit belum terlelap, bangun sebentar lalu kembali saat mengantuk.</p>
+      </div>
+      <div class="card">
+        <h3>6. Aktif bergerak di siang/sore</h3>
+        <p class="muted mt-8">Olahraga ringan 30 menit siang/sore membantu tubuh lebih cepat lelap malam harinya. Batasi tidur siang maksimal 30 menit.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="mitos">
+    <h2>Cek cepat: Mitos atau Fakta?</h2>
+    <p class="muted mt-8">Tebak dulu, lalu lihat jawabannya.</p>
+    <div class="grid c3 mt-16">
+      <div class="card myth-card">
+        <h3>“Utang tidur hari sekolah bisa dibayar lunas dengan tidur sampai siang hari Minggu.”</h3>
+        <div class="myth-quiz-btns">
+          <button type="button" class="btn small" data-pick="mitos" data-ans="mitos">Mitos</button>
+          <button type="button" class="btn small" data-pick="fakta" data-ans="mitos">Fakta</button>
+        </div>
+        <div class="myth-ans"><b>Mitos.</b> Jam tidur yang meloncat drastis justru mengacaukan jam biologis sehingga Senin pagi tetap terasa berat dan lesu.</div>
+      </div>
+      <div class="card myth-card">
+        <h3>“Scroll HP di kamar gelap bikin mata cepat mengantuk.”</h3>
+        <div class="myth-quiz-btns">
+          <button type="button" class="btn small" data-pick="mitos" data-ans="mitos">Mitos</button>
+          <button type="button" class="btn small" data-pick="fakta" data-ans="mitos">Fakta</button>
+        </div>
+        <div class="myth-ans"><b>Mitos.</b> Cahaya layar dan konten interaktif justru menekan hormon kantuk dan membuat otak tetap terjaga lebih lama.</div>
+      </div>
+      <div class="card myth-card">
+        <h3>“Masalah tidur remaja umumnya membaik lewat perbaikan kebiasaan tanpa obat tidur.”</h3>
+        <div class="myth-quiz-btns">
+          <button type="button" class="btn small" data-pick="mitos" data-ans="fakta">Mitos</button>
+          <button type="button" class="btn small" data-pick="fakta" data-ans="fakta">Fakta</button>
+        </div>
+        <div class="myth-ans"><b>Fakta.</b> Perbaikan jadwal dan lingkungan tidur adalah langkah utama. Obat tidur hanya boleh diminum atas resep dokter.</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-sm">
+    <div class="notice bad">
+      <b>Kapan perlu konsultasi?</b> Segera bicara dengan orang tua, Guru BK, UKS, atau Puskesmas bila kamu mendengkur keras disertai henti napas, sangat mengantuk hingga berbahaya saat berkendara, atau sulit tidur terus-menerus lebih dari 3 minggu.
+    </div>
+    <div class="flex mt-12">
+      <a class="btn primary" href="skrining.html">Cek Kualitas Tidur Sekarang</a>
+      <a class="btn" href="tantangan.html">Mulai Tantangan 7 Hari</a>
+    </div>
+
+    <details class="more mt-24">
+      <summary>Referensi ilmiah materi edukasi</summary>
+      <p class="muted mt-8" style="font-size:12.5px;line-height:1.7">
+        Paruthi et al. (2016), American Academy of Sleep Medicine Consensus Statement · CDC (2024), <i>About Sleep</i> · Buysse et al. (1989), <i>Pittsburgh Sleep Quality Index</i> · Setyowati &amp; Chung (2021), <i>Indonesian PSQI in Adolescents</i> · Brautsch et al. (2023), Chu et al. (2023), Dibben et al. (2023) terkait penggunaan gawai dan kualitas tidur remaja · Anggreny et al. (2024).
+      </p>
+    </details>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-row">
+      <a class="brand" href="index.html"><img src="assets/img/logo.svg" alt=""><span>SLEEP<span class="gen">GEN</span></span></a>
+      <nav class="footer-nav" aria-label="Tautan bawah">
+        <a href="edukasi.html">Edukasi</a>
+        <a href="skrining.html">Skrining</a>
+        <a href="diary.html">Catatan Tidur</a>
+        <a href="tantangan.html">Tantangan</a>
+        <a href="progres.html">Progres</a>
+        <a href="mitra.html">Untuk Sekolah</a>
+        <a href="privasi.html">Privasi</a>
+        <a href="guru.html">Portal Guru/BK</a>
+      </nav>
+    </div>
+    <div class="footer-copy">SLEEPGEN © 2026 · Panduan tidur sehat remaja. Bukan pengganti diagnosis dokter.</div>
+  </div>
+</footer>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  document.querySelectorAll('.myth-card').forEach(card => {
+    const ans = card.querySelector('.myth-ans');
+    const btns = card.querySelectorAll('[data-pick]');
+    btns.forEach(b => b.addEventListener('click', () => {
+      const ok = b.dataset.pick === b.dataset.ans;
+      btns.forEach(x => x.classList.remove('primary', 'danger'));
+      b.classList.add(ok ? 'primary' : 'danger');
+      ans.classList.add('show');
+    }));
+  });
+});
+</script>
+</body>
+</html>

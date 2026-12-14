@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Catatan Tidur &amp; Pengingat — SLEEPGEN</title>
+<meta name="description" content="Catat jam tidur dan bangun tiap pagi dalam 30 detik, pantau tren 7 hari, dan pasang pengingat harian ke kalender HP.">
+<link rel="icon" href="assets/img/logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script>(function(){try{var t=localStorage.getItem('sleepgen_theme');document.documentElement.dataset.theme=(t?t==='dark':matchMedia('(prefers-color-scheme:dark)').matches)?'dark':'light';}catch(e){}})();</script>
+<link rel="stylesheet" href="assets/css/style.css">
+<script src="assets/js/app.js" defer></script>
+<script src="assets/js/supabase.js" defer></script>
+<script src="assets/js/diary.js" defer></script>
+<script src="assets/js/reminder.js" defer></script>
+</head>
+<body>
+<header class="nav">
+  <div class="nav-inner">
+    <a class="brand" href="index.html" aria-label="SLEEPGEN — Beranda">
+      <img src="assets/img/logo.svg" alt="">
+      <span>SLEEP<span class="gen">GEN</span></span>
+    </a>
+    <nav class="menu-rail" aria-label="Menu utama">
+      <a href="index.html">Beranda</a>
+      <a href="edukasi.html">Edukasi</a>
+      <a href="skrining.html">Skrining</a>
+      <a href="diary.html">Catatan Tidur</a>
+      <a href="tantangan.html">Tantangan</a>
+      <a href="progres.html">Progres</a>
+      <span class="nav-sep" aria-hidden="true"></span>
+      <a class="nav-sub" href="mitra.html">Sekolah</a>
+      <a class="nav-sub" href="privasi.html">Privasi</a>
+    </nav>
+    <div class="nav-tools" id="themeSlot">
+      <a class="nav-guru-pill" href="guru.html">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+        Guru/BK
+      </a>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+  <div id="db-status"></div>
+
+  <div class="page-head">
+    <div>
+      <span class="eyebrow">Sleep Diary</span>
+      <h1>Catatan tidur harian</h1>
+      <p>Isi singkat tiap pagi untuk melacak jam tidur aslimu. Target ideal pelajar: <b>8–10 jam per malam</b>.</p>
+    </div>
+  </div>
+
+  <div class="split-2">
+    <div class="grid">
+      <form id="diaryForm" class="card">
+        <h2 class="card-title">Catat tidur semalam</h2>
+        <p class="muted">Cukup ketuk jam tidur, jam bangun, dan rasamu pagi ini.</p>
+
+        <details class="more" style="margin-top:12px">
+          <summary>Kode Siswa dari Guru BK (opsional): <code data-kode-display>Belum diisi</code></summary>
+          <label for="kodeSiswaGlobal">Kode Siswa (tanpa nama asli)</label>
+          <input id="kodeSiswaGlobal" placeholder="misal: XI-IPA-2-05" maxlength="40" autocomplete="off">
+        </details>
+
+        <button type="button" class="btn small teal mt-12" id="btnSamaTerakhir" style="display:none"></button>
+
+        <label for="jamTidur">1. Semalam tidur jam berapa?</label>
+        <div class="timepick"><input type="time" id="jamTidur" name="jam_tidur" required data-quick="tidur" aria-label="Jam tidur"></div>
+
+        <label for="jamBangun">2. Pagi ini bangun jam berapa?</label>
+        <div class="timepick"><input type="time" id="jamBangun" name="jam_bangun" required data-quick="bangun" aria-label="Jam bangun"></div>
+
+        <div class="duration-box">
+          <div>
+            <div class="k">Total Durasi Tidur</div>
+            <div class="dur" id="durasiHitung">—</div>
+          </div>
+          <span class="pill neutral" id="durasiStatus">Pilih jam</span>
+        </div>
+
+        <label id="kualitasLabel">3. Tidurmu semalam gimana?</label>
+        <div class="mood-stars" role="radiogroup" aria-labelledby="kualitasLabel">
+          <label><input type="radio" name="kualitas" value="Sangat buruk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2.5 2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.3l-5.8 3.1 1.1-6.5-4.7-4.6 6.5-.9L12 2.5z"/></svg><span>Buruk</span></label>
+          <label><input type="radio" name="kualitas" value="Cukup buruk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2.5 2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.3l-5.8 3.1 1.1-6.5-4.7-4.6 6.5-.9L12 2.5z"/></svg><span>Kurang</span></label>
+          <label><input type="radio" name="kualitas" value="Cukup baik" checked><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2.5 2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.3l-5.8 3.1 1.1-6.5-4.7-4.6 6.5-.9L12 2.5z"/></svg><span>Cukup</span></label>
+          <label><input type="radio" name="kualitas" value="Baik"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2.5 2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.3l-5.8 3.1 1.1-6.5-4.7-4.6 6.5-.9L12 2.5z"/></svg><span>Baik</span></label>
+          <label><input type="radio" name="kualitas" value="Sangat baik"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2.5 2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.3l-5.8 3.1 1.1-6.5-4.7-4.6 6.5-.9L12 2.5z"/></svg><span>Nyenyak</span></label>
+        </div>
+        <div class="rating-text" id="ratingText" aria-live="polite">Cukup baik (3/5)</div>
+
+        <label>4. Aktivitas 30 menit sebelum tidur</label>
+        <div class="chips">
+          <label><input type="checkbox" name="kebiasaan" value="Main HP"> Main HP</label>
+          <label><input type="checkbox" name="kebiasaan" value="Belajar"> Belajar</label>
+          <label><input type="checkbox" name="kebiasaan" value="Olahraga"> Olahraga</label>
+          <label><input type="checkbox" name="kebiasaan" value="Membaca"> Membaca</label>
+          <label><input type="checkbox" name="kebiasaan" value="Nonton"> Nonton</label>
+          <label><input type="checkbox" name="kebiasaan" value="Tugas"> Tugas</label>
+        </div>
+
+        <details class="more">
+          <summary>Ubah tanggal atau tambah catatan</summary>
+          <label for="d_tanggal">Tanggal bangun</label>
+          <input type="date" name="tanggal" id="d_tanggal" required>
+          <div class="date-note" id="dateEditNote" role="status"></div>
+          <label for="kebiasaanLain">Kebiasaan lain</label>
+          <input id="kebiasaanLain" name="kebiasaan_lain" placeholder="misal: kopi sore, kamar panas" maxlength="120">
+          <label for="catatanDiary">Catatan</label>
+          <textarea id="catatanDiary" name="catatan" placeholder="misal: sempat terbangun tengah malam" maxlength="500"></textarea>
+        </details>
+
+        <button class="btn primary block mt-16" type="submit">Simpan Catatan</button>
+        <div class="form-msg" id="diaryMsg" role="status" aria-live="polite"></div>
+      </form>
+
+      <div class="card" id="reminder">
+        <h2 class="card-title">Pengingat jadwal tidur</h2>
+        <p class="muted">Atur target jam bangun lalu pasang langsung ke aplikasi Kalender HP agar alarm berbunyi tiap hari.</p>
+        <form id="reminderForm" class="mt-12">
+          <div class="form-row">
+            <div><label for="r_jam_bangun">Target bangun</label><input type="time" id="r_jam_bangun" value="05:30" required></div>
+            <div><label for="r_jam_tidur">Target tidur</label><input type="time" id="r_jam_tidur" value="21:30" required></div>
+          </div>
+          <div class="qchips mt-8">
+            <button type="button" class="qchip" data-target-hours="8">8 jam</button>
+            <button type="button" class="qchip" data-target-hours="8.5">8,5 jam</button>
+            <button type="button" class="qchip" data-target-hours="9">9 jam</button>
+          </div>
+          <div class="reminder-preview">
+            <div><div class="rp-k">Stop layar HP</div><div class="rp-v" id="r_screen_off">21:00</div></div>
+            <div><div class="rp-k">Durasi target</div><div class="rp-v" id="r_dur_info">8 Jam · Ideal</div></div>
+          </div>
+          <div class="flex mt-12">
+            <button class="btn primary small" type="submit">Simpan Target</button>
+            <button class="btn teal small" type="button" id="btnUnduhIcs">Pasang ke Kalender HP (.ics)</button>
+            <button class="btn ghost small" type="button" id="btnHapusReminder">Hapus</button>
+          </div>
+        </form>
+        <div class="form-msg" id="reminderMsg" role="status" aria-live="polite"></div>
+        <p class="muted mt-12" id="reminderStatus" style="font-size:12.5px"></p>
+      </div>
+    </div>
+
+    <div class="grid">
+      <div class="card">
+        <h2 class="card-title">Tren 7 hari terakhir</h2>
+        <p class="muted">Area hijau menandakan rentang ideal 8–10 jam.</p>
+        <div class="summary-stats mt-12">
+          <div class="summary-stat"><div class="v" id="weeklyAvg">—</div><div class="k">Rata-rata</div></div>
+          <div class="summary-stat"><div class="v" id="weeklyGood">—</div><div class="k">Target 8–10j</div></div>
+          <div class="summary-stat"><div class="v" id="weeklyQuality">—</div><div class="k">Kualitas</div></div>
+        </div>
+        <div class="chart-wrap"><canvas id="diaryChart" aria-label="Grafik durasi tidur 7 hari"></canvas></div>
+        <p class="empty-state" id="chartEmpty" style="display:none">Simpan catatan pertamamu untuk melihat tren 7 hari.</p>
+        <div class="chart-legend">
+          <span><i></i> Durasi tidur</span>
+          <span><i class="band"></i> Zona ideal 8–10 jam</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="flex" style="justify-content:space-between;margin-bottom:12px">
+          <div>
+            <h2 class="card-title">Riwayat catatan</h2>
+            <p class="muted">14 catatan terakhir di perangkatmu.</p>
+          </div>
+          <a class="btn small ghost" href="progres.html">Grafik 14 hari →</a>
+        </div>
+        <div id="diaryList" class="hist-list"><p class="empty-state">Memuat…</p></div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-row">
+      <a class="brand" href="index.html"><img src="assets/img/logo.svg" alt=""><span>SLEEP<span class="gen">GEN</span></span></a>
+      <nav class="footer-nav" aria-label="Tautan bawah">
+        <a href="edukasi.html">Edukasi</a>
+        <a href="skrining.html">Skrining</a>
+        <a href="diary.html">Catatan Tidur</a>
+        <a href="tantangan.html">Tantangan</a>
+        <a href="progres.html">Progres</a>
+        <a href="mitra.html">Untuk Sekolah</a>
+        <a href="privasi.html">Privasi</a>
+        <a href="guru.html">Portal Guru/BK</a>
+      </nav>
+    </div>
+    <div class="footer-copy">SLEEPGEN © 2026 · Panduan tidur sehat remaja. Bukan pengganti diagnosis dokter.</div>
+  </div>
+</footer>
+</body>
+</html>

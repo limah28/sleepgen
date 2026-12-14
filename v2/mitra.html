@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Untuk Sekolah &amp; Mitra — SLEEPGEN</title>
+<meta name="description" content="Panduan pemanfaatan SLEEPGEN untuk UKS, Guru BK, dan Puskesmas beserta alur pendampingan siswa.">
+<link rel="icon" href="assets/img/logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script>(function(){try{var t=localStorage.getItem('sleepgen_theme');document.documentElement.dataset.theme=(t?t==='dark':matchMedia('(prefers-color-scheme:dark)').matches)?'dark':'light';}catch(e){}})();</script>
+<link rel="stylesheet" href="assets/css/style.css">
+<script src="assets/js/app.js" defer></script>
+<script src="assets/js/supabase.js" defer></script>
+</head>
+<body>
+<header class="nav">
+  <div class="nav-inner">
+    <a class="brand" href="index.html" aria-label="SLEEPGEN — Beranda">
+      <img src="assets/img/logo.svg" alt="">
+      <span>SLEEP<span class="gen">GEN</span></span>
+    </a>
+    <nav class="menu-rail" aria-label="Menu utama">
+      <a href="index.html">Beranda</a>
+      <a href="edukasi.html">Edukasi</a>
+      <a href="skrining.html">Skrining</a>
+      <a href="diary.html">Catatan Tidur</a>
+      <a href="tantangan.html">Tantangan</a>
+      <a href="progres.html">Progres</a>
+      <span class="nav-sep" aria-hidden="true"></span>
+      <a class="nav-sub" href="mitra.html">Sekolah</a>
+      <a class="nav-sub" href="privasi.html">Privasi</a>
+    </nav>
+    <div class="nav-tools" id="themeSlot">
+      <a class="nav-guru-pill" href="guru.html">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+        Guru/BK
+      </a>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+  <div id="db-status"></div>
+
+  <div class="page-head">
+    <div>
+      <span class="eyebrow">Untuk Sekolah</span>
+      <h1>Kolaborasi UKS, Guru BK &amp; Puskesmas</h1>
+      <p>SLEEPGEN dirancang untuk membantu sekolah memantau kesehatan tidur remaja secara anonim, suportif, dan berkelanjutan.</p>
+    </div>
+    <a class="btn primary" href="guru.html">Buka Portal Guru/BK →</a>
+  </div>
+
+  <section class="section-sm">
+    <div class="grid c3">
+      <div class="card">
+        <h3>UKS</h3>
+        <p class="muted mt-8">Menyediakan tautan atau QR SLEEPGEN di ruang UKS serta menyampaikan edukasi tidur sehat saat penjaringan kesehatan rutin.</p>
+      </div>
+      <div class="card">
+        <h3>Guru BK</h3>
+        <p class="muted mt-8">Membagikan <b>Kode Siswa</b> tanpa nama (misal <code>XI-IPA-1-04</code>), memantau rekap kelas di Portal Guru, dan memakai hasilnya untuk konseling suportif.</p>
+      </div>
+      <div class="card">
+        <h3>Puskesmas</h3>
+        <p class="muted mt-8">Mitra edukasi dan rujukan klinis bila keluhan tidur menetap, ada tanda henti napas/mendengkur berat, atau kantuk yang membahayakan siswa.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-sm">
+    <div class="card">
+      <h2 class="card-title">Alur pendampingan &amp; rujukan siswa</h2>
+      <p class="muted">Lima langkah pemanfaatan SLEEPGEN di sekolah secara etis.</p>
+      <div class="timeline mt-16">
+        <div class="tl-item"><div class="tl-num">1</div><div><b>Edukasi tidur sehat</b><span>Sosialisasi kebutuhan tidur 8–10 jam dan kebiasaan sleep hygiene bersama UKS/BK.</span></div></div>
+        <div class="tl-item"><div class="tl-num">2</div><div><b>Skrining awal sukarela</b><span>Siswa mengisi kuesioner 3 langkah secara anonim dengan persetujuan.</span></div></div>
+        <div class="tl-item"><div class="tl-num">3</div><div><b>Pemantauan 7–14 hari</b><span>Siswa mencatat Sleep Diary harian dan mencoba Tantangan 7 Hari.</span></div></div>
+        <div class="tl-item"><div class="tl-num">4</div><div><b>Konseling sekolah</b><span>Jika skor &gt;5 berulang atau tidur rata-rata &lt;7 jam, Guru BK mengajak diskusi empatik tanpa pelabelan.</span></div></div>
+        <div class="tl-item"><div class="tl-num">5</div><div><b>Rujukan Puskesmas</b><span>Melibatkan orang tua/wali bila diperlukan evaluasi tenaga kesehatan lebih lanjut.</span></div></div>
+      </div>
+      <div class="notice mt-16" style="margin-bottom:0">
+        <b>Prinsip etik:</b> Hasil skrining <b>bukan diagnosis medis</b> dan dilarang digunakan untuk memberi label, stigma, atau penilaian akademik siswa.
+      </div>
+    </div>
+  </section>
+
+  <section class="section-sm">
+    <details class="more">
+      <summary>Tentang tim pengembang SLEEPGEN</summary>
+      <p class="muted mt-8" style="font-size:13px">Dikembangkan oleh Kelompok 4 (22 mahasiswa, Ketua: Trisnawati) Institut Kesehatan Payung Negeri Pekanbaru di bawah bimbingan Ns. Rina Herniyanti, M.Kep sebagai inovasi media digital kesehatan tidur remaja.</p>
+    </details>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-row">
+      <a class="brand" href="index.html"><img src="assets/img/logo.svg" alt=""><span>SLEEP<span class="gen">GEN</span></span></a>
+      <nav class="footer-nav" aria-label="Tautan bawah">
+        <a href="edukasi.html">Edukasi</a>
+        <a href="skrining.html">Skrining</a>
+        <a href="diary.html">Catatan Tidur</a>
+        <a href="tantangan.html">Tantangan</a>
+        <a href="progres.html">Progres</a>
+        <a href="mitra.html">Untuk Sekolah</a>
+        <a href="privasi.html">Privasi</a>
+        <a href="guru.html">Portal Guru/BK</a>
+      </nav>
+    </div>
+    <div class="footer-copy">SLEEPGEN © 2026 · Panduan tidur sehat remaja. Bukan pengganti diagnosis dokter.</div>
+  </div>
+</footer>
+</body>
+</html>

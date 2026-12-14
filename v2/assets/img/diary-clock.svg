@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 220" role="img" aria-label="Jam weker dan bulan">
+  <defs>
+    <linearGradient id="bg" x1="20" y1="20" x2="280" y2="200" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#eef8ef"/>
+      <stop offset="1" stop-color="#e3f4f4"/>
+    </linearGradient>
+    <linearGradient id="face" x1="110" y1="60" x2="200" y2="190" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#eef7f7"/>
+    </linearGradient>
+  </defs>
+  <path d="M28 92c4-38 38-68 78-70 28-16 66-16 96 0 38 0 68 28 72 64 5 42-28 78-70 90-28 16-72 18-102 4-40 4-74-26-74-60 0-10 0-19 0-28Z" fill="url(#bg)"/>
+  <g fill="#f5c449">
+    <path d="M52 40l3 8 8 3-8 3-3 8-3-8-8-3 8-3 3-8Z"/>
+    <circle cx="96" cy="28" r="3"/>
+    <circle cx="248" cy="42" r="2.6"/>
+  </g>
+  <path d="M242 96c-9 7-20 8-29 3 2 12 13 21 25 20 13-1 23-12 22-25-4 4-10 8-18 2Z" fill="#f5c449"/>
+  <g fill="#202a56" font-family="Poppins, Arial, sans-serif" font-weight="700">
+    <text x="232" y="148" font-size="26" opacity=".5">z</text>
+    <text x="256" y="126" font-size="19" opacity=".65">z</text>
+    <text x="274" y="108" font-size="13" opacity=".8">z</text>
+  </g>
+
+  <!-- kaki jam -->
+  <path d="M112 180l-16 22M188 180l16 22" stroke="#202a56" stroke-width="8" stroke-linecap="round"/>
+  <!-- bel -->
+  <path d="M104 68c-8-10-6-22 4-28 10-6 20-1 26 8M196 68c8-10 6-22-4-28-10-6-20-1-26 8" fill="#f5c449" stroke="#202a56" stroke-width="3.5" stroke-linecap="round"/>
+  <path d="M102 82a48 48 0 0 1 96 0" fill="none" stroke="#f5c449" stroke-width="10" stroke-linecap="round"/>
+  <circle cx="150" cy="132" r="62" fill="url(#face)" stroke="#202a56" stroke-width="7"/>
+  <circle cx="150" cy="132" r="52" fill="none" stroke="#dfe5ef" stroke-width="2.5"/>
+  <g stroke="#202a56" stroke-width="4" stroke-linecap="round">
+    <path d="M150 88v7M150 169v7M106 132h7M187 132h7"/>
+  </g>
+  <path d="M150 132l-20-16" stroke="#202a56" stroke-width="6" stroke-linecap="round"/>
+  <path d="M150 132l24 14" stroke="#2ba6b5" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="150" cy="132" r="6" fill="#f5c449" stroke="#202a56" stroke-width="2.5"/>
+  <path d="M212 146c12-8 20-8 30-2" fill="none" stroke="#c7d2dd" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="130" cy="94" r="4" fill="#2ba6b5" opacity=".4"/>
+  <circle cx="88" cy="160" r="5" fill="#2ba6b5" opacity=".35"/>
+</svg>

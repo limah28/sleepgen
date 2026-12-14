@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 190" role="img" aria-label="Piala tantangan tidur">
+  <defs>
+    <linearGradient id="goldG" x1="80" y1="40" x2="160" y2="150" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#ffd873"/>
+      <stop offset="1" stop-color="#f0b830"/>
+    </linearGradient>
+    <linearGradient id="bgG" x1="20" y1="10" x2="220" y2="190" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#fdf3d6"/>
+      <stop offset="1" stop-color="#eaf7ef"/>
+    </linearGradient>
+  </defs>
+  <path d="M28 84c4-38 38-68 78-72 26-8 62-8 90 6 28 12 44 42 40 74-4 36-34 66-72 74-30 12-72 8-100-8-26-14-40-42-36-74Z" fill="url(#bgG)"/>
+  <g fill="#2ba6b5">
+    <circle cx="48" cy="40" r="3"/>
+    <circle cx="202" cy="60" r="2.4"/>
+    <circle cx="196" cy="142" r="3"/>
+  </g>
+  <g fill="#f5c449">
+    <path d="M42 118l3 8 8 3-8 3-3 8-3-8-8-3 8-3 3-8Z"/>
+    <path d="M205 98l2.5 6.5 6.5 2.5-6.5 2.5-2.5 6.5-2.5-6.5-6.5-2.5 6.5-2.5 2.5-6.5Z"/>
+  </g>
+
+  <path d="M82 55h76v26c0 26-16 44-38 44s-38-18-38-44V55Z" fill="url(#goldG)" stroke="#202a56" stroke-width="4"/>
+  <path d="M82 61H58c-3 0-5 3-5 6 0 18 12 30 30 31M158 61h24c3 0 5 3 5 6 0 18-12 30-30 31" fill="none" stroke="#202a56" stroke-width="4" stroke-linecap="round"/>
+  <path d="M120 98c4 10 4 16 0 25M106 141h28l6 14H100l6-14Z" fill="#e9b334" stroke="#202a56" stroke-width="4" stroke-linejoin="round"/>
+  <rect x="92" y="155" width="56" height="11" rx="5" fill="#202a56"/>
+  <path d="M120 65l5.5 12 13 1.5-9.5 9 2.5 13-11.5-6.5-11.5 6.5 2.5-13-9.5-9 13-1.5 5.5-12Z" fill="#fffdf7" stroke="#202a56" stroke-width="2.5" stroke-linejoin="round"/>
+
+  <g fill="#2ba6b5">
+    <rect x="48" y="66" width="9" height="9" rx="2" transform="rotate(-18 48 66)"/>
+    <rect x="180" y="68" width="9" height="9" rx="2" transform="rotate(15 180 68)"/>
+    <rect x="62" y="96" width="7" height="7" rx="2" transform="rotate(-25 62 96)"/>
+    <rect x="172" y="104" width="7" height="7" rx="2" transform="rotate(22 172 104)"/>
+  </g>
+</svg>
