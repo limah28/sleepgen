@@ -4,7 +4,7 @@
 
   const KOMPONEN = [
     { key:'C1', field:'c1', nama:'Kualitas tidur dirasakan', tip:'Buat rutinitas tenang 30 menit sebelum tidur (redupkan lampu, jauhkan HP) agar tidur terasa lebih pulas.' },
-    { key:'C2', field:'c2', nama:'Waktu sampai terlelap', tip:'Matikan layar minimal 30 menit sebelum tidur. Jika 20 menit belum mengantuk, bangun sebentar lalu kembali saat mata terasa berat.' },
+    { key:'C2', field:'c2', nama:'Waktu sampai terlelap', tip:'Matikan layar minimal 30 menit sebelum tidur dan coba relaksasi napas dalam (teknik 4-7-8) di halaman Edukasi. Jika 20 menit belum mengantuk, bangun sebentar lalu kembali saat mata terasa berat.' },
     { key:'C3', field:'c3', nama:'Total jam tidur nyenyak', tip:'Remaja idealnya tidur 8–10 jam per malam. Majukan jam tidur secara bertahap 15–30 menit lebih awal.' },
     { key:'C4', field:'c4', nama:'Efisiensi waktu di kasur', tip:'Gunakan kasur khusus untuk tidur — hindari rebahan berlama-lama sambil main HP atau mengerjakan tugas di tempat tidur.' },
     { key:'C5', field:'c5', nama:'Gangguan di tengah malam', tip:'Jaga kamar tetap gelap, sejuk, dan tenang. Hindari minuman berkafein setelah pukul 15.00.' },

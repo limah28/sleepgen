@@ -511,6 +511,41 @@ details.more[open] summary::before{content:"− "}
 .myth-ans{display:none;margin-top:10px;padding:10px 12px;border-radius:10px;font-size:13px;background:var(--surface-2);border:1px solid var(--line)}
 .myth-ans.show{display:block}
 
+.edu-banner{
+  margin:8px 0 6px;border-radius:var(--radius-lg);overflow:hidden;
+  border:1px solid var(--line);box-shadow:var(--shadow);background:#0c2340;
+}
+.edu-banner img{
+  width:100%;height:clamp(190px,28vw,310px);object-fit:cover;object-position:center 40%;display:block;
+}
+.edu-banner-cap{
+  padding:11px 18px;background:var(--surface);border-top:1px solid var(--line);
+  display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
+  font-size:13px;color:var(--ink-2);
+}
+.edu-banner-cap b{color:var(--ink)}
+
+.breath-rhythm{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0 14px;
+}
+.breath-phase{
+  padding:10px 8px;border-radius:11px;background:var(--surface-2);border:1px solid var(--line);
+  text-align:center;
+}
+.breath-phase b{display:block;font-size:18px;color:var(--brand-hover);line-height:1.15;font-variant-numeric:tabular-nums}
+.breath-phase span{display:block;font-size:12px;color:var(--muted);margin-top:2px;font-weight:600}
+.breath-steps{list-style:none;padding:0;display:grid;gap:9px;margin-top:12px}
+.breath-steps li{
+  display:grid;grid-template-columns:28px 1fr;gap:10px;align-items:start;
+  padding:10px 12px;border-radius:11px;background:var(--surface-2);border:1px solid var(--line);
+  font-size:13.5px;color:var(--ink-2);
+}
+.breath-steps li .bn{
+  width:28px;height:28px;border-radius:50%;background:var(--brand-soft);color:var(--brand-ink);
+  font-weight:800;font-size:12.5px;display:grid;place-items:center;
+}
+.breath-steps li b{color:var(--ink)}
+
 /* ---------------- Tantangan ---------------- */
 .progress-bar{height:10px;background:var(--surface-3);border-radius:999px;overflow:hidden;margin-top:12px}
 .progress-bar>div{height:100%;background:linear-gradient(90deg,var(--brand),var(--good));border-radius:999px;transition:width .35s ease;width:0}
@@ -650,13 +685,30 @@ td{color:var(--ink-2)}
 .data-stat b{display:block;font-size:21px;color:var(--ink);font-variant-numeric:tabular-nums}
 .data-stat span{font-size:12px;color:var(--muted)}
 
-/* ---------------- Minimal Clean Footer ---------------- */
-.footer{margin-top:52px;border-top:1px solid var(--line);background:var(--surface);padding:22px 0}
+/* ---------------- Minimal Clean Footer & Campus Identity ---------------- */
+.footer{margin-top:52px;border-top:1px solid var(--line);background:var(--surface);padding:24px 0}
 .footer-row{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
 .footer-nav{display:flex;gap:14px;flex-wrap:wrap;font-size:13px}
 .footer-nav a{color:var(--muted);font-weight:500}
 .footer-nav a:hover{color:var(--brand-hover)}
-.footer-copy{font-size:12.5px;color:var(--muted);margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
+.footer-campus{
+  display:flex;align-items:flex-start;gap:14px;
+  margin-top:18px;padding:16px;border-radius:14px;
+  background:var(--surface-2);border:1px solid var(--line);
+}
+.campus-logo{
+  width:52px;height:50px;object-fit:contain;flex:0 0 auto;
+  background:#ffffff;padding:4px;border-radius:12px;border:1px solid var(--line);
+}
+.campus-info{min-width:0;flex:1 1 auto}
+.campus-name{font-size:14px;font-weight:800;color:var(--ink);line-height:1.3}
+.campus-desc{font-size:12.5px;color:var(--ink-2);margin-top:3px;line-height:1.55;max-width:78ch}
+.campus-meta{
+  display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;
+  margin-top:6px;font-size:12px;color:var(--muted);
+}
+.campus-meta a{font-weight:600}
+.footer-copy{font-size:12.5px;color:var(--muted);margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
 
 /* ---------------- Utilities & Accessibility ---------------- */
 .flex{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
@@ -707,6 +759,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,s
   .w-step{padding:8px 9px;font-size:12px}
   .seg{grid-template-columns:repeat(2,1fr)}
   .data-stats{grid-template-columns:1fr}
+  .footer-campus{flex-direction:column;gap:10px}
 }
 
 /* ---------------- Print (Full Report & Single-Student Counseling Sheet) ---------------- */
